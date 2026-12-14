@@ -392,11 +392,9 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
 
   const primaryLabel = working && work
     ? formatMessage(t.primaryWorking, { percent: String(work.percent) })
-    : fileMeta
-      ? phase === "error"
-        ? t.primaryRetry
-        : t.primaryReady
-      : t.primaryNotReady;
+    : phase === "error"
+      ? t.primaryRetry
+      : t.primaryReady;
 
   const noiseLabel = done && done.noiseDb >= 0.1 ? `−${done.noiseDb.toFixed(1)} dB` : "0.0 dB";
 
