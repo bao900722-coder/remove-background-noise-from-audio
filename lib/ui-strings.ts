@@ -50,7 +50,7 @@ const primary = {
 
   // --- tool: privacy + model notes (one hint line each) ---
   privacyLine: "Cleaned on your device: the file never leaves your browser.",
-  modelNote: "First run downloads the noise model (~0.2 MB) from this site. Once, then it is cached.",
+  modelNote: "First run downloads the noise model (~0.2 MB), then caches it.",
 
   // --- tool: progress stages ---
   stageModel: "Loading the noise model",

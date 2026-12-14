@@ -26,7 +26,7 @@
         },
         {
           "title": "Creator yearly — for those staying",
-          "body": "$8.25 a month, billed $99 yearly. Save 17% against the monthly price. The same 180 cloud minutes, 5-file batches and 3-hour files as the monthly Creator plan."
+          "body": "$8.25 a month, billed $99 yearly. Save 17% against the monthly price. Every allowance matches the monthly Creator plan: the same cloud minutes, batch size and file-length limit."
         },
         {
           "title": "Studio — multi-episode producers who work against a clock",
@@ -38,7 +38,7 @@
         },
         {
           "title": "3-Hour Cloud Pack — buy cloud minutes once",
-          "body": "$12.49 once, 180 cloud minutes, about $0.07 per minute. The minutes never expire, and the pack carries no subscription. Made for a project that spikes — a season of interviews — when paying monthly would waste most of the allowance."
+          "body": "$12.49 once for 180 minutes of cloud cleaning, about $0.07 per minute. The minutes never expire, and the pack carries no subscription. Made for a project that spikes — a season of interviews — when paying monthly would waste most of the allowance."
         }
       ]
     },
@@ -130,7 +130,42 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "What people ask about paying: what a cloud minute buys, what happens when it runs out, and how to cancel."
+      "body": "What people ask about paying: what a cloud minute buys, what happens when it runs out, and how to cancel.",
+      "table": {
+        "caption": "When the cloud allowance runs out",
+        "columns": [
+          "Plan",
+          "Cloud cleaning",
+          "What still works",
+          "More cloud minutes"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "Not part of the free tool",
+              "Everything, on your device",
+              "Nothing to buy"
+            ]
+          },
+          {
+            "cells": [
+              "Creator (monthly or yearly)",
+              "Pauses until the next billing cycle",
+              "On-device cleaning, free as always",
+              "Wait for the reset, or buy the one-time pack"
+            ]
+          },
+          {
+            "cells": [
+              "3-Hour Cloud Pack",
+              "Ends when the minutes are used up",
+              "On-device cleaning, free as always",
+              "Buy another pack once"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cta",
@@ -145,7 +180,7 @@
     },
     {
       "question": "What happens when my cloud minutes run out?",
-      "answer": "Cloud cleaning stops for the rest of the month and the site says so plainly — it never fakes a result. The on-device path keeps working in full, the free way. The minutes reset at the start of your next billing cycle, or you can add a 3-Hour Cloud Pack."
+      "answer": "Cloud cleaning stops for the rest of the month and the site says so plainly — it never fakes a result. The on-device path keeps working in full, the free way. The minutes reset at the start of your next billing cycle, or you can add the one-time cloud pack."
     },
     {
       "question": "Can I cancel a subscription?",
@@ -153,7 +188,7 @@
     },
     {
       "question": "Do the pack's minutes expire?",
-      "answer": "No. The 3-Hour Cloud Pack's 180 minutes never expire, unlike a monthly allowance. They are bought once and used whenever the work shows up. For details on refunds, see the [refund policy](/refund/)."
+      "answer": "No. Pack minutes never expire, unlike a monthly allowance. They are bought once and used whenever the work shows up. For details on refunds, see the [refund policy](/refund/)."
     },
     {
       "question": "How do these prices compare with other tools?",
@@ -210,7 +245,7 @@
             "name": "What happens when my cloud minutes run out?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cloud cleaning stops for the rest of the month and the site says so plainly — it never fakes a result. The on-device path keeps working in full, the free way. The minutes reset at the start of your next billing cycle, or you can add a 3-Hour Cloud Pack."
+              "text": "Cloud cleaning stops for the rest of the month and the site says so plainly — it never fakes a result. The on-device path keeps working in full, the free way. The minutes reset at the start of your next billing cycle, or you can add the one-time cloud pack."
             }
           },
           {
@@ -226,7 +261,7 @@
             "name": "Do the pack's minutes expire?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The 3-Hour Cloud Pack's 180 minutes never expire, unlike a monthly allowance. They are bought once and used whenever the work shows up. For details on refunds, see the refund policy."
+              "text": "No. Pack minutes never expire, unlike a monthly allowance. They are bought once and used whenever the work shows up. For details on refunds, see the refund policy."
             }
           }
         ]

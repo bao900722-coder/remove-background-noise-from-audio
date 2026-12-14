@@ -36,6 +36,37 @@ function planFeatures(body: string, amount: string): string[] {
   return sentences;
 }
 
+/** The comparison and billing tables share one markup: caption, columns, first cell of each row as its row head. */
+function PlanTableView({ table }: { table: PlanTable }) {
+  return (
+    <div className="ss-scroll">
+      <table className="ss-table pricing-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th scope="col" key={column}>{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.cells[0]}>
+              {row.cells.map((cell, cellIndex) =>
+                cellIndex === 0 ? (
+                  <th scope="row" key={cellIndex}>{cell}</th>
+                ) : (
+                  <td key={cellIndex}>{cell}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** Pricing: the tiers side by side, the comparison table, billing questions, and the way back to the free tool. */
 export function PricingPage({ content, config, route }: PricingPageProps) {
   const t = uiStringsFor(config.language || "en");
@@ -60,6 +91,15 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
         </header>
         {content.sections.map((section: PageSection) => {
           const table = (section as SectionWithTable).table;
+          if (section.id === "faq" && table && !faqShown && content.faq?.length) {
+            faqShown = true;
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-faq">
+                <PlanTableView table={table} />
+                <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+              </Section>
+            );
+          }
           if (table) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-compare">

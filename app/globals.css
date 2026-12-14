@@ -819,7 +819,7 @@ input[type="range"]::-moz-range-thumb {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 5fr) 7fr;
+  grid-template-columns: 1fr;
   gap: clamp(28px, 5vw, 56px);
   align-items: start;
 }
@@ -828,6 +828,7 @@ input[type="range"]::-moz-range-thumb {
   display: grid;
   gap: 16px;
   padding: 24px;
+  max-inline-size: min(100%, var(--ss-measure));
   background: var(--surface);
   border-radius: var(--radius);
 }
@@ -895,6 +896,7 @@ input[type="range"]::-moz-range-thumb {
 .contact-block-lead {
   color: var(--text-muted);
   margin: 0 0 16px;
+  max-inline-size: var(--ss-measure);
 }
 
 .contact-card {
@@ -912,12 +914,6 @@ input[type="range"]::-moz-range-thumb {
   margin: 0;
   color: var(--text-muted);
   font-size: 15px;
-}
-
-@media (max-width: 860px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Pricing */
