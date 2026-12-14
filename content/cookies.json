@@ -1,24 +1,25 @@
 {
   "title": "Cookie Policy — Remove Background Noise From Audio",
-  "description": "Remove Background Noise From Audio uses only the cookies it needs to run the site and keep you signed in. No advertising trackers.",
-  "h1": "Cookie policy",
-  "heroText": "This site keeps cookies to a minimum. Here is what is set and why.",
+  "description": "Cookie Policy for Remove Background Noise From Audio: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Remove Background Noise From Audio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential-cookies",
-      "title": "Essential cookies",
-      "body": "We set only the cookies the site needs to function: keeping you signed in after you buy a plan and remembering your checkout session. Without them the paid features cannot work."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "no-tracking",
-      "title": "No advertising or tracking cookies",
-      "body": "We do not run advertising networks on this site, so there are no ad or cross-site tracking cookies to decline. Your audio never passes through any cookie or tracker: free noise reduction happens in your browser with no uploads."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie policy"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-14"
   }
 }

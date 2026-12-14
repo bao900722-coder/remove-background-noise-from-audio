@@ -24,6 +24,11 @@
       "id": "payments",
       "title": "Payments",
       "body": "Payments are handled by our payment provider; we never see or store your card details. We receive the billing email, the plan bought and the charge date, which is what billing support and refunds work from."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

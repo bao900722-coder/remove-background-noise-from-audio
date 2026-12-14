@@ -17,8 +17,89 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // --- chrome ---
+  skipToContent: "Skip to content",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  freeBadge: "Free",
+  headerCta: "Clean a recording",
+  menuLabel: "Menu",
+  closingAria: "Back to the tool",
+  faqTitle: "Questions people ask before cleaning a recording",
+  closingTitle: "Ready to hear the difference?",
+  closingLine: "Drop in your recording, clean it, compare both versions, and download the cleaned WAV — everything on your device.",
+
+  // --- tool: input ---
+  dropTitle: "Drop a voice recording here",
+  dropSubtitle: "or pick a file — MP3, WAV, M4A, FLAC, OGG, WebM, MP4 · up to 100 MB",
+  statFormatValue: "48 kHz mono WAV",
+  savedAsValue: "cleaned-recording.wav",
+  chooseFile: "Choose file",
+  changeFile: "Replace",
+  fileLoaded: "Ready to clean:",
+  fileDuration: "Length",
+  fileSize: "Size",
+  fileFormat: "Format",
+  fileChannels: "Channels",
+
+  // --- tool: primary button states ---
+  primaryNotReady: "Choose a recording first",
+  primaryReady: "Remove the noise",
+  primaryWorking: "Cleaning… {percent}%",
+  primaryRetry: "Try again",
+
+  // --- tool: privacy + model notes (one hint line each) ---
+  privacyLine: "Cleaned on your device — the file never leaves your browser.",
+  modelNote: "First run downloads the noise model (~0.2 MB) from this site. Once, then it is cached.",
+
+  // --- tool: progress stages ---
+  stageModel: "Loading the noise model",
+  stageRead: "Reading your recording",
+  stageDenoise: "Removing the noise",
+  stageWrite: "Writing the cleaned WAV",
+  progressLabel: "Cleaning progress",
+
+  // --- tool: result ---
+  resultTitle: "Cleaned recording",
+  resultStateDone: "Noise removed",
+  beforeLabel: "Before",
+  afterLabel: "After",
+  playOriginal: "Play the original recording",
+  playCleaned: "Play the cleaned recording",
+  pause: "Pause",
+  seek: "Seek within this recording",
+  download: "Download cleaned WAV",
+  reset: "Start over",
+  statNoiseRemoved: "Noise removed",
+  statLength: "Length",
+  statFormat: "Format",
+  statSavedAs: "Saved as",
+  waveformOriginal: "Waveform of the original recording",
+  waveformCleaned: "Waveform of the cleaned recording",
+
+  // --- tool: errors ---
+  errorTooLarge: "This file is over 100 MB. Trim it first, or clean a shorter stretch.",
+  errorType: "That file is not an audio or video recording. Try MP3, WAV, M4A, FLAC, OGG, WebM or MP4.",
+  errorDecode: "This recording could not be opened. It may be damaged or use a rare codec — try MP3 or WAV.",
+  errorModel: "The noise model could not be loaded. Check your connection and try again.",
+  errorUnknown: "Cleaning failed. Try again with the same file.",
+
+  // --- contact form ---
+  contactName: "Your name",
+  contactEmail: "Email for the reply",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message stored. A reply goes to {email}.",
+  contactFail: "The message could not be stored — please try again.",
+  contactInvalidEmail: "Please enter the email address the reply should go to.",
+
+  // --- pricing (free-first) ---
+  planFreeName: "Free",
+  planFreePrice: "$0",
+  planFreeTerms: "forever, no account",
+  comingSoon: "Paid plans are coming soon",
+  comingSoonNote: "Cloud cleaning and faster batch processing are on the way. The on-device cleaning on this page stays free.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
