@@ -5,7 +5,7 @@
   "heroText": "Drop a voice recording in and the tool removes steady background noise — fan noise, electrical hum, hiss and static, room tone — right on your own device. Nothing is uploaded, no sign-up is asked, and you get a before and after preview plus the full cleaned track as a WAV export. When your machine is slow on long files, a stronger cloud model is sold on the paid plan: [see what the paid plan adds](/pricing/).",
   "ctas": [
     {
-      "label": "Denoise a recording now",
+      "label": "Remove the noise now",
       "href": "/",
       "primary": true
     },
@@ -38,6 +38,85 @@
           "body": "Save the full cleaned track as a WAV file, ready to drop back into your editor or upload."
         }
       ]
+    },
+    {
+      "id": "video-input",
+      "title": "The video goes straight in: MP4, WebM, up to 100 MB",
+      "body": "You do not have to extract the sound first or open an editor to remove background noise from video. Place the MP4 or WebM file itself on the page, the way you would drop a voice recording, and the tool reads the sound out of it on your own device. Video goes straight in up to 100 MB, and nothing is uploaded while it works.",
+      "table": {
+        "caption": "What you can drop on the page",
+        "columns": ["What you bring", "Formats", "Limit"],
+        "rows": [
+          { "cells": ["Video", "MP4, WebM, MOV", "Up to 100 MB"] },
+          { "cells": ["Audio", "WAV, MP3, M4A, AAC, FLAC, OGG, Opus", "Up to 100 MB"] }
+        ]
+      }
+    },
+    {
+      "id": "audio-track",
+      "title": "It cleans the audio track — the picture stays untouched",
+      "body": "The tool takes the audio track out of the file and removes noise from video audio with the same on-device model that removes background noise from audio recordings. Every video frame stays exactly as it was: no re-encode, no resize, no watermark. Before you take the result, the before and after preview lets you hear what was removed.",
+      "items": [
+        {
+          "title": "Only the sound is worked on",
+          "body": "The denoising model separates the voice from the noise floor on the audio track. The video stream passes by untouched."
+        },
+        {
+          "title": "The picture is never re-encoded",
+          "body": "No resolution change, no quality loss in the frames, no watermark. Your edit starts from the picture you recorded."
+        },
+        {
+          "title": "Hear before and after first",
+          "body": "The preview plays the original and the cleaned version side by side, so you hear exactly what was taken out before you export anything."
+        }
+      ]
+    },
+    {
+      "id": "wav-export",
+      "title": "Export the WAV and drop it back into your editor to replace the original sound",
+      "body": "The cleaned track comes back as an uncompressed WAV at the file's original length, so it lines up with the picture frame for frame. Drop it on the audio track of your editing software, mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor.",
+      "steps": [
+        {
+          "title": "Export the cleaned WAV",
+          "body": "Save the full cleaned audio track to your computer as a WAV file."
+        },
+        {
+          "title": "Drop it into your editing software",
+          "body": "Premiere, Resolve, CapCut, ScreenFlow — whatever you cut in, the WAV lands on its audio track like any other sound file."
+        },
+        {
+          "title": "Replace the original sound",
+          "body": "Mute or delete the original audio track and keep the cleaned one. The lengths match, so the sync holds without nudging."
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "The jobs it fits: online course recordings, online interviews, talking-head video and screen recordings",
+      "body": "Steady background noise under a voice is the same problem in every one of these recordings, and the fix is the same: clean the track, keep the picture, put the sound back.",
+      "items": [
+        {
+          "title": "Online course recordings",
+          "body": "Lecture captures and course lessons recorded in a room with a fan or an air conditioner running. The noise is steady from the first minute to the last, which is exactly what the model removes."
+        },
+        {
+          "title": "Online interviews",
+          "body": "Call recordings where one side's room tone or headset hiss sits under the whole conversation. Clean the track and the questions and answers come forward."
+        },
+        {
+          "title": "Talking-head video",
+          "body": "A camera pointed at one speaker in one room picks up one steady noise bed. Remove it and the voice sounds like it was recorded in a treated room."
+        },
+        {
+          "title": "Screen recordings",
+          "body": "Tutorials and walkthroughs recorded with a laptop microphone carry fan noise under every take. Export the WAV, drop it back over the original sound, and publish."
+        }
+      ],
+      "image": {
+        "src": "/images/podcaster-session.png",
+        "alt": "A podcaster recording voice at a home desk in the evening, headphones on, speaking into a microphone",
+        "caption": "The recording this tool was built around: one voice, one room, one steady noise bed under it."
+      }
     },
     {
       "id": "noise-types",
@@ -88,7 +167,21 @@
     {
       "id": "free-vs-paid",
       "title": "Free here, paid elsewhere",
-      "body": "The free tool here gives the complete result: full denoise audio cleaning, full WAV export, no sign-up and no daily count, because the work happens on your device. Two tools people find first do not work that way. cleanaudio.io locks the full cleaned result behind a payment wall after a 30-second preview ([its pricing page](https://cleanaudio.io/pricing), as of 19 Dec 2026), and cut.audio's free tier caps exports at 10 a day and files at one hour ([its pricing page](https://cut.audio/pricing), as of 19 Dec 2026). The paid plan here sells only what a browser on your machine cannot give you: cloud speed, batch runs and longer files. Nothing about your file is stored — the [privacy policy](/privacy/) says how the two paths handle data."
+      "body": "The free tool here gives the complete result: full denoise audio cleaning, full WAV export, no sign-up and no daily count, because the work happens on your device. Two tools people find first do not work that way.",
+      "items": [
+        {
+          "title": "cleanaudio.io locks the cleaned result",
+          "body": "It holds the full result behind a payment wall after a 30-second preview ([its pricing page](https://cleanaudio.io/pricing), as of 19 Dec 2026)."
+        },
+        {
+          "title": "cut.audio caps the free tier",
+          "body": "Its free tier limits exports to 10 a day and files to one hour ([its pricing page](https://cut.audio/pricing), as of 19 Dec 2026)."
+        },
+        {
+          "title": "The paid plan here sells speed, not the result",
+          "body": "It adds only what a browser on your machine cannot give you: cloud speed, batch runs and longer files. Nothing about your file is stored — the [privacy policy](/privacy/) says how the two paths handle data."
+        }
+      ]
     },
     {
       "id": "faq",

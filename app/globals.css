@@ -398,6 +398,29 @@ input[type="range"]::-moz-range-thumb {
   font-size: 14px;
   text-align: center;
 }
+/* The bench centres its copy (drop zone, hints); the kit's action hint follows the same alignment. */
+.capability-actions .ss-action {
+  align-items: center;
+  text-align: center;
+}
+
+/* ── section media: a planned figure beside its section's prose ────────── */
+.ss-media-figure {
+  margin: 0;
+  max-inline-size: 360px;
+}
+.ss-media-figure img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ss-media-figure figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
 
 /* ── the tool: working / error / result ────────────────────────────────── */
 .tool-output {
