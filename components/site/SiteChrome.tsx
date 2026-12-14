@@ -5,17 +5,8 @@ import { Brand, Footer, Header } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
-type NavItem = { label: string; href: string };
-type FooterGroup = { title?: string; label?: string; links?: NavItem[] };
-
-function navItems(config: SiteConfig): NavItem[] {
-  const raw = (config as unknown as { nav?: NavItem[] }).nav;
-  return Array.isArray(raw) ? raw.filter((item) => item && item.label && item.href) : [];
-}
-
-function footerGroups(config: SiteConfig): FooterGroup[] {
-  const raw = (config as unknown as { footerGroups?: FooterGroup[] }).footerGroups;
-  return Array.isArray(raw) ? raw : [];
+function navItems(config: SiteConfig): { label: string; href: string }[] {
+  return (config.nav ?? []).filter((item) => item && item.label && item.href);
 }
 
 /** The site's header: brand left, the nav links grouped close to it, the way back to the tool on the right. */
@@ -59,7 +50,7 @@ export function SiteHeader({ config, t, currentPath }: { config: SiteConfig; t: 
 
 /** The site's footer: one column per link group, then the small print. */
 export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) {
-  const groups = footerGroups(config);
+  const groups = config.footerGroups ?? [];
   const brandName = (config.title ?? "Remove Background Noise From Audio").split(" — ")[0];
   return (
     <Footer
@@ -74,7 +65,7 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
       }
     >
       {groups.map((group, index) => {
-        const title = group.title ?? group.label ?? "";
+        const title = group.title ?? "";
         const links = Array.isArray(group.links) ? group.links : [];
         if (!title || !links.length) return null;
         return (
