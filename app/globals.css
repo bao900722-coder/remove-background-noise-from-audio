@@ -819,6 +819,23 @@ input[type="range"]::-moz-range-thumb {
   color: var(--accent);
 }
 
+.legal-contact {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.legal-contact a {
+  color: var(--accent);
+}
+
+.footer-contact {
+  margin: 0;
+}
+
+.footer-contact a {
+  color: var(--text-muted);
+}
+
 /* Contact */
 
 .contact-page {
@@ -909,6 +926,16 @@ input[type="range"]::-moz-range-thumb {
 .contact-aside {
   display: grid;
   gap: 32px;
+}
+
+.contact-email {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.contact-email a {
+  color: var(--accent);
 }
 
 .contact-block h2 {

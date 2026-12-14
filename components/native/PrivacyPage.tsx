@@ -8,7 +8,7 @@ export function PrivacyPage({ content, config, route }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} t={t} currentPath={route.path} />
-      <LegalDocument content={content} t={t} />
+      <LegalDocument content={content} t={t} config={config} />
       <SiteFooter config={config} t={t} />
     </>
   );

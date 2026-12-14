@@ -69,5 +69,5 @@ database_name = "remove-noise-production"
 database_id = "81f77eee-1ca2-45e8-89e1-292c522b92ee"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-1e7cccce-c6a-remove-backgrou.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://audio.yizuolab.com"
 SHIPSITE_ENVIRONMENT = "production"

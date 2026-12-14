@@ -21,6 +21,11 @@ export function ContactPage({ content, config, route }: NativeRouteProps) {
         <div className="contact-grid">
           <ContactForm t={t} />
           <div className="contact-aside">
+            {config.contactEmail ? (
+              <p className="contact-email">
+                <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+              </p>
+            ) : null}
             {sections.map((section) => (
               <section key={section.id} id={section.id} className="contact-block">
                 <h2>{section.title}</h2>

@@ -1,5 +1,6 @@
 import { inline } from "../Layout";
 import type { PageContent } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -11,7 +12,7 @@ type WithSchema = { schema?: { dateModified?: string } };
  * page has enough sections to need one, then each section's full text at reading
  * measure. Every page renders its own approved copy through it.
  */
-export function LegalDocument({ content, t }: { content: PageContent; t: UiStrings }) {
+export function LegalDocument({ content, t, config }: { content: PageContent; t: UiStrings; config?: SiteConfig }) {
   const sections = content.sections ?? [];
   const updated = (content as WithSchema).schema?.dateModified;
   return (
@@ -49,6 +50,12 @@ export function LegalDocument({ content, t }: { content: PageContent; t: UiStrin
               ))}
           </section>
         ))}
+        {config?.contactEmail ? (
+          <p className="legal-contact">
+            Questions about this document:{" "}
+            <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          </p>
+        ) : null}
       </div>
       </article>
     </main>

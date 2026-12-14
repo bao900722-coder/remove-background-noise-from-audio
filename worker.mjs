@@ -154,6 +154,24 @@ export function permanentRedirectStatus(status) {
 //   view re-checked every script and stylesheet. Hashed files are cached for
 //   a year, on a 304 too, since a revalidation answer replaces the cached
 //   headers.
+// Production answers its workers.dev address with a permanent redirect to the
+// site's own domain — same path and query — so links and crawlers land on the
+// origin the sitemap and canonicals advertise. The preview never redirects.
+export function workersDevRedirectFor(url, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const requestUrl = new URL(url);
+  if (!requestUrl.hostname.endsWith(".workers.dev")) return null;
+  const target = (env.NEXT_PUBLIC_SITE_URL || "").trim();
+  if (!target) return null;
+  try {
+    const site = new URL(target);
+    if (site.protocol !== "https:") return null;
+    return `${site.origin}${requestUrl.pathname}${requestUrl.search}`;
+  } catch {
+    return null;
+  }
+}
+
 export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
@@ -162,6 +180,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const siteUrl = workersDevRedirectFor(request.url, env);
+    if (siteUrl) return new Response(null, { status: 301, headers: { Location: siteUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
     // The site's own backend routes (backend/api.mjs) answer before the asset
     // layer sees the request; they get the same transport headers below.

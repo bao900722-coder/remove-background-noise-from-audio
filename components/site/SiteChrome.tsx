@@ -58,6 +58,11 @@ export function SiteFooter({ config, t }: { config: SiteConfig; t: UiStrings }) 
       smallprint={
         <>
           <p>{config.footerNote}</p>
+          {config.contactEmail ? (
+            <p className="footer-contact">
+              <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+            </p>
+          ) : null}
           <p>
             © {new Date().getFullYear()} {brandName}
           </p>
