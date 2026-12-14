@@ -48,6 +48,13 @@ export function LegalDocument({ content, t, config }: { content: PageContent; t:
               .map((para, index) => (
                 <p key={index}>{inline(para)}</p>
               ))}
+            {section.list?.length ? (
+              <ul className="legal-list">
+                {section.list.map((entry, index) => (
+                  <li key={index}>{inline(entry)}</li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         ))}
         {config?.contactEmail ? (

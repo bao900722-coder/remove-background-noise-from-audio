@@ -428,7 +428,7 @@
             "type": "actions",
             "variant": "one closing action back to the free tool",
             "source": "cta",
-            "label": "Denoise a recording free"
+            "label": "Remove the noise from a recording — free"
           },
           {
             "type": "footer"
@@ -1082,6 +1082,7 @@
   ],
   "contactEmail": "hello@audio.yizuolab.com",
   "footerNote": "Remove Background Noise From Audio is an independent site run by its owner and is not affiliated with any audio software brand named on its pages. Free noise reduction runs on your own device; paid cloud minutes are sold per the pricing page.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

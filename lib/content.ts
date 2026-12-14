@@ -58,6 +58,8 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  /** Scannable bullet facts for a plain section (legal documents render them as one list under the body). */
+  list?: string[];
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
@@ -183,6 +185,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
+      list: section.list?.map((entry) => sanitizeProse(entry)),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
