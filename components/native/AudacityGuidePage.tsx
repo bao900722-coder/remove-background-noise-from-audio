@@ -34,7 +34,7 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
             </Section>
           ))}
         {content.faq?.length ? (
-          <Section id="faq" title={t.faqTitle}>
+          <Section id="faq" title={content.faqTitle ?? t.faqTitle}>
             <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}

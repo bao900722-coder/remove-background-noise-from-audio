@@ -96,18 +96,27 @@
       "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](/)."
     }
   ],
+  "faqTitle": "Audacity noise reduction: the questions this page answers",
   "faq": [
     {
-      "question": "Is Audacity's noise reduction free?",
-      "answer": "Yes. Audacity is free, open-source software, and Noise Reduction is one of its built-in effects — there is nothing to pay for. The cost is your time: installing the app, capturing a profile and tuning the settings by hand."
+      "question": "How should I set Audacity's three Noise Reduction sliders — reduction, sensitivity and smoothing?",
+      "answer": "Start from the dialog's own defaults — 12 dB of reduction, sensitivity 6, frequency smoothing 3 — and change one slider at a time, listening after each change. Those defaults are a workable starting point for the audacity noise reduction settings most recordings need. If the noise survives the first pass, raise the reduction amount in 2–4 dB steps rather than jumping straight to 20 dB. If the voice starts to thin out or ring, step the reduction back down and give frequency smoothing a little more instead, because smoothing hides the metallic artifacts without touching the voice as much as extra reduction does. Sensitivity decides how aggressively Audacity treats anything resembling the profile, so leave it near 6 unless the noise is stubborn. And because the settings interact, judge them on the same stretch of audio every time — a result tuned on one recording rarely transfers to the next."
     },
     {
-      "question": "Why does my voice sound robotic after reduction?",
-      "answer": "That metallic or robotic ring is the effect working too hard. When reduction and sensitivity are set aggressively, the algorithm strips away parts of the voice along with the noise, because steady vocal tones resemble the noise it was taught to remove. Lower the reduction amount, raise the frequency smoothing, or run two gentle passes instead of one heavy one. Our tool avoids the tuning problem by analysing the whole file with an AI model rather than a single profile, so the voice is preserved without you setting anything."
+      "question": "My voice sounds muffled or robotic after the reduction. How do I fix it?",
+      "answer": "That is the effect working too hard: with a high reduction amount or a high sensitivity, parts of the speech itself resemble the noise profile closely enough to get removed, which is what leaves an audacity denoise voice result dull, metallic or robotic. Undo it rather than stacking a second pass on top: step the reduction amount back down until the voice opens up again, and raise frequency smoothing a band or two if a ringing or swishing quality remains under the words. If a single gentle pass still leaves noise, two light passes beat one heavy one — run the first at a modest setting, capture a fresh profile from what noise remains, and reduce again lightly. Keep the original file untouched so you can start over from the clean source instead of from an already-damaged copy."
     },
     {
-      "question": "What is the easiest way to remove background noise from a recording?",
-      "answer": "The one that asks least of you: drop the file into the free tool on our home page, listen to the before and after, and export. No install, no sign-up, no noise-profile step — and the file is never uploaded, because the cleaning runs in your browser. Audacity remains a good choice when you want hands-on control."
+      "question": "The noise profile didn't capture the noise properly — what do I check?",
+      "answer": "Two things, in this order. First the sample: go back and capture the profile from a longer, steadier stretch of noise-only audio — a pause before you start talking, not a second between words — with no clicks, breaths or door sounds in it, because a profile built from a busy or too-short sample misses the noise it is meant to describe. If the sample is clean and the noise still survives, the second check is the noise itself: a profile is a snapshot of one moment, so a fan that changes speed or a background that shifts is only partly described by it. In that case apply a gentler first pass, then capture a second profile from the middle of the treated track and run a light second pass — two profiles aimed at two states of the noise do the job one profile cannot."
+    },
+    {
+      "question": "Can I clean the audio of a video file in Audacity?",
+      "answer": "Yes, but always in two movements: extract, then reduce. Open the video file in Audacity directly — with FFmpeg support installed it reads the audio track inside an MP4 or MOV — or pull the track out with FFmpeg and import that. Clean the track exactly as the steps above describe, then export it as a WAV, and take that WAV back into your video editor as a replacement audio track. What you should not do is mute the noisy track and lay the cleaned one beside it without replacing the original: a track left in place stays in the export, and the two versions fight in the mix. Exporting the cleaned audio as WAV rather than a compressed format also keeps a second reduction pass lossless if you need one."
+    },
+    {
+      "question": "When is it faster to skip Audacity altogether?",
+      "answer": "When the job is simply a recording that needs to be clean — no tuning, no installing, no second seat at a desktop app. The [tool on our home page](/) runs the same denoising in your browser: drag the file in, and the model works out the noise itself with no noise profile to capture and no settings to set. You hear the original and the cleaned version side by side before you take anything further, and the full result exports as a complete WAV — not a preview, no account needed. The audio never leaves your device, so it suits recordings you cannot or would rather not upload. Use Audacity when you want hands-on control of every setting; use the browser route when you want the cleaned file now."
     }
   ]
 }
