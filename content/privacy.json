@@ -1,0 +1,34 @@
+{
+  "title": "Privacy Policy — Remove Background Noise From Audio",
+  "description": "How Remove Background Noise From Audio handles your files and data: free noise reduction runs on your device with no uploads, and cloud work is explained here.",
+  "h1": "Privacy policy",
+  "heroText": "This policy explains what happens to the files you clean here and the data you leave behind. The short version: the free tool never sends your audio anywhere, and the paid cloud path is described plainly below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-tool",
+      "title": "Free noise reduction on your device",
+      "body": "The free tool runs entirely in your browser on your own device. Your audio and video files are processed locally and are never uploaded to any server, so nothing you drop in leaves your computer or phone."
+    },
+    {
+      "id": "cloud-work",
+      "title": "Paid cloud work",
+      "body": "If you buy a plan with cloud minutes, that work happens on the site's server: your input file is sent to the server, processed there, and returned to you as a download. Cloud work exists only for files you choose to run through it; the free path stays on your device."
+    },
+    {
+      "id": "contact-form",
+      "title": "Messages you send us",
+      "body": "Messages written through the contact form are kept by the site's owner so they can be read and answered. They are not sold or shared, and you can ask for one to be deleted through the same form."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by our payment provider; we never see or store your card details. We receive the billing email, the plan bought and the charge date, which is what billing support and refunds work from."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy policy"
+  }
+}

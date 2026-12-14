@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/podcaster-session.png",
+    "/images/vision-manifest.json",
+    "/images/entities/free.svg",
+    "/images/entities/creator.svg",
+    "/images/entities/creator-yearly.svg",
+    "/images/entities/studio.svg",
+    "/images/entities/studio-yearly.svg",
+    "/images/entities/3-hour-cloud-pack.svg"
+  ],
+  "missing": []
+}

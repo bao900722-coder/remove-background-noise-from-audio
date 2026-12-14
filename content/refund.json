@@ -1,0 +1,29 @@
+{
+  "title": "Refunds & Cancellations — Remove Background Noise From Audio",
+  "description": "Cancel any Remove Background Noise From Audio plan anytime. Refund requests within 14 days of a charge go through the contact form.",
+  "h1": "Refunds and cancellations",
+  "heroText": "You can cancel a plan anytime and unused months stop billing. If something went wrong with a charge, write within 14 days and we will make it right.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Cancel anytime from your checkout account. Cancellation stops the next charge, and your plan stays active until the end of the period you already paid for. Monthly credits reset each cycle; the credits left in your current cycle do not carry over. Plans and what each one buys are on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge was made in error, the tool did not work for you, or you bought the wrong plan, write through the [contact form](/contact/) within 14 days of the charge and include the billing email and the date. Approved refunds go back to the original payment method."
+    },
+    {
+      "id": "credit-packs",
+      "title": "Credit packs",
+      "body": "One-time credit packs are charged once and their credits never expire. A pack can be refunded within 14 days if none of its credits have been used; after use, the pack is not refundable."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellations"
+  }
+}

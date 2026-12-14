@@ -1,0 +1,24 @@
+{
+  "title": "Cookie Policy — Remove Background Noise From Audio",
+  "description": "Remove Background Noise From Audio uses only the cookies it needs to run the site and keep you signed in. No advertising trackers.",
+  "h1": "Cookie policy",
+  "heroText": "This site keeps cookies to a minimum. Here is what is set and why.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essential-cookies",
+      "title": "Essential cookies",
+      "body": "We set only the cookies the site needs to function: keeping you signed in after you buy a plan and remembering your checkout session. Without them the paid features cannot work."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No advertising or tracking cookies",
+      "body": "We do not run advertising networks on this site, so there are no ad or cross-site tracking cookies to decline. Your audio never passes through any cookie or tracker: free noise reduction happens in your browser with no uploads."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie policy"
+  }
+}

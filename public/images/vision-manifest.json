@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-14T07:21:32.004Z",
+  "assets": {
+    "/images/podcaster-session.png": {
+      "path": "/images/podcaster-session.png",
+      "width": 731,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of a dark desk with a blurred condenser microphone, an audio interface with mic gain controls and labeled pads, and a white keyboard in moody blue-green evening lighting.",
+      "subjectTags": [
+        "podcast",
+        "microphone",
+        "audio-interface",
+        "desk",
+        "keyboard",
+        "studio"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-14T07:21:32.004Z",
+      "sourceEtag": "910fb3abf223906462c0f58b3e9b2879"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-14T07:21:32.004Z"
+  }
+}

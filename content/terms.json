@@ -1,0 +1,34 @@
+{
+  "title": "Terms of Use — Remove Background Noise From Audio",
+  "description": "The terms of use for Remove Background Noise From Audio: what the service does, acceptable use of the noise reduction tool, and no affiliation with other audio brands.",
+  "h1": "Terms of use",
+  "heroText": "These terms cover the use of this site and its noise reduction tool. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service is",
+      "body": "Remove Background Noise From Audio is an independent site, not affiliated with any audio software brand named on its pages. It removes steady background noise such as fan noise, electrical hum, hiss and static, and room tone from voice recordings, on your device for free or through paid cloud minutes."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Clean only audio you have the right to work with. Do not use the tool to break the law, to strip protections from material you do not own, or to interfere with the site or other visitors."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. AI noise reduction improves speech but does not reconstruct damaged audio, and results vary with the recording. We cannot guarantee a specific outcome, and we are not liable for lost data or indirect losses. Paid plans are governed by the refund page alongside these terms."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "We may update these terms and the tool itself. Continued use of the site after a change means you accept the updated terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of use"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "title": "Remove Background Noise From Audio — Free, No Upload",
+  "description": "Remove background noise from audio in your browser. Free, no upload, no sign-up: the whole file is denoised on your device and you download the cleaned WAV.",
+  "h1": "Remove background noise from audio",
+  "heroText": "Drop a voice recording in and the tool removes steady background noise — fan noise, electrical hum, hiss and static, room tone — right on your own device. Nothing is uploaded, no sign-up is asked, and you get a before and after preview plus the full cleaned track as a WAV export. When your machine is slow on long files, a stronger cloud model is sold on the paid plan: [see what the paid plan adds](/pricing/).",
+  "ctas": [
+    {
+      "label": "Denoise a recording now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plan adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three moves from noisy recording to publishable voice. Every step happens in your browser.",
+      "steps": [
+        {
+          "title": "Drop in your file",
+          "body": "Add an audio or video file from your computer. A podcast episode, an interview, a lecture capture — a voice recording with steady noise underneath it."
+        },
+        {
+          "title": "The model cleans it on your device",
+          "body": "An on-device denoising model separates the voice from the noise floor. Nothing is uploaded while it works, so your file never leaves the machine."
+        },
+        {
+          "title": "Listen to before and after",
+          "body": "Preview the cleaned track against the original. You hear exactly what was taken out before you commit."
+        },
+        {
+          "title": "Download the WAV export",
+          "body": "Save the full cleaned track as a WAV file, ready to drop back into your editor or upload."
+        }
+      ]
+    },
+    {
+      "id": "noise-types",
+      "title": "What it removes",
+      "body": "The tool targets steady background noise: sounds that hold the same character for the whole recording.",
+      "items": [
+        {
+          "title": "Fan noise",
+          "body": "The laptop fan, an air conditioner or a desk fan running under the whole take. Steady broadband noise is the model's strongest case."
+        },
+        {
+          "title": "Electrical hum",
+          "body": "The 50 or 60 cycle hum that mains power puts into a recording through a cheap cable or a bad ground. It sits at one tone and its overtones."
+        },
+        {
+          "title": "Hiss and static",
+          "body": "The soft hiss from a preamp turned up too far, a budget microphone or a long cable run. Constant, even, and easy to separate from speech."
+        },
+        {
+          "title": "Room tone",
+          "body": "The quiet wash a room makes when nobody speaks — the sound an empty bedroom or office adds under every take."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What to expect",
+      "body": "Free noise removal runs on your machine's clock, and the model has real boundaries. Here they are plainly.",
+      "items": [
+        {
+          "title": "Speed depends on your hardware",
+          "body": "A short clip cleans in moments; an hour-long file can take several minutes on an older laptop. The page stays usable while it works."
+        },
+        {
+          "title": "The model downloads once",
+          "body": "The first use fetches the denoising model to your browser. It is a one-time download, then it is cached for later sessions."
+        },
+        {
+          "title": "Steady noise only",
+          "body": "Sudden sounds — a door slam, a siren passing, a dog barking — are not what this model removes. It is built for noise that holds steady under speech."
+        },
+        {
+          "title": "Something sounds off?",
+          "body": "If a result looks wrong to you, write through the form on the [contact page](/contact/) and include the input file and the result you expected."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free here, paid elsewhere",
+      "body": "The free tool here gives the complete result: full denoise audio cleaning, full WAV export, no sign-up and no daily count, because the work happens on your device. Two tools people find first do not work that way. cleanaudio.io locks the full cleaned result behind a payment wall after a 30-second preview ([its pricing page](https://cleanaudio.io/pricing), as of 19 Dec 2026), and cut.audio's free tier caps exports at 10 a day and files at one hour ([its pricing page](https://cut.audio/pricing), as of 19 Dec 2026). The paid plan here sells only what a browser on your machine cannot give you: cloud speed, batch runs and longer files. Nothing about your file is stored — the [privacy policy](/privacy/) says how the two paths handle data."
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Answers to what people ask before dropping a file in. Each adds something the sections above do not already say."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the tool really free?",
+      "answer": "Yes, and not a trial: the full cleaned result and the WAV download are free, with no sign-up and no daily limit, because the denoising runs on your own device. The paid plan exists for speed and volume — a stronger cloud model, batch runs, longer files — not to unlock quality the free tool holds back."
+    },
+    {
+      "question": "Is my audio uploaded anywhere?",
+      "answer": "No, on the free path. The denoising model runs in your browser and the file never leaves your machine. Only the paid cloud service sends your input to the site's server, and it does so only after you buy a plan."
+    },
+    {
+      "question": "What kinds of noise does it remove?",
+      "answer": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or music in the background, are outside what this model cleans."
+    },
+    {
+      "question": "What files can I use, and what do I get back?",
+      "answer": "Drop in an audio file or a video file. The tool cleans the sound and gives you a WAV export of the full track, which you download locally. WAV keeps the cleaned audio uncompressed, so nothing is lost before it reaches your editor."
+    },
+    {
+      "question": "How long does a file take?",
+      "answer": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware. The Creator plan's cloud cleaning returns the same kind of result in seconds instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remove Background Noise From Audio",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Browser tool that removes steady background noise from voice recordings on the visitor's own device and returns a cleaned WAV download.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Creator",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "3-Hour Cloud Pack",
+            "price": "12.49",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the tool really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and not a trial: the full cleaned result and the WAV download are free, with no sign-up and no daily limit, because the denoising runs on your own device. The paid plan exists for speed and volume — a stronger cloud model, batch runs, longer files — not to unlock quality the free tool holds back."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my audio uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, on the free path. The denoising model runs in your browser and the file never leaves your machine. Only the paid cloud service sends your input to the site's server, and it does so only after you buy a plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kinds of noise does it remove?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or music in the background, are outside what this model cleans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What files can I use, and what do I get back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop in an audio file or a video file. The tool cleans the sound and gives you a WAV export of the full track, which you download locally. WAV keeps the cleaned audio uncompressed, so nothing is lost before it reaches your editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a file take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware. The Creator plan's cloud cleaning returns the same kind of result in seconds instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
