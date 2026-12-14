@@ -77,7 +77,7 @@
         },
         {
           "title": "Steady noise only",
-          "body": "Sudden sounds — a door slam, a siren passing, a dog barking — are not what this model removes. It is built for noise that holds steady under speech."
+          "body": "Sudden sounds — a door slam, a siren passing, a dog barking — are not what this model removes. It is built for noise that holds steady under speech. If you would rather do it by hand, the [Audacity noise reduction guide](/audacity-noise-reduction/) walks Audacity's own route step by step."
         },
         {
           "title": "Something sounds off?",

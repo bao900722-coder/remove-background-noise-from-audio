@@ -1,0 +1,113 @@
+{
+  "title": "Audacity Noise Reduction: How It Works + Free Alternative",
+  "description": "How Audacity's Noise Reduction works, a step-by-step guide and its limits — plus a free browser tool that cleans voice recordings without installing anything.",
+  "h1": "How to Remove Background Noise in Audacity (and a Faster Free Alternative)",
+  "heroText": "Audacity's Noise Reduction can clean fan noise, electrical hum and hiss out of a voice recording — but it is a manual, two-pass process on a desktop app you have to install. The free tool on our home page does the same denoising automatically: drop the file in, listen to before and after, export the full result, all in your browser.",
+  "ctas": [
+    {
+      "label": "Denoise a recording free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what paid plans add",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "The short answer",
+      "body": "Yes, Audacity can remove background noise from a recording — steady noise like a fan, a laptop hum or hiss cleans up well. The catch is that it never happens in one move: you capture a noise profile first, then apply the reduction, tuning sensitivity and smoothing by hand until the noise is gone without wrecking the voice. That is the same denoising our browser tool runs automatically — no noise profile to capture, no settings to tune. If you just recorded something and need it clean before you publish, the browser route gets you there in one drop; the rest of this page walks through Audacity's way step by step, so you can pick which suits the job in front of you."
+    },
+    {
+      "id": "how-audacity-works",
+      "title": "How Audacity's Noise Reduction works",
+      "body": "Audacity's Noise Reduction is a two-pass effect built around a sample of the noise itself. Where it earns its keep — and where it falls short:",
+      "items": [
+        {
+          "title": "Pass one: capture a noise profile",
+          "body": "You find a stretch of the recording where nobody speaks — room tone between sentences, a pause before the intro — select it, and have Audacity learn the noise from it. Everything that follows depends on how good and how steady that sample is."
+        },
+        {
+          "title": "Pass two: apply the reduction",
+          "body": "You select the whole track, open the Noise Reduction effect again and set how much reduction to apply, along with sensitivity and frequency smoothing. Too gentle and the noise survives; too aggressive and the voice starts to suffer."
+        },
+        {
+          "title": "Where it falls short",
+          "body": "The profile is a snapshot of one moment, so noise that shifts — a fan that changes speed, a neighbour's door — is treated with settings tuned for a different moment, which is where artifacts creep in. Getting a clean result takes manual tuning, often more than one attempt. And it all happens in a desktop application you have to download and install first."
+        }
+      ]
+    },
+    {
+      "id": "step-by-step",
+      "title": "Removing noise in Audacity, step by step",
+      "body": "If you have Audacity installed and want to do it by hand, this is the standard route.",
+      "items": [
+        {
+          "title": "1. Select a noise-only stretch",
+          "body": "Find a few seconds where only the room speaks — before you start talking, or a pause long enough to hold clean room tone. Select just that stretch."
+        },
+        {
+          "title": "2. Capture the profile",
+          "body": "Go to Effect > Noise Reduction and click Get Noise Profile. Audacity now holds a fingerprint of the noise; there is no confirmation beyond the dialog closing."
+        },
+        {
+          "title": "3. Select the whole recording and apply",
+          "body": "Select all (Ctrl+A / Cmd+A), open Effect > Noise Reduction again, and set the reduction amount, sensitivity and smoothing. Start conservative — you can always run another gentle pass, but a heavy one cannot be undone."
+        },
+        {
+          "title": "4. Listen for the artifacts",
+          "body": "Play the result back against the original. The common damage: a metallic, robotic ring on the voice; swishing or watery sounds under words; consonants that come through chewed up, as if speech itself got labelled noise and removed."
+        }
+      ]
+    },
+    {
+      "id": "when-browser-is-faster",
+      "title": "When browser noise removal is the faster route",
+      "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter: one drop of the file, no noise-profile step, and the tool works out the noise itself. You hear the before and after side by side before you commit, and the full cleaned file exports free. No desktop install stands between you and the result."
+    },
+    {
+      "id": "how-the-tool-works",
+      "title": "How to clean a recording with our free tool",
+      "body": "The tool on our home page runs AI noise reduction on your own device, built for exactly this job. Four steps, no install, no sign-up — and the audio never leaves your browser.",
+      "items": [
+        {
+          "title": "1. Drop the file",
+          "body": "Drag your recording onto the page. Common audio and video formats are accepted."
+        },
+        {
+          "title": "2. It cleans on your device",
+          "body": "The AI model runs right there in your browser — there is no upload step, so the file stays yours."
+        },
+        {
+          "title": "3. Listen before and after",
+          "body": "Play the original against the cleaned version and hear exactly what was removed before you take anything further."
+        },
+        {
+          "title": "4. Export the full file",
+          "body": "Download the complete cleaned recording free — not a preview, the whole thing, with no account required."
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "title": "Denoise your recording now",
+      "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Audacity's noise reduction free?",
+      "answer": "Yes. Audacity is free, open-source software, and Noise Reduction is one of its built-in effects — there is nothing to pay for. The cost is your time: installing the app, capturing a profile and tuning the settings by hand."
+    },
+    {
+      "question": "Why does my voice sound robotic after reduction?",
+      "answer": "That metallic or robotic ring is the effect working too hard. When reduction and sensitivity are set aggressively, the algorithm strips away parts of the voice along with the noise, because steady vocal tones resemble the noise it was taught to remove. Lower the reduction amount, raise the frequency smoothing, or run two gentle passes instead of one heavy one. Our tool avoids the tuning problem by analysing the whole file with an AI model rather than a single profile, so the voice is preserved without you setting anything."
+    },
+    {
+      "question": "What is the easiest way to remove background noise from a recording?",
+      "answer": "The one that asks least of you: drop the file into the free tool on our home page, listen to the before and after, and export. No install, no sign-up, no noise-profile step — and the file is never uploaded, because the cleaning runs in your browser. Audacity remains a good choice when you want hands-on control."
+    }
+  ]
+}
