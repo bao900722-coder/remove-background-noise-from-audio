@@ -19,8 +19,8 @@ function footerGroups(config: SiteConfig): FooterGroup[] {
 }
 
 /** The site's header: brand left, the nav links grouped close to it, the way back to the tool on the right. */
-export function SiteHeader({ config, t }: { config: SiteConfig; t: UiStrings }) {
-  const pathname = usePathname();
+export function SiteHeader({ config, t, currentPath }: { config: SiteConfig; t: UiStrings; currentPath?: string }) {
+  const pathname = currentPath ?? usePathname();
   const links = navItems(config).map((item) => {
     const base = item.href.replace(/\/$/, "") || "/";
     const active = base === "/" ? pathname === "/" : Boolean(pathname && pathname.startsWith(base));

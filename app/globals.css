@@ -329,9 +329,7 @@ input[type="range"]::-moz-range-thumb {
 .bench {
   max-width: 880px;
   margin: 8px auto 0;
-  background: var(--surface);
-  border-radius: 16px;
-  padding: 22px;
+  padding: 4px 0 0;
 }
 .bench .ss-drop {
   border: 1.5px dashed var(--line-strong);
@@ -709,4 +707,333 @@ input[type="range"]::-moz-range-thumb {
 }
 .quiet-reset:hover {
   color: var(--ink, #12212b);
+}
+
+/* ── Inner pages ──────────────────────────────────────────────────────────
+   Pricing, contact and the legal documents share one page shell: the same
+   container edge, the same head treatment, the same reading measure. */
+
+.page-shell,
+.legal-page,
+.contact-page,
+.pricing-page {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.legal-page {
+  padding-block: clamp(32px, 6vw, 64px) 96px;
+}
+
+.legal-head {
+  max-width: 72ch;
+}
+
+.legal-head h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 12px;
+}
+
+.legal-lead {
+  color: var(--text-muted);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.legal-updated {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+.legal-toc {
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.legal-toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.legal-toc a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.legal-toc a:hover {
+  color: var(--accent);
+}
+
+.legal-body {
+  max-width: 72ch;
+  display: grid;
+  gap: 40px;
+}
+
+.legal-section h2 {
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.legal-section p {
+  margin: 0 0 12px;
+}
+
+.legal-section a {
+  color: var(--accent);
+}
+
+/* Contact */
+
+.contact-page {
+  padding-block: clamp(32px, 6vw, 64px) 96px;
+}
+
+.contact-head {
+  max-width: 72ch;
+  margin-bottom: 40px;
+}
+
+.contact-head h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 12px;
+}
+
+.contact-lead {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) 7fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: start;
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.contact-field {
+  display: grid;
+  gap: 6px;
+}
+
+.contact-field > span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.contact-field input,
+.contact-field textarea {
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  padding: 12px 14px;
+  font: inherit;
+  min-height: 44px;
+  width: 100%;
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  border-color: var(--accent);
+  outline-offset: 0;
+}
+
+.contact-send {
+  justify-self: start;
+  min-height: 48px;
+}
+
+.contact-status {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  min-height: 1.2em;
+}
+
+.contact-status.is-fail {
+  color: var(--bad);
+}
+
+.contact-aside {
+  display: grid;
+  gap: 32px;
+}
+
+.contact-block h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.contact-block-lead {
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.contact-card {
+  background: var(--surface-alt);
+  border-radius: var(--radius-control);
+  padding: 18px;
+}
+
+.contact-card h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.contact-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Pricing */
+
+.pricing-page {
+  padding-bottom: 0;
+}
+
+.pricing-head {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding-block: clamp(32px, 6vw, 64px) 56px;
+  text-align: center;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+.pricing-head h1 {
+  font-size: clamp(30px, 4.5vw, 44px);
+  margin: 0;
+  max-width: 24ch;
+}
+
+.pricing-lead {
+  color: var(--text-muted);
+  font-size: 17px;
+  margin: 0;
+}
+
+.pricing-cta {
+  min-height: 48px;
+  padding-inline: 28px;
+}
+
+.pricing-note {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+  margin: 20px auto 0;
+  max-width: 60ch;
+}
+
+/* ── at-rest surface fixes (space instead of hairlines, fills instead of 1px
+   outlines, no shadows at rest, readable measure for running text) ── */
+.ss-faq { border-block-start: none; gap: 8px; }
+.ss-faq-item { border-block-end: none; }
+.ss-faq-answer { max-width: 80ch; }
+.ss-plan { border: none; background: var(--surface-alt); }
+.ss-plan[data-featured] { box-shadow: none; border: 2px solid var(--accent); }
+main p { max-width: 80ch; }
+.contact-closing {
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  padding-block: 44px 8px;
+}
+
+.ss-plan-soon {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 5px 12px;
+  margin: 0;
+}
+
+.ss-plan-flag {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.pricing-table caption {
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+
+.pricing-table th,
+.pricing-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.pricing-table thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 14px;
+  border-bottom-color: var(--line-strong);
+}
+
+.pricing-table tbody th {
+  font-weight: 600;
+}
+
+.pricing-table tbody tr:last-child th,
+.pricing-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 720px) {
+  .pricing-table th,
+  .pricing-table td {
+    white-space: normal;
+    padding: 10px 10px;
+  }
 }

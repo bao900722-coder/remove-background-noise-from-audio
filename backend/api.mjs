@@ -46,6 +46,7 @@ export async function handleApi(request, env) {
     if (path === "/api/auth/start" && method === "GET") return authStart(request, env);
     if (path === "/api/auth/callback" && method === "GET") return authCallback(request, env, url);
     if (path === "/api/auth/signout" && (method === "GET" || method === "POST")) return authSignout(request);
+    if (path === "/api/auth/logout" && (method === "GET" || method === "POST")) return authSignout(request);
     if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
     if (path === "/api/denoise/cloud" && method === "POST") return cloudPost(request, env);
     if (path.startsWith("/api/denoise/cloud/") && method === "GET") {

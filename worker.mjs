@@ -187,7 +187,7 @@ export default {
 // Preview responses (any non-production environment, including a local dev
 // run) carry X-Robots-Tag: noindex, nofollow so nothing a preview serves is
 // crawled; production carries no robots header.
-function withTransportHeaders(response, request, env) {
+async function withTransportHeaders(response, request, env) {
   const headers = new Headers(response.headers);
   const preview = env.SHIPSITE_ENVIRONMENT !== "production";
   if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");

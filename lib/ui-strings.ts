@@ -27,11 +27,11 @@ const primary = {
   closingAria: "Back to the tool",
   faqTitle: "Questions people ask before cleaning a recording",
   closingTitle: "Ready to hear the difference?",
-  closingLine: "Drop in your recording, clean it, compare both versions, and download the cleaned WAV — everything on your device.",
+  closingLine: "Drop in your recording, clean it, compare both versions, then download the cleaned WAV. Everything runs on your device.",
 
   // --- tool: input ---
   dropTitle: "Drop a voice recording here",
-  dropSubtitle: "or pick a file — MP3, WAV, M4A, FLAC, OGG, WebM, MP4 · up to 100 MB",
+  dropSubtitle: "or pick a file: MP3, WAV, M4A, FLAC, OGG, WebM, MP4, up to 100 MB",
   statFormatValue: "48 kHz mono WAV",
   savedAsValue: "cleaned-recording.wav",
   chooseFile: "Choose file",
@@ -49,7 +49,7 @@ const primary = {
   primaryRetry: "Try again",
 
   // --- tool: privacy + model notes (one hint line each) ---
-  privacyLine: "Cleaned on your device — the file never leaves your browser.",
+  privacyLine: "Cleaned on your device: the file never leaves your browser.",
   modelNote: "First run downloads the noise model (~0.2 MB) from this site. Once, then it is cached.",
 
   // --- tool: progress stages ---
@@ -80,7 +80,7 @@ const primary = {
   // --- tool: errors ---
   errorTooLarge: "This file is over 100 MB. Trim it first, or clean a shorter stretch.",
   errorType: "That file is not an audio or video recording. Try MP3, WAV, M4A, FLAC, OGG, WebM or MP4.",
-  errorDecode: "This recording could not be opened. It may be damaged or use a rare codec — try MP3 or WAV.",
+  errorDecode: "This recording could not be opened. It may be damaged or use a rare codec. Try MP3 or WAV.",
   errorModel: "The noise model could not be loaded. Check your connection and try again.",
   errorUnknown: "Cleaning failed. Try again with the same file.",
 
@@ -91,7 +91,7 @@ const primary = {
   contactSend: "Send message",
   contactSending: "Sending…",
   contactOk: "Message stored. A reply goes to {email}.",
-  contactFail: "The message could not be stored — please try again.",
+  contactFail: "The message could not be stored. Please try again.",
   contactInvalidEmail: "Please enter the email address the reply should go to.",
 
   // --- pricing (free-first) ---
@@ -100,6 +100,22 @@ const primary = {
   planFreeTerms: "forever, no account",
   comingSoon: "Paid plans are coming soon",
   comingSoonNote: "Cloud cleaning and faster batch processing are on the way. The on-device cleaning on this page stays free.",
+  billingMonthly: "Monthly",
+  billingAnnual: "Yearly",
+  billingSave: "Save 17% with yearly billing",
+  recommended: "Recommended",
+  checkoutCta: "Get {plan}",
+  checkoutPack: "Buy the pack",
+  cardTermsMonth: "Billed monthly · cancel anytime",
+  cardTermsYear: "Billed yearly · cancel anytime",
+  cardTermsPack: "Billed once · minutes never expire",
+  perMinutePack: "≈ $0.07 per cloud minute",
+  pricePerMonth: "/mo",
+  priceOnce: "once",
+  legalTocLabel: "On this page",
+  legalUpdated: "Last updated",
+  checkoutPending: "Checkout is not connected yet. Every price above is the amount it will charge when the store opens.",
+  compareTitle: "What each plan includes",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
