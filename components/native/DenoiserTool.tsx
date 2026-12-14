@@ -460,6 +460,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
       <div className="capability-actions">
         <PrimaryAction
           className="bench-primary"
+          data-tool-primary=""
           aria-disabled={working || !fileMeta ? "true" : undefined}
           aria-busy={working ? "true" : undefined}
           hint={failure ? failure.text : !fileMeta ? t.primaryNotReady : undefined}
