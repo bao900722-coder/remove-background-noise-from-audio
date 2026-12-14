@@ -1090,6 +1090,7 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-1G4PDVFC5X"
   }
