@@ -5,7 +5,7 @@
   "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure through Stripe, and subscriptions can be cancelled any time.",
   "ctas": [
     {
-      "label": "Denoise a recording free",
+      "label": "Remove the noise from a recording — free",
       "href": "/",
       "primary": true
     }

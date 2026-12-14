@@ -5,7 +5,7 @@
   "heroText": "Audacity's Noise Reduction can clean fan noise, electrical hum and hiss out of a voice recording — but it is a manual, two-pass process on a desktop app you have to install. The free tool on our home page does the same denoising automatically: drop the file in, listen to before and after, export the full result, all in your browser.",
   "ctas": [
     {
-      "label": "Denoise a recording free",
+      "label": "Remove the noise from a recording — free",
       "href": "/",
       "primary": true
     },

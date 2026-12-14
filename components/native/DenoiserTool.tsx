@@ -394,7 +394,9 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     ? formatMessage(t.primaryWorking, { percent: String(work.percent) })
     : phase === "error"
       ? t.primaryRetry
-      : t.primaryReady;
+      : !fileMeta
+        ? t.chooseFile
+        : t.primaryReady;
 
   const noiseLabel = done && done.noiseDb >= 0.1 ? `−${done.noiseDb.toFixed(1)} dB` : "0.0 dB";
 
@@ -459,9 +461,9 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
         <PrimaryAction
           className="bench-primary"
           data-tool-primary=""
-          aria-disabled={working || !fileMeta ? "true" : undefined}
+          aria-disabled={working ? "true" : undefined}
           aria-busy={working ? "true" : undefined}
-          hint={failure ? failure.text : !fileMeta ? t.primaryNotReady : undefined}
+          hint={failure ? failure.text : undefined}
           onClick={onPrimary}
         >
           {primaryLabel}
