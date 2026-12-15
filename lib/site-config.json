@@ -891,9 +891,9 @@
       "Take the audio or video file the visitor drops in, remove steady background noise (fan, hum, hiss, room tone) from speech with an on-device denoising model, and return the cleaned track for preview and full local WAV download."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1102,14 +1102,6 @@
   "contactEmail": "hello@audio.yizuolab.com",
   "footerNote": "Remove Background Noise From Audio is an independent site run by its owner and is not affiliated with any audio software brand named on its pages. Free noise reduction runs on your own device; paid cloud minutes are sold per the pricing page.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-1G4PDVFC5X"
   }
