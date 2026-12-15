@@ -6,24 +6,29 @@
   "ctas": [],
   "sections": [
     {
+      "body": "Remove Background Noise From Audio is an independent site, not affiliated with any audio software brand named on its pages. It removes steady background noise such as fan noise, electrical hum, hiss and static, and room tone from voice recordings, on your device for free or through paid cloud minutes.",
       "id": "service",
-      "title": "What the service is",
-      "body": "Remove Background Noise From Audio is an independent site, not affiliated with any audio software brand named on its pages. It removes steady background noise such as fan noise, electrical hum, hiss and static, and room tone from voice recordings, on your device for free or through paid cloud minutes."
+      "title": "What the service is"
     },
     {
+      "body": "Clean only audio you have the right to work with. Do not use the tool to break the law, to strip protections from material you do not own, or to interfere with the site or other visitors.",
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Clean only audio you have the right to work with. Do not use the tool to break the law, to strip protections from material you do not own, or to interfere with the site or other visitors."
+      "title": "Acceptable use"
     },
     {
+      "body": "These terms stay in effect for as long as you use the service.\n\nIf you seriously break these terms — for example using the tool in ways forbidden under Acceptable use, attempting fraud or abuse, or interfering with the site or other visitors — we may:\n\n- Suspend or terminate your access to the service, in whole or in part, with or without advance notice where the breach is serious;\n- Cancel any cloud minutes or other paid allowances you have bought, without refund for allowances consumed by the violating use;\n- Refuse further customer support for the account involved;\n- Take any other step the law allows.\n\nWhere the problem can be fixed, we will usually warn you first and give you a chance to correct it before ending your access. If we suspend or terminate your account for something other than your own breach, we will refund the unused portion of any prepaid cloud minutes.\n\nYou can stop using the service at any time. Questions about termination: hello@audio.yizuolab.com.",
+      "id": "term-termination",
+      "title": "Term & termination"
+    },
+    {
+      "body": "The service is provided as is. AI noise reduction improves speech but does not reconstruct damaged audio, and results vary with the recording. We cannot guarantee a specific outcome, and we are not liable for lost data or indirect losses. Paid plans are governed by the refund page alongside these terms.",
       "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The service is provided as is. AI noise reduction improves speech but does not reconstruct damaged audio, and results vary with the recording. We cannot guarantee a specific outcome, and we are not liable for lost data or indirect losses. Paid plans are governed by the refund page alongside these terms."
+      "title": "No warranty"
     },
     {
+      "body": "We may update these terms and the tool itself. Continued use of the site after a change means you accept the updated terms.",
       "id": "changes",
-      "title": "Changes",
-      "body": "We may update these terms and the tool itself. Continued use of the site after a change means you accept the updated terms."
+      "title": "Changes"
     }
   ],
   "schema": {
