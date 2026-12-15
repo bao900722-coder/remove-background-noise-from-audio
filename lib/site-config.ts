@@ -201,6 +201,17 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's measurement tags (Shipsite keeps them current). SiteAnalytics
+   *  appends each one on the production build only. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    /** Cloudflare Web Analytics' beacon token. */
+    cloudflare?: string;
+    /** The loader URL comes from the config, never from the site's code. */
+    plausible?: { src?: string; domain?: string };
+  } | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
