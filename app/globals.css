@@ -1032,10 +1032,12 @@ input[type="range"]::-moz-range-thumb {
    outlines, no shadows at rest, readable measure for running text) ── */
 .ss-faq { border-block-start: none; gap: 8px; }
 .ss-faq-item { border-block-end: none; }
-.ss-faq-answer { max-width: 80ch; }
+.ss-faq-answer { max-width: 70ch; }
 .ss-plan { border: none; background: var(--surface-alt); }
 .ss-plan[data-featured] { box-shadow: none; border: 2px solid var(--accent); }
-main p { max-width: 80ch; }
+/* 70ch, not the platform's 80ch: Public Sans's "0" is narrow, so 80ch fits
+   ~100 average characters a line — past the ~90 the eye can follow. */
+main p { max-width: 70ch; }
 .contact-closing {
   text-align: center;
   display: grid;
