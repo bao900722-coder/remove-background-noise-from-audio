@@ -60,6 +60,7 @@ export async function handleApi(request, env) {
       return cloudStatus(request, env, jobId);
     }
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
+    if (path === "/api/pay/status" && method === "GET") return payStatus(request, env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
@@ -414,6 +415,19 @@ import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 // Its bindings are PAYMENT_MERCHANT_ID + PAYMENT_PRIVATE_KEY (live) and the
 // PAYMENT_TEST_* pair, which exists on the preview Worker only: the Worker picks
 // its keys by the environment it runs in, never by which keys it finds.
+/** GET /api/pay/status — reports what checkout runs on: bound keys, mode, project and the tier→product ids it charges with. */
+function payStatus(request, env) {
+  const configured = paymentsConfigured(env);
+  const productMap = configured ? waffoProducts(env) : {};
+  const productIds = Object.values(productMap).filter((id) => typeof id === "string" && id);
+  return json({
+    keysBound: Boolean(configured && productIds.length > 0),
+    mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test",
+    project: env.SHIPSITE_PROJECT_ID || null,
+    products: productIds.length ? productMap : null,
+  });
+}
+
 function paymentsConfigured(env) {
   if (!env.PAYMENT_PROVIDER) return false;
   const provider = String(env.PAYMENT_PROVIDER).toLowerCase();
@@ -594,14 +608,20 @@ async function payCheckout(request, env) {
     }
     return json({ error: "invalid_plan" }, 400);
   }
-  const session = await readSession(request, env);
+  let session = await readSession(request, env);
   if (!session) {
-    // A visitor who is not signed in signs in first; the callback carries the
-    // checkout on from where it stopped.
-    return seeOther(
-      new URL("/api/auth/google/start", url.origin).toString(),
-      `${SIGNIN_NEXT_COOKIE}=${encodeURIComponent(url.pathname + url.search)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
-    );
+    if (probe) {
+      // QA's probe is not a buyer: it opens the checkout in test mode with the
+      // platform's probe identity so the redirect can be measured end to end.
+      session = { account_id: "qa-probe", email: "probe+qa@example.com" };
+    } else {
+      // A visitor who is not signed in signs in first; the callback carries the
+      // checkout on from where it stopped.
+      return seeOther(
+        new URL("/api/auth/google/start", url.origin).toString(),
+        `${SIGNIN_NEXT_COOKIE}=${encodeURIComponent(url.pathname + url.search)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
+      );
+    }
   }
   const attr = checkoutAttribution(url);
   const metadata = { shipsite_plan: planId, buyerIdentity: session.account_id };
@@ -613,7 +633,7 @@ async function payCheckout(request, env) {
   if (attr.landing) metadata.shipsite_landing = attr.landing;
   const externalId = `ord_${hex16()}`;
   try {
-    const result = await waffoClient(env).checkout.createSession({
+    const result = await waffoClient(env).checkout.anonymous.create({
       productId,
       currency: "USD",
       buyerEmail: session.email || undefined,
