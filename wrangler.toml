@@ -23,6 +23,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-1e7cccce-c6a-remove-backgrou.shipsite-previe
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_1e7cccce-c6a"
 WAFFO_STORE_ID = "STO_2yqFBZXazy3p8IgBcfcrnX"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_PRODUCTS = '{"creator":"PROD_16JLK2KtuivfP1Xz2133tY","creator-annual":"PROD_2eCd6TBqqeExt2JZIGsy1U","studio":"PROD_6w0IAvzIjHirD4uE2YVh2C","studio-annual":"PROD_7l5rgxQSBgylllJFvBDUEo","pack-3h":"PROD_3o21wYX5vF15JHLlqmFKzJ"}'
 
 [env.preview]
 name = "remove-background-noise-from-audio-preview"
@@ -50,6 +52,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-1e7cccce-c6a-remove-backgrou.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_1e7cccce-c6a"
 WAFFO_STORE_ID = "STO_2yqFBZXazy3p8IgBcfcrnX"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_PRODUCTS = '{"creator":"PROD_16JLK2KtuivfP1Xz2133tY","creator-annual":"PROD_2eCd6TBqqeExt2JZIGsy1U","studio":"PROD_6w0IAvzIjHirD4uE2YVh2C","studio-annual":"PROD_7l5rgxQSBgylllJFvBDUEo","pack-3h":"PROD_3o21wYX5vF15JHLlqmFKzJ"}'
 
 [env.production]
 name = "remove-background-noise-from-audio"
@@ -77,3 +81,5 @@ NEXT_PUBLIC_SITE_URL = "https://audio.yizuolab.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_1e7cccce-c6a"
 WAFFO_STORE_ID = "STO_2yqFBZXazy3p8IgBcfcrnX"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_PRODUCTS = '{"creator":"PROD_16JLK2KtuivfP1Xz2133tY","creator-annual":"PROD_2eCd6TBqqeExt2JZIGsy1U","studio":"PROD_6w0IAvzIjHirD4uE2YVh2C","studio-annual":"PROD_7l5rgxQSBgylllJFvBDUEo","pack-3h":"PROD_3o21wYX5vF15JHLlqmFKzJ"}'
