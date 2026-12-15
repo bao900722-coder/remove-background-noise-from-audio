@@ -47,7 +47,7 @@ export async function handleApi(request, env) {
     // Google's flow names the entry point /api/auth/google/start; AccountArea
     // builds its links from it, so it is the same start route, not a second one.
     if (path === "/api/auth/google/start" && method === "GET") return authStart(request, env);
-    if (path === "/api/auth/callback" && method === "GET") return authCallback(request, env, url);
+    if (path === "/api/auth/google/callback" && method === "GET") return authCallback(request, env, url);
     if (path === "/api/auth/signout" && (method === "GET" || method === "POST")) return authSignout(request);
     if (path === "/api/auth/logout" && (method === "GET" || method === "POST")) return authSignout(request);
     if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
@@ -198,13 +198,13 @@ function authStart(request, env) {
   const state = hex16();
   const google = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   google.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
-  google.searchParams.set("redirect_uri", new URL("/api/auth/callback", request.url).toString());
+  google.searchParams.set("redirect_uri", new URL("/api/auth/google/callback", request.url).toString());
   google.searchParams.set("response_type", "code");
   google.searchParams.set("scope", "openid email profile");
   google.searchParams.set("state", state);
   google.searchParams.set("prompt", "select_account");
   return redirect(google.toString(), {
-    "set-cookie": `${OAUTH_STATE_COOKIE}=${state}; Path=/api/auth/callback; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
+    "set-cookie": `${OAUTH_STATE_COOKIE}=${state}; Path=/api/auth/google/callback; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
   });
 }
 
@@ -222,7 +222,7 @@ async function authCallback(request, env, url) {
       code,
       client_id: env.GOOGLE_CLIENT_ID,
       client_secret: env.GOOGLE_CLIENT_SECRET,
-      redirect_uri: new URL("/api/auth/callback", request.url).toString(),
+      redirect_uri: new URL("/api/auth/google/callback", request.url).toString(),
       grant_type: "authorization_code",
     }),
   });
@@ -244,7 +244,7 @@ async function authCallback(request, env, url) {
   const signature = await hmacHex(sessionSecret(env), encoded);
   const cookies = [
     `${SESSION_COOKIE}=${encoded}.${signature}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
-    `${OAUTH_STATE_COOKIE}=; Path=/api/auth/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
+    `${OAUTH_STATE_COOKIE}=; Path=/api/auth/google/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
   ];
   return redirect(new URL("/?signed_in=1", request.url).toString(), { "set-cookie": cookies });
 }

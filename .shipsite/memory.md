@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-15 · 业主提供了 Waffo 店铺 ID：STO_2yqFBZXazy3p8IgBcfcrnX — owner's words: "正式收款用 Waffo 店铺 ID STO_2yqFBZXazy3p8IgBcfcrnX，店铺域名已添加 https://audio.yizuolab.com/，站长确认过。" (from dijiang:turn_40f3e5d6d05c4ddd91a8)
 
 ## Never do
 _(none yet)_
@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-14 · Paywall moments per pricing contract: WaitCompare beside the on-device progress bar after wait_offer_after_seconds=15, OfferCard at the result only for video audio track cleaning (Studio); both have paid_seconds=null so  — why: Pricing contract (monetization/1.3) defines the moments with paid_seconds:null; WaitCompare renders nothing while a side's seconds are unknown, so the honest free-first state is no card, wired to appear on its own once cloud connects. (from run_57aa45aa-f60)
 
 ## Open issues
+- 2026-12-15 · Live payments blocked on site code: deployed backend/api.mjs /api/pay/* are stubs — payCheckout/payWebhook return payments_not_configured (guard wants STRIPE_SECRET_KEY/PAYMENT_SECRET_KEY, never Waffo) and /api/pay/statu — why: Repair run 2026-12-15: task's stop-case "handler points elsewhere" verified on the live domain (GET /api/pay/status → 404 not_found; /api/pay/plan → checkout_available:false, provider waffo). Next payments run must first implement the Waffo handler (checkout/s (from run_9e2802b2-278)
 - 2026-12-15 · Free-first floor free_first_entry_points: the Google sign-in control waits for the payment platform to connect (P26 hides a CTA into an unfinished flow). components/AccountArea.tsx and /api/auth/* are live and ready; the — why: Repair 2026-12-15: rendering <AccountArea /> at header actions (orq_rullaiuyup) fails every build check while Waffo payments are unconnected; when the platform turns sign-in on, re-add <AccountArea /> in SiteChrome.tsx actions after the header-cta (phone menu  (from run_d037f7c5-d4b)
 - 2026-12-15 · Free-first floor free_first_entry_points blocks the owner's Google sign-in button: floor premise is "domain OR Google sign-in OR payment platform not connected", and Waffo payments are unconnected (/api/pay/status → {"er — why: Repair run 2026-12-15: <AccountArea /> rendered in SiteChrome.tsx header actions and verified live (desktop + mobile Playwright), but quick_check/run_build_check fail on the floor at SiteChrome.tsx:46; editing lib/site-config.json freeFirstLaunch does not chan (from run_4c595e30-b0b)
 - 2026-12-14 · 谷歌站长（GSC）接入：站点侧已全部就绪（域名 audio.yizuolab.com 已解析上线、sitemap.xml、robots.txt、GA4 G-1G4PDVFC5X 已在生产页加载），等站长本人在 search.google.com/search-console 登录并添加属性；URL 前缀属性可用「Google Analytics」法一键验证（站长需有该 GA4 资源编辑权限），域名属性则把 GSC 给的 DNS TXT  — why: 站长 B1 请求（登录并授权 Google Search Console）只能由站长用其 Google 账号完成，站点侧无法代登录；已连续两个版本被提醒，本版本已备齐站点侧并发给操作说明。 (from run_ced4a036-3f1)
