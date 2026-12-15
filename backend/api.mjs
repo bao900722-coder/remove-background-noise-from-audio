@@ -64,6 +64,7 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
+    if (path === "/api/pay/restore" && method === "GET") return payRestore(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
     if (path === "/api/_site/contact" && method === "POST") return siteContact(request, env);
     if (path === "/api/_site/events" && method === "POST") return siteEvents(request, env);
@@ -745,8 +746,63 @@ async function payPortal(request, env) {
   }
 }
 
-const WEBHOOK_EVENT_ID = /^[a-z0-9_.:-]{1,120}$/i;
+// Restore purchase: a signed-in, verified Google identity is matched
+// server-side against the email the buyer paid with. A return URL never
+// grants anything; the session cookie does.
+async function payRestore(request, env) {
+  const url = new URL(request.url);
+  const session = await readSession(request, env);
+  if (!session) {
+    if (!wantHtml(request)) return json({ error: "auth_required" }, 401);
+    return seeOther(
+      new URL("/api/auth/google/start", url.origin).toString(),
+      `${SIGNIN_NEXT_COOKIE}=${encodeURIComponent(url.pathname + url.search)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
+    );
+  }
+  if (!env.DB) {
+    if (wantHtml(request)) return visitorPage("Purchase restore unavailable", ["The store database is not connected right now. Please try again later."]);
+    return json({ error: "storage_unavailable" }, 503);
+  }
+  const current = await tierOf(env, session.account_id);
+  if (current && current !== "free") {
+    if (wantHtml(request)) return visitorPage("Your plan is already active", ["The paid plan this account holds is active, so there is nothing to restore. Manage or cancel it from the billing portal."]);
+    return json({ restored: true, plan: current });
+  }
+  const email = String(session.email ?? "").trim().toLowerCase();
+  let row = null;
+  if (email) {
+    row = await env.DB
+      .prepare("SELECT tier, subscription_id, order_id FROM shipsite_orders WHERE lower(email) = ?1 AND status IN ('paid', 'active') ORDER BY created_at DESC LIMIT 1")
+      .bind(email)
+      .first();
+  }
+  if (!row) {
+    if (wantHtml(request)) {
+      return visitorPage("No purchase found for this account", [
+        `No paid plan is recorded under ${email || "this account"}. If you paid with a different email, sign in with that Google account instead.`,
+        "An active subscription is managed from the billing portal on the pricing page.",
+      ]);
+    }
+    return json({ restored: false, plan: null });
+  }
+  const now = nowIso();
+  await env.DB
+    .prepare(
+      "INSERT INTO entitlements (account_id, tier, status, subscription_id, order_id, provider, created_at, updated_at) VALUES (?1, ?2, 'active', ?3, ?4, 'waffo', ?5, ?5) ON CONFLICT(account_id) DO UPDATE SET tier = excluded.tier, status = 'active', subscription_id = excluded.subscription_id, order_id = excluded.order_id, updated_at = excluded.updated_at"
+    )
+    .bind(session.account_id, row.tier, row.subscription_id ?? null, row.order_id ?? null, now)
+    .run();
+  const name = TIERS[row.tier]?.name ?? row.tier;
+  if (wantHtml(request)) {
+    return visitorPage(`Purchase restored — your ${name} plan is back`, [
+      `Your ${name} plan is active again on this account: its cloud minutes and paid limits are ready the next time you clean a file.`,
+      "Manage or cancel the subscription from the billing portal on the pricing page.",
+    ]);
+  }
+  return json({ restored: true, plan: row.tier });
+}
 
+const WEBHOOK_EVENT_ID = /^[a-z0-9_.:-]{1,120}$/i;
 async function payWebhook(request, env) {
   if (!paymentsConfigured(env)) return json({ error: "payments_not_configured" }, 503);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);

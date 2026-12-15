@@ -1,5 +1,5 @@
 {
-  "title": "Pricing — Remove Background Noise From Audio",
+  "title": "Background Noise Remover Pricing — Remove Background Noise From Audio",
   "description": "Plans for cleaning voice recordings: free on-device noise removal with full WAV export, cloud speed from $9.99 a month, or a one-time 3-hour pack.",
   "h1": "Pricing: plans for clean voice recordings",
   "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure, and subscriptions can be cancelled any time.",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Creator yearly — for those staying",
-          "body": "$8.25 a month, billed $99 yearly. Save 17% against the monthly price. Every allowance matches the monthly Creator plan: the same cloud minutes, batch size and file-length limit."
+          "body": "$8.25 a month, billed $99 a year. That first year costs $20.88 less than twelve regular monthly payments of $9.99. Every allowance matches the monthly Creator plan: the same cloud minutes, batch size and file-length limit."
         },
         {
           "title": "Studio — multi-episode producers who work against a clock",
@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio yearly — the same, for the year",
-          "body": "$16.58 a month, billed $199 yearly. Save 17% against the monthly price. The same 400 cloud minutes, 20-file batches, priority queue and video audio track cleaning as the monthly Studio plan."
+          "body": "$16.58 a month, billed $199 yearly. Manage or cancel it any time from the billing portal — the button under the plans below, or the same control in your account menu. The same 400 cloud minutes, 20-file batches, priority queue and video audio track cleaning as the monthly Studio plan."
         },
         {
           "title": "3-Hour Cloud Pack — buy cloud minutes once",
@@ -184,7 +184,7 @@
     },
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, at any time from your account. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
+      "answer": "Yes, at any time from the billing portal — the Manage subscription button under the plans on this page, or the same control in your account menu. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
     },
     {
       "question": "Do the pack's minutes expire?",
@@ -253,7 +253,7 @@
             "name": "Can I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, at any time from your account. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
+              "text": "Yes, at any time from the billing portal — the Manage subscription button under the plans on this page, or the same control in your account menu. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
             }
           },
           {

@@ -39,7 +39,7 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
           </Section>
         ) : null}
         <Closing
-          id="closing"
+          id="cta"
           title={cta?.title ?? t.closingTitle}
           line={cta?.body ?? t.closingLine}
           action={

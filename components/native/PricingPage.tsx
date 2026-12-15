@@ -184,6 +184,12 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                     );
                   })}
                 </Plans>
+                <p className="ss-plan-terms">
+                  Subscriptions are managed and cancelled from the billing portal:{" "}
+                  <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a>
+                  {" · "}
+                  <a href="/api/pay/restore" data-shipsite-restore-purchase>Restore a purchase</a>
+                </p>
               </Section>
             );
           }

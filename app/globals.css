@@ -389,9 +389,6 @@ input[type="range"]::-moz-range-thumb {
 .capability-actions {
   margin-top: 18px;
 }
-.capability-actions .ss-primary {
-  width: 100%;
-}
 .hint {
   margin: 10px 2px 0;
   color: var(--text-muted);
