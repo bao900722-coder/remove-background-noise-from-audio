@@ -166,6 +166,21 @@ async function hmacHex(secret, message) {
   return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+// base64url of a UTF-8 encoding of `text` (btoa alone throws on non-Latin1
+// characters such as a Chinese profile name — Cloudflare Error 1101).
+function base64UrlEncode(text) {
+  let binary = "";
+  for (const byte of TEXT_ENCODER.encode(text)) binary += String.fromCharCode(byte);
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
+// Inverse of base64UrlEncode; also decodes the legacy ASCII-only payload
+// format byte-for-byte, so existing cookies keep working.
+function base64UrlDecode(encoded) {
+  const binary = atob(encoded.replaceAll("-", "+").replaceAll("_", "/"));
+  return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
+}
+
 async function readSession(request, env) {
   const raw = parseCookies(request)[SESSION_COOKIE];
   const secret = sessionSecret(env);
@@ -176,7 +191,7 @@ async function readSession(request, env) {
   const signature = raw.slice(dot + 1);
   if (!safeEqual(signature, await hmacHex(secret, encoded))) return null;
   try {
-    const data = JSON.parse(atob(encoded.replaceAll("-", "+").replaceAll("_", "/")));
+    const data = JSON.parse(base64UrlDecode(encoded));
     return data && typeof data.account_id === "string" && data.account_id ? data : null;
   } catch {
     return null;
@@ -240,7 +255,7 @@ async function authCallback(request, env, url) {
     name: String(info.name ?? "").slice(0, 120),
     iat: Date.now(),
   };
-  const encoded = btoa(JSON.stringify(payload)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  const encoded = base64UrlEncode(JSON.stringify(payload));
   const signature = await hmacHex(sessionSecret(env), encoded);
   const cookies = [
     `${SESSION_COOKIE}=${encoded}.${signature}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
@@ -391,18 +406,131 @@ async function cloudDownload(request, env, jobId) {
   });
 }
 
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+
 // ---------- payments (/api/pay/*) ----------
 
+// The owner's payment platform for this site is Waffo (SHIPSITE_PAYMENT_PROVIDER).
+// Its bindings are PAYMENT_MERCHANT_ID + PAYMENT_PRIVATE_KEY (live) and the
+// PAYMENT_TEST_* pair, which exists on the preview Worker only: the Worker picks
+// its keys by the environment it runs in, never by which keys it finds.
 function paymentsConfigured(env) {
-  return Boolean(env.PAYMENT_PROVIDER && (env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY));
+  if (!env.PAYMENT_PROVIDER) return false;
+  const provider = String(env.PAYMENT_PROVIDER).toLowerCase();
+  if (provider === "waffo") {
+    return Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+  }
+  if (provider === "stripe") {
+    return Boolean(env.STRIPE_SECRET_KEY);
+  }
+  return Boolean(env.PAYMENT_SECRET_KEY);
+}
+
+/** The merchant key pair this Worker's environment charges with. */
+function merchantKeys(env) {
+  if (String(env.PAYMENT_PROVIDER || "").toLowerCase() === "waffo") {
+    return { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY };
+  }
+  return { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY };
+}
+
+const SIGNIN_NEXT_COOKIE = "shipsite_next";
+const ATTR_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+const MOMENT_RE = /^(wait|limit|result|export|return|page)$/;
+
+function seeOther(location, setCookie) {
+  const headers = { location };
+  if (setCookie) headers["set-cookie"] = setCookie;
+  return new Response(null, { status: 302, headers });
+}
+
+/** The Waffo client this Worker's environment signs requests with (the gateway derives test/prod from the key). */
+function waffoClient(env) {
+  return new WaffoPancake({ merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY });
+}
+
+/** The tier → provider product ids this Worker's environment charges with (the WAFFO_PRODUCTS var, JSON). */
+function waffoProducts(env) {
+  try {
+    const map = JSON.parse(env.WAFFO_PRODUCTS || "{}");
+    return map && typeof map === "object" && !Array.isArray(map) ? map : {};
+  } catch {
+    return {};
+  }
+}
+
+/** sfr/offer/variant/moment (and sid/landing in session mode): each kept only when short and plain. */
+function checkoutAttribution(url) {
+  const q = url.searchParams;
+  const pick = (name, re) => {
+    const value = q.get(name) || "";
+    return re.test(value) ? value : null;
+  };
+  return {
+    ref: pick("sfr", /^[0-9a-f]{16}$/i),
+    offer: pick("offer", ATTR_RE),
+    variant: pick("variant", ATTR_RE),
+    moment: pick("moment", MOMENT_RE),
+    sid: pick("sid", /^[0-9a-f]{16}$/i),
+    landing: pick("landing", /^\/[a-z0-9/._-]{0,199}$/i),
+  };
+}
+
+/** checkout_started's order_id: the unpadded base64url SHA-256 digest of the provider's opaque checkout id. */
+async function orderEventId(opaqueId) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", TEXT_ENCODER.encode(opaqueId)));
+  let binary = "";
+  for (const byte of digest) binary += String.fromCharCode(byte);
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
+/** One measurement row written by the payment path itself (checkout_started, purchase, refund). */
+async function payEvent(env, name, path, props, sid) {
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(`evt_${hex16()}`, name, path, JSON.stringify(props), nowIso(), sid || null)
+      .run();
+  } catch (error) {
+    console.error("event-failed", name, error && error.name ? error.name : "error");
+  }
 }
 
 function payPlan(request, env) {
+  // What happened to one checkout session, when the return flow asks. It answers
+  // only whether it was paid and which tier: it sets no cookie, grants nothing.
+  const sessionId = new URL(request.url).searchParams.get("session_id");
+  if (sessionId) {
+    const lookup = env.DB
+      ? env.DB.prepare("SELECT tier, status FROM shipsite_orders WHERE session_id = ?1 ORDER BY created_at DESC LIMIT 1").bind(sessionId).first()
+      : Promise.resolve(null);
+    return lookup.then((row) => json({
+      status: row?.status ?? "unknown",
+      plan: row?.tier ?? null,
+      paid: row?.status === "paid" || row?.status === "active",
+    }));
+  }
   return readSession(request, env).then(async (session) => {
-    const tierId = session ? await tierOf(env, session.account_id) : "free";
+    const products = waffoProducts(env);
+    const tierId = session ? ((await tierOf(env, session.account_id)) ?? "free") : "free";
     const tier = TIERS[tierId] ?? TIERS.free;
     const used = session ? await usedMinutes(env, session.account_id, monthPeriod()) : 0;
+    const checkoutAvailable = (id) => Boolean(paymentsConfigured(env) && products[id]);
     return json({
+      paid: tierId !== "free",
+      plan: tierId === "free" ? null : tierId,
+      limits: {
+        cloud_minutes_allowance: tier.cloud_minutes_allowance,
+        max_file_mb: tier.max_file_mb,
+        max_length_min: tier.max_length_min,
+        batch_files: tier.batch_files,
+        video_audio_track: tier.video_audio_track,
+        queue: tier.queue,
+      },
+      used: {
+        cloud_minutes_used: used,
+        cloud_minutes_remaining: Math.max(0, tier.cloud_minutes_allowance - used),
+      },
+      // The flat keys the page already reads, kept for it:
       tier: tierId,
       cloud_minutes_allowance: tier.cloud_minutes_allowance,
       cloud_minutes_used: used,
@@ -414,27 +542,37 @@ function payPlan(request, env) {
       queue: tier.queue,
       payments: {
         provider: env.PAYMENT_PROVIDER || null,
-        checkout_available: false,
-        note: "Payments are not connected yet. The pricing page lists the paid plans as coming soon.",
+        checkout_available: checkoutAvailable(tierId),
       },
       plans: Object.entries(TIERS).map(([id, t]) => ({
         id,
         name: t.name,
         price_usd: t.price_usd,
         period: t.period,
+        limits: {
+          cloud_minutes_allowance: t.cloud_minutes_allowance,
+          batch_files: t.batch_files,
+          max_length_min: t.max_length_min,
+          max_file_mb: t.max_file_mb,
+          video_audio_track: t.video_audio_track,
+          queue: t.queue,
+        },
         cloud_minutes_allowance: t.cloud_minutes_allowance,
         batch_files: t.batch_files,
         max_length_min: t.max_length_min,
         max_file_mb: t.max_file_mb,
         video_audio_track: t.video_audio_track,
         queue: t.queue,
-        checkout_available: false,
+        checkout_available: checkoutAvailable(id),
       })),
     });
   });
 }
 
-function payCheckout(request, env) {
+async function payCheckout(request, env) {
+  const url = new URL(request.url);
+  const probe = Boolean(qaVisit(request) || request.headers.get("x-shipsite-probe") === "1");
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
   if (!paymentsConfigured(env)) {
     if (wantHtml(request)) {
       return visitorPage("Checkout isn't connected yet", [
@@ -444,22 +582,112 @@ function payCheckout(request, env) {
     }
     return json({ error: "payments_not_configured" }, 503);
   }
-  // The provider's own checkout flow lands here once the owner connects a
-  // payment platform in Connections; until then this site sells nothing.
-  return json({ error: "payments_not_configured" }, 503);
+  const planId = url.searchParams.get("plan") || "";
+  const productId = waffoProducts(env)[planId] || null;
+  if (!planId || !productId) {
+    await payEvent(env, "checkout_error", "/api/pay/checkout", { reason: "invalid_plan", ...(probe ? { probe: 1 } : {}), ...(mode === "test" ? { test: true } : {}) });
+    if (wantHtml(request)) {
+      return visitorPage("This plan is not open for sale yet", [
+        "The pricing page describes the plans, but this one is not connected to checkout yet.",
+        "The free tool on the home page cleans recordings on your own device with no account and no payment — it is complete as it is.",
+      ]);
+    }
+    return json({ error: "invalid_plan" }, 400);
+  }
+  const session = await readSession(request, env);
+  if (!session) {
+    // A visitor who is not signed in signs in first; the callback carries the
+    // checkout on from where it stopped.
+    return seeOther(
+      new URL("/api/auth/google/start", url.origin).toString(),
+      `${SIGNIN_NEXT_COOKIE}=${encodeURIComponent(url.pathname + url.search)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
+    );
+  }
+  const attr = checkoutAttribution(url);
+  const metadata = { shipsite_plan: planId, buyerIdentity: session.account_id };
+  if (attr.ref) metadata.shipsite_ref = attr.ref;
+  if (attr.offer) metadata.shipsite_offer = attr.offer;
+  if (attr.variant) metadata.shipsite_variant = attr.variant;
+  if (attr.moment) metadata.shipsite_moment = attr.moment;
+  if (attr.sid) metadata.shipsite_sid = attr.sid;
+  if (attr.landing) metadata.shipsite_landing = attr.landing;
+  const externalId = `ord_${hex16()}`;
+  try {
+    const result = await waffoClient(env).checkout.createSession({
+      productId,
+      currency: "USD",
+      buyerEmail: session.email || undefined,
+      lockBuyerEmail: Boolean(session.email),
+      successUrl: new URL("/api/pay/return", url.origin).toString(),
+      expiresInSeconds: 1800,
+      orderMerchantExternalId: externalId,
+      metadata,
+    });
+    const sessionId = result?.sessionId ?? externalId;
+    await env.DB.prepare(
+      "INSERT INTO shipsite_orders (id, provider, session_id, order_id, tier, status, amount_usd, account_id, email, created_at, updated_at) VALUES (?1, 'waffo', ?1, ?2, ?3, 'pending', ?4, ?5, ?6, ?7, ?7)"
+    ).bind(sessionId, externalId, planId, TIERS[planId]?.price_usd ?? null, session.account_id, session.email ?? null, nowIso()).run();
+    await payEvent(env, "checkout_started", "/api/pay/checkout", {
+      plan_id: planId,
+      offer_id: attr.offer ?? null,
+      variant: attr.variant ?? null,
+      moment: attr.moment ?? null,
+      ref: attr.ref ?? null,
+      order_id: await orderEventId(sessionId),
+      provider: "waffo",
+      ...(probe ? { probe: 1 } : {}),
+      ...(mode === "test" ? { test: true } : {}),
+    }, attr.sid);
+    return seeOther(result?.checkoutUrl ?? "/");
+  } catch (error) {
+    await payEvent(env, "checkout_error", "/api/pay/checkout", {
+      reason: /abort|timeout|network/i.test(String(error?.name ?? "")) ? "timeout_or_network" : "other",
+      ...(probe ? { probe: 1 } : {}),
+      ...(mode === "test" ? { test: true } : {}),
+    }, attr.sid);
+    if (wantHtml(request)) {
+      return visitorPage("Checkout could not be opened", [
+        "The payment provider did not open a checkout this time. Nothing was charged.",
+        "Please try again in a moment; if it keeps failing, the contact page reaches the site's owner.",
+      ]);
+    }
+    return json({ error: "checkout_failed" }, 502);
+  }
 }
 
-function payReturn(request, env) {
+async function payReturn(request, env) {
   if (!paymentsConfigured(env)) {
     return visitorPage("Payment isn't connected yet", [
       "No payment could have completed: this site's checkout is not connected yet, and nothing can be bought at the moment.",
       "If you followed a link here after a payment on another site, nothing was charged by this site.",
     ]);
   }
-  return json({ error: "payments_not_configured" }, 503);
+  // The webhook grants the plan and records the purchase; this page only tells
+  // the buyer where things stand.
+  const session = await readSession(request, env);
+  let status = "pending";
+  let tier = null;
+  if (session && env.DB) {
+    const row = await env.DB
+      .prepare("SELECT tier, status FROM shipsite_orders WHERE account_id = ?1 AND status IN ('paid', 'active') ORDER BY created_at DESC LIMIT 1")
+      .bind(session.account_id).first();
+    if (row) {
+      status = row.status;
+      tier = row.tier;
+    }
+  }
+  const done = status === "paid" || status === "active";
+  const name = tier ? TIERS[tier]?.name ?? tier : null;
+  return visitorPage(done ? `Thank you — your ${name} plan is active` : "Payment received", [
+    done
+      ? `Your ${name ?? "paid"} plan is on your account: cloud minutes and the paid limits are ready the next time you clean a file.`
+      : "Your payment has been received and your plan unlocks within moments — nothing to do. You can close this page and come back to the tool.",
+    "The pricing page lists what each plan includes; signed in, it also opens your billing portal.",
+  ]);
 }
 
-function payPortal(request, env) {
+async function payPortal(request, env) {
+  const url = new URL(request.url);
   if (!paymentsConfigured(env)) {
     if (wantHtml(request)) {
       return visitorPage("Billing portal isn't connected yet", [
@@ -469,13 +697,140 @@ function payPortal(request, env) {
     }
     return json({ error: "payments_not_configured" }, 503);
   }
-  return json({ error: "payments_not_configured" }, 503);
+  const session = await readSession(request, env);
+  if (!session) {
+    if (!wantHtml(request)) return json({ error: "auth_required" }, 401);
+    return seeOther(
+      new URL("/api/auth/google/start", url.origin).toString(),
+      `${SIGNIN_NEXT_COOKIE}=${encodeURIComponent(url.pathname + url.search)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`
+    );
+  }
+  try {
+    const link = await waffoClient(env).auth.createCustomerPortalLink({ storeId: env.WAFFO_STORE_ID, buyerIdentity: session.account_id });
+    const portalUrl = link?.url || link?.portalUrl || link?.link?.url;
+    if (typeof portalUrl !== "string" || !/^https:\/\//.test(portalUrl)) throw new Error("no_portal_url");
+    return seeOther(portalUrl);
+  } catch {
+    if (wantHtml(request)) {
+      return visitorPage("Billing portal is not available right now", [
+        "The billing portal could not be opened this time. Nothing is being charged.",
+        "For a billing question, the contact page reaches the site's owner.",
+      ]);
+    }
+    return json({ error: "portal_unavailable" }, 502);
+  }
 }
 
-function payWebhook(request, env) {
-  // The provider's webhook is registered only at go-live, together with the
-  // live checkout; until payments are connected there is nothing to verify.
-  return json({ error: "payments_not_configured" }, 503);
+const WEBHOOK_EVENT_ID = /^[a-z0-9_.:-]{1,120}$/i;
+
+async function payWebhook(request, env) {
+  if (!paymentsConfigured(env)) return json({ error: "payments_not_configured" }, 503);
+  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  const raw = await request.text();
+  let event;
+  try {
+    event = verifyWebhook(raw, request.headers.get("x-waffo-signature") || "");
+  } catch {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  const type = String(event?.eventType ?? "").toLowerCase();
+  const data = event?.data ?? {};
+  const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
+  // Replay protection: one applied row per provider event.
+  const eventId = `${type}:${data.orderId ?? data.sessionId ?? data.subscriptionId ?? ""}:${data.status ?? ""}`.slice(0, 120);
+  if (!WEBHOOK_EVENT_ID.test(eventId) || eventId.length < 5) return json({ ok: true, ignored: "unrecognized_event" });
+  try {
+    await env.DB.prepare("INSERT INTO applied_events (provider, event_id, applied_at) VALUES ('waffo', ?1, ?2)").bind(eventId, nowIso()).run();
+  } catch {
+    return json({ ok: true, replay: true });
+  }
+  const csId = typeof data.sessionId === "string" ? data.sessionId : null;
+  const orderId = typeof data.orderId === "string" ? data.orderId : null;
+  const meta = data.orderMetadata && typeof data.orderMetadata === "object" && !Array.isArray(data.orderMetadata) ? data.orderMetadata : {};
+  let row = null;
+  for (const key of [csId, orderId]) {
+    if (!key) continue;
+    row = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id = ?1 OR session_id = ?1 OR order_id = ?1 LIMIT 1").bind(key).first();
+    if (row) break;
+  }
+  const tier = typeof meta.shipsite_plan === "string" && TIERS[meta.shipsite_plan] && TIERS[meta.shipsite_plan].price_usd > 0
+    ? meta.shipsite_plan
+    : row?.tier && TIERS[row.tier] && TIERS[row.tier].price_usd > 0 ? row.tier : null;
+  const accountId = row?.account_id || (typeof meta.buyerIdentity === "string" ? meta.buyerIdentity : null) || (typeof data.merchantProvidedBuyerIdentity === "string" ? data.merchantProvidedBuyerIdentity : null) || null;
+  const email = row?.email || data.buyerEmail || null;
+  const subscriptionId = typeof data.subscriptionId === "string" ? data.subscriptionId : null;
+  const amount = [data.chargedAmount, data.amountUsd, data.amount].find((v) => typeof v === "number" && v >= 0) ?? null;
+  const isTest = mode === "test";
+  const record = (name, props, sid) => payEvent(env, name, "/api/pay/webhook", {
+    ...props,
+    ...(isTest ? { test: true } : {}),
+  }, sid || (typeof meta.shipsite_sid === "string" && /^[0-9a-f]{16}$/i.test(meta.shipsite_sid) ? meta.shipsite_sid : null));
+  /** Once-per-order write guard, beside the per-event replay row. */
+  const once = async (key) => {
+    try {
+      await env.DB.prepare("INSERT INTO applied_events (provider, event_id, applied_at) VALUES ('waffo', ?1, ?2)").bind(key.slice(0, 120), nowIso()).run();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  // Paid: the session completed, the order was paid, or a subscription activated.
+  if (type === "checkout.completed" || type === "order.completed" || type === "subscription.activated") {
+    if (!tier) return json({ ok: true, ignored: "no_tier" });
+    if (row) {
+      await env.DB.prepare(
+        "UPDATE shipsite_orders SET status = 'paid', order_id = COALESCE(order_id, ?1), subscription_id = COALESCE(subscription_id, ?2), amount_usd = COALESCE(amount_usd, ?3), updated_at = ?4 WHERE id = ?5"
+      ).bind(orderId ?? row.order_id ?? null, subscriptionId, amount, nowIso(), row.id).run();
+    } else {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_orders (id, provider, session_id, order_id, subscription_id, tier, status, amount_usd, account_id, email, created_at, updated_at) VALUES (?1, 'waffo', ?2, ?3, ?4, ?5, 'paid', ?6, ?7, ?8, ?9, ?9)"
+      ).bind(orderId ?? csId ?? `ord_${hex16()}`, csId, orderId, subscriptionId, tier, amount, accountId, email, nowIso()).run();
+    }
+    if (accountId) {
+      await env.DB.prepare(
+        "INSERT INTO entitlements (account_id, tier, status, subscription_id, order_id, provider, created_at, updated_at) VALUES (?1, ?2, 'active', ?3, ?4, 'waffo', ?5, ?5) ON CONFLICT(account_id) DO UPDATE SET tier = excluded.tier, status = 'active', subscription_id = excluded.subscription_id, order_id = excluded.order_id, updated_at = excluded.updated_at"
+      ).bind(accountId, tier, subscriptionId ?? orderId ?? null, orderId ?? csId ?? null, nowIso()).run();
+    }
+    // purchase: written once per order, when the order is reported paid, with
+    // the amount the buyer actually paid.
+    if (type === "order.completed" && amount != null && accountId && await once(`purchase:${orderId || csId}`)) {
+      await record("purchase", {
+        plan: tier,
+        amount_usd: amount,
+        ...(typeof meta.shipsite_offer === "string" && meta.shipsite_offer ? { offer: meta.shipsite_offer } : {}),
+      });
+    }
+    return json({ ok: true });
+  }
+
+  // Refunded: the plan comes off the account and refund is recorded once.
+  if (type === "refund.succeeded" || type === "refund.completed") {
+    const refunded = [data.refundedAmount, data.amountRefunded, amount].find((v) => typeof v === "number" && v >= 0) ?? null;
+    if (row) {
+      await env.DB.prepare("UPDATE shipsite_orders SET status = 'refunded', amount_usd = COALESCE(amount_usd, ?1), updated_at = ?2 WHERE id = ?3").bind(refunded, nowIso(), row.id).run();
+    }
+    if (accountId) {
+      await env.DB.prepare("DELETE FROM entitlements WHERE account_id = ?1").bind(accountId).run();
+    }
+    if (tier && refunded != null && await once(`refund:${orderId || csId}`)) {
+      await record("refund", { plan: tier, amount_usd: refunded });
+    }
+    return json({ ok: true });
+  }
+
+  // Canceled: the subscription stops; the held plan comes off the account.
+  if (type === "subscription.canceled" || type === "subscription.ended" || type === "onetime.order.canceled") {
+    if (row) {
+      await env.DB.prepare("UPDATE shipsite_orders SET status = 'canceled', updated_at = ?1 WHERE id = ?2").bind(nowIso(), row.id).run();
+    }
+    if (accountId) {
+      await env.DB.prepare("DELETE FROM entitlements WHERE account_id = ?1 AND (subscription_id IS NULL OR subscription_id = ?2)").bind(accountId, subscriptionId ?? orderId ?? null).run();
+    }
+    return json({ ok: true });
+  }
+
+  return json({ ok: true, ignored: type || "unknown" });
 }
 
 // ---------- contact form storage ----------
