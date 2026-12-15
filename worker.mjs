@@ -240,7 +240,23 @@ export default {
     const requestUrl = new URL(request.url);
     // The site's own backend routes (backend/api.mjs) answer before the asset
     // layer sees the request; they get the same transport headers below.
-    if (requestUrl.pathname.startsWith("/api/")) return withTransportHeaders(await handleApi(request, env), request, env);
+    if (requestUrl.pathname.startsWith("/api/")) {
+      let apiResponse;
+      try {
+        apiResponse = await handleApi(request, env);
+      } catch (error) {
+        // An exception escaping the backend reaches the visitor as Cloudflare
+        // Error 1101 — exactly what the Google sign-in callback did on a
+        // non-Latin1 profile name (orq_r1dj3km296, 2026-12-15). The browser
+        // redirect route answers as the site's own honest error redirect
+        // instead of a crash page; every other API route answers a JSON 500.
+        console.error(`api-unhandled ${requestUrl.pathname}: ${error?.stack ?? error}`);
+        apiResponse = requestUrl.pathname === "/api/auth/google/callback"
+          ? new Response(null, { status: 302, headers: { Location: new URL("/?auth=error", request.url).toString() } })
+          : new Response(JSON.stringify({ error: "server_error" }), { status: 500, headers: { "content-type": "application/json" } });
+      }
+      return withTransportHeaders(apiResponse, request, env);
+    }
     // Canonical-host redirect for the static public pages only, after every
     // custom route: the helper itself refuses API/auth/payment paths, query
     // strings carrying credentials and every non-production environment, so

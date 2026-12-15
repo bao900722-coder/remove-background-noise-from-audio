@@ -85,7 +85,11 @@ function json(body, status = 200, headers = {}) {
 
 function redirect(location, extraHeaders = {}, status = 302) {
   const headers = new Headers({ Location: location });
-  for (const [name, value] of Object.entries(extraHeaders)) headers.append(name, value);
+  for (const [name, value] of Object.entries(extraHeaders)) {
+    // An array (e.g. session + state-clear cookies) is separate headers, never one comma-joined line.
+    if (Array.isArray(value)) value.forEach((one) => headers.append(name, String(one)));
+    else headers.append(name, String(value));
+  }
   return new Response(null, { status, headers });
 }
 
