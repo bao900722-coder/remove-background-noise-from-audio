@@ -2,7 +2,7 @@
   "title": "Pricing — Remove Background Noise From Audio",
   "description": "Plans for cleaning voice recordings: free on-device noise removal with full WAV export, cloud speed from $9.99 a month, or a one-time 3-hour pack.",
   "h1": "Pricing: plans for clean voice recordings",
-  "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure through Stripe, and subscriptions can be cancelled any time.",
+  "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure, and subscriptions can be cancelled any time.",
   "ctas": [
     {
       "label": "Remove the noise from a recording — free",
