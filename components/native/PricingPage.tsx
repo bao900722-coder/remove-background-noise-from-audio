@@ -22,6 +22,26 @@ const PLAN_PRICES = [
 const FEATURED_PLAN = 1;
 const YEARLY_PLANS = new Set([2, 4]);
 
+/** The pricing contract's tier id for each card, in the order the plans section's items carry them. */
+const PLAN_TIERS = ["free", "creator", "creator-annual", "studio", "studio-annual", "pack-3h"] as const;
+
+/** The one checkout link a paid plan's card carries: the site's own route, tagged for the funnel. */
+function planCheckout(tierId: string, planName: string) {
+  return (
+    <a
+      className="ss-button ss-primary ss-plan-buy"
+      href={`/api/pay/checkout?plan=${tierId}`}
+      data-shipsite-checkout
+      data-product={tierId}
+      data-shipsite-cta
+      data-shipsite-moment="page"
+      rel="nofollow"
+    >
+      {`Get ${planName}`}
+    </a>
+  );
+}
+
 function splitPlanName(title: string): [string, string] {
   const cut = title.indexOf(" — ");
   return cut === -1 ? [title, ""] : [title.slice(0, cut), title.slice(cut + 3)];
@@ -139,6 +159,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                     const meta = PLAN_PRICES[itemIndex] ?? { amount: "", kind: "free" as const };
                     const [name, tag] = splitPlanName(item.title ?? "");
                     const yearly = YEARLY_PLANS.has(itemIndex);
+                    const tierId = PLAN_TIERS[itemIndex] ?? "";
                     const kind = "kind" in meta ? meta.kind : "free";
                     return (
                       <PlanCard
@@ -150,17 +171,19 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                         features={tag ? [tag, ...planFeatures(String(item.body ?? ""), meta.amount)] : planFeatures(String(item.body ?? ""), meta.amount)}
                         featured={itemIndex === FEATURED_PLAN ? true : undefined}
                         billing={yearly ? "year" : kind === "month" ? "month" : undefined}
+                        action={
+                          tierId !== "free" && tierId
+                            ? planCheckout(tierId, name)
+                            : undefined
+                        }
                       >
                         {itemIndex === FEATURED_PLAN ? (
                           <p className="ss-plan-soon ss-plan-flag">{t.recommended}</p>
-                        ) : itemIndex > 0 ? (
-                          <p className="ss-plan-soon">{t.comingSoon}</p>
                         ) : null}
                       </PlanCard>
                     );
                   })}
                 </Plans>
-                <p className="pricing-note">{t.checkoutPending}</p>
               </Section>
             );
           }

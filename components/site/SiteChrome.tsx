@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import type { UiStrings } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -38,9 +39,12 @@ export function SiteHeader({ config, t, currentPath }: { config: SiteConfig; t: 
         }
         links={links}
         actions={
-          <a className="header-cta" href="/#tool">
-            {t.headerCta}
-          </a>
+          <>
+            <a className="header-cta" href="/#tool">
+              {t.headerCta}
+            </a>
+            <AccountArea />
+          </>
         }
         menuLabel={t.menuLabel}
       />

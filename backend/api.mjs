@@ -44,6 +44,9 @@ export async function handleApi(request, env) {
   try {
     if (path === "/api/auth/config" && method === "GET") return json(signInConfig(env));
     if (path === "/api/auth/start" && method === "GET") return authStart(request, env);
+    // Google's flow names the entry point /api/auth/google/start; AccountArea
+    // builds its links from it, so it is the same start route, not a second one.
+    if (path === "/api/auth/google/start" && method === "GET") return authStart(request, env);
     if (path === "/api/auth/callback" && method === "GET") return authCallback(request, env, url);
     if (path === "/api/auth/signout" && (method === "GET" || method === "POST")) return authSignout(request);
     if (path === "/api/auth/logout" && (method === "GET" || method === "POST")) return authSignout(request);
