@@ -65,7 +65,7 @@
     {
       "id": "when-browser-is-faster",
       "title": "When browser noise removal is the faster route",
-      "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter: one drop of the file, no noise-profile step, and the tool works out the noise itself. You hear the before and after side by side before you commit, and the full cleaned file exports free. No desktop install stands between you and the result."
+      "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter: one drop of the file, no noise-profile step, and the tool works out the noise itself. You hear the before and after side by side before you commit, and the full cleaned file exports free. No desktop install stands between you and the result. If Premiere Pro is the editor you live in instead, the equivalent walkthrough is [removing background noise in Premiere Pro](/remove-background-noise-in-premiere-pro/)."
     },
     {
       "id": "how-the-tool-works",

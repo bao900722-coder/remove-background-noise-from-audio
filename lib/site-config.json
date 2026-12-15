@@ -218,6 +218,17 @@
       "navLabel": "Audacity guide",
       "lastModified": "2026-12-14",
       "canonical": "/audacity-noise-reduction/"
+    },
+    {
+      "path": "/remove-background-noise-in-premiere-pro/",
+      "contentKey": "remove-background-noise-in-premiere-pro",
+      "role": "guide",
+      "title": "Remove Background Noise in Premiere Pro (Built-in Tools)",
+      "description": "Strip fan noise, hum and hiss from dialogue with Premiere Pro's Essential Sound panel and DeNoise effect — plus a free, no-upload browser option.",
+      "index": true,
+      "navLabel": "Premiere Pro",
+      "lastModified": "2026-12-15",
+      "canonical": "/remove-background-noise-in-premiere-pro/"
     }
   ],
   "nav": [
@@ -232,6 +243,10 @@
     {
       "label": "Audacity guide",
       "href": "/audacity-noise-reduction/"
+    },
+    {
+      "label": "Premiere Pro",
+      "href": "/remove-background-noise-in-premiere-pro/"
     }
   ],
   "navGroups": [],
@@ -1046,6 +1061,10 @@
         {
           "label": "Audacity guide",
           "href": "/audacity-noise-reduction/"
+        },
+        {
+          "label": "Premiere Pro",
+          "href": "/remove-background-noise-in-premiere-pro/"
         }
       ]
     },
