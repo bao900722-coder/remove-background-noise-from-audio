@@ -22,7 +22,7 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-1e7cccce-c6a-remove-backgrou.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_1e7cccce-c6a"
-WAFFO_STORE_ID = "STO_62BmN6p5SRoBki3figF3yd"
+WAFFO_STORE_ID = "STO_2yqFBZXazy3p8IgBcfcrnX"
 
 [env.preview]
 name = "remove-background-noise-from-audio-preview"
@@ -49,7 +49,7 @@ database_id = "097cd92f-9c48-4a2c-9749-952a9dc01c40"
 NEXT_PUBLIC_SITE_URL = "https://prj-1e7cccce-c6a-remove-backgrou.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_1e7cccce-c6a"
-WAFFO_STORE_ID = "STO_62BmN6p5SRoBki3figF3yd"
+WAFFO_STORE_ID = "STO_2yqFBZXazy3p8IgBcfcrnX"
 
 [env.production]
 name = "remove-background-noise-from-audio"
@@ -76,4 +76,4 @@ database_id = "81f77eee-1ca2-45e8-89e1-292c522b92ee"
 NEXT_PUBLIC_SITE_URL = "https://audio.yizuolab.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_1e7cccce-c6a"
-WAFFO_STORE_ID = "STO_62BmN6p5SRoBki3figF3yd"
+WAFFO_STORE_ID = "STO_2yqFBZXazy3p8IgBcfcrnX"
