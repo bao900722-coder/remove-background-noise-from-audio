@@ -28,12 +28,26 @@ function SectionFigure({ image }: { image: PageImage }) {
 export function HomePage({ content, config }: HomePageProps) {
   const t = uiStringsFor(config.language || "en");
   const primary = content.ctas?.[0];
+  const paidPlan = content.ctas?.[1];
   const routes = Array.isArray(config.routes) ? config.routes : [];
   return (
     <>
       <SiteHeader config={config} t={t} />
       <main id="main">
-        <HeroTool id="tool" title={content.h1} intro={content.heroText}>
+        <HeroTool
+          id="tool"
+          title={content.h1}
+          intro={
+            <>
+              <p>{content.heroText}</p>
+              {paidPlan ? (
+                <a className="ss-secondary" href={resolveHref(paidPlan.href, routes)}>
+                  {paidPlan.label}
+                </a>
+              ) : null}
+            </>
+          }
+        >
           <DenoiserTool t={t} />
         </HeroTool>
         {content.sections.map((section: PageSection) => (

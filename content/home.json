@@ -2,10 +2,10 @@
   "title": "Remove Background Noise From Audio — Free, No Upload",
   "description": "Remove background noise from audio in your browser. Free, no upload, no sign-up: the whole file is denoised on your device and you download the cleaned WAV.",
   "h1": "Remove background noise from audio",
-  "heroText": "Drop a voice recording in and the tool removes steady background noise — fan noise, electrical hum, hiss and static, room tone — right on your own device. Nothing is uploaded, no sign-up is asked, and you get a before and after preview plus the full cleaned track as a WAV export. When your machine is slow on long files, a stronger cloud model is sold on the paid plan: [see what the paid plan adds](/pricing/).",
+  "heroText": "Drop a voice recording in and the tool removes steady background noise — fan noise, electrical hum, hiss and static, room tone — right on your own device. Nothing is uploaded, no sign-up is asked, and you get a before and after preview plus the full cleaned track as a WAV export. When your machine is slow on long files, a stronger cloud model is sold on the paid plan.",
   "ctas": [
     {
-      "label": "Remove the noise now",
+      "label": "Choose your file",
       "href": "/",
       "primary": true
     },
@@ -42,7 +42,7 @@
     {
       "id": "video-input",
       "title": "The video goes straight in: MP4, WebM, up to 100 MB",
-      "body": "You do not have to extract the sound first or open an editor: place the MP4 or WebM file itself on the page, the way you would drop a voice recording, and the tool reads the audio track out of it and cleans it with the same on-device model as a recording.",
+      "body": "You do not have to extract the sound first or open an editor: drop the MP4 or WebM file itself on the page and the tool cleans its audio track with the same on-device model as a recording.",
       "table": {
         "caption": "What you can drop on the page",
         "columns": ["What you bring", "Formats", "Limit"],
@@ -58,7 +58,7 @@
         },
         {
           "title": "The cleaned track drops back in sync",
-          "body": "It comes back as an uncompressed WAV at the file's original length, so it lines up with the picture frame for frame. Drop it on the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."
+          "body": "It comes back as an uncompressed WAV at the file's original length, so it lines up with the picture frame for frame. [How to drop it under your editor's picture](/remove-background-noise-in-premiere-pro/)."
         }
       ]
     },
@@ -143,16 +143,8 @@
       "answer": "No, on the free path. The denoising model runs in your browser and the file never leaves your machine. Only the paid cloud service sends your input to the site's server, and it does so only after you buy a plan."
     },
     {
-      "question": "What kinds of noise does it remove?",
-      "answer": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or music in the background, are outside what this model cleans."
-    },
-    {
       "question": "What files can I use, and what do I get back?",
       "answer": "Drop in an audio file or a video file. The tool cleans the sound and gives you a WAV export of the full track, which you download locally. WAV keeps the cleaned audio uncompressed, so nothing is lost before it reaches your editor."
-    },
-    {
-      "question": "How long does a file take?",
-      "answer": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware. The Creator plan's cloud cleaning returns the same kind of result in seconds instead."
     }
   ],
   "schema": {
@@ -212,26 +204,10 @@
           },
           {
             "@type": "Question",
-            "name": "What kinds of noise does it remove?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or music in the background, are outside what this model cleans."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "What files can I use, and what do I get back?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Drop in an audio file or a video file. The tool cleans the sound and gives you a WAV export of the full track, which you download locally. WAV keeps the cleaned audio uncompressed, so nothing is lost before it reaches your editor."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long does a file take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware. The Creator plan's cloud cleaning returns the same kind of result in seconds instead."
             }
           }
         ]
