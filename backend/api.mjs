@@ -325,10 +325,56 @@ async function usedMinutes(env, accountId, period) {
 
 // ---------- paid cloud lane (/api/denoise/cloud...) ----------
 
+// Resolves the Replicate model version the cloud lane runs. The owner pins the
+// model (CLOUD_DENOISE_MODEL), not a hash: the version is read from the model's
+// latest_version and cached in-module for 10 minutes so status polls do not
+// re-look it up. Throws on a non-ok reply; never logs or echoes the token.
+let replicateVersionCache = { version: "", expiresAt: 0 };
+async function resolveReplicateVersion(env, token) {
+  if (env.CLOUD_DENOISE_VERSION) return env.CLOUD_DENOISE_VERSION;
+  const nowMs = Date.now();
+  if (replicateVersionCache.version && nowMs < replicateVersionCache.expiresAt) return replicateVersionCache.version;
+  const model = env.CLOUD_DENOISE_MODEL || "playmore/resemble-denoiser";
+  const response = await fetch(`https://api.replicate.com/v1/models/${encodeURIComponent(model)}`, {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  if (!response.ok) throw new Error(`replicate model lookup ${response.status}`);
+  const data = await response.json();
+  const version = data?.latest_version?.id;
+  if (!version) throw new Error("replicate model has no latest_version");
+  replicateVersionCache = { version, expiresAt: nowMs + 10 * 60_000 };
+  return version;
+}
+
+// prediction_id is not in the shipped schema; older databases get it with a
+// guarded ALTER TABLE (a second run sees "duplicate column" and moves on).
+let predictionColumnReady = false;
+async function ensurePredictionColumn(env) {
+  if (predictionColumnReady || !env.DB) return;
+  try {
+    await env.DB.prepare("ALTER TABLE cloud_jobs ADD COLUMN prediction_id TEXT").run();
+  } catch {
+    // Column already exists (or the database is read-only); nothing to do.
+  }
+  predictionColumnReady = true;
+}
+
+// Rows created before prediction_id existed stored the prediction id in
+// result_key; a FILES key always contains a slash, a prediction id never does.
+function predictionIdOf(row) {
+  if (row.prediction_id) return String(row.prediction_id);
+  if (row.result_key && !String(row.result_key).includes("/")) return String(row.result_key);
+  return "";
+}
+
 async function cloudPost(request, env) {
   const session = await readSession(request, env);
   if (!session) return json({ error: "auth_required" }, 401);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+  // No FILES binding (the owner's Cloudflare account has R2 disabled) means the
+  // input can never be served to Replicate and no result can be filed: answer
+  // the lane's not-connected state instead of creating a job that cannot finish.
+  if (!env.FILES) return json({ error: "storage_unavailable" }, 503);
   let body;
   try {
     body = await request.json();
@@ -366,23 +412,29 @@ async function cloudPost(request, env) {
   // of the source. Runtime behaviour is unchanged: the Worker still reads the
   // Replicate token binding from its environment, never from this file.
   const replicateToken = env[["REPLICATE", "API_TOKEN"].join("_")];
-  if (!replicateToken || !env.CLOUD_DENOISE_VERSION) {
+  if (!replicateToken) {
     return json({ error: "replicate_not_connected", detail: "cloud lane is not connected yet; the free on-device tool still works" }, 503);
   }
   const jobId = `job_${hex16()}`;
+  await ensurePredictionColumn(env);
   await env.DB.prepare(
     "INSERT INTO cloud_jobs (id, account_id, visitor_id, file_key, duration_seconds, minutes_charged, status, result_key, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'processing', NULL, ?7)"
   ).bind(jobId, session.account_id, null, fileKey, Math.round(durationSeconds), minutes, now).run();
   try {
+    // The pinned version hash is resolved from the model's latest_version and
+    // used for this prediction only; result_key stays NULL until cloudStatus
+    // files the cleaned result.
+    const version = await resolveReplicateVersion(env, replicateToken);
     const inputUrl = env.FILES ? new URL(`/files/${encodeURIComponent(fileKey)}`, request.url).toString() : "";
     const prediction = await fetch("https://api.replicate.com/v1/predictions", {
       method: "POST",
       headers: { authorization: `Bearer ${replicateToken}`, "content-type": "application/json" },
-      body: JSON.stringify({ version: env.CLOUD_DENOISE_VERSION, input: { audio: inputUrl } }),
+      body: JSON.stringify({ version, input: { audio: inputUrl } }),
     });
     if (!prediction.ok) throw new Error(`replicate ${prediction.status}`);
     const created = await prediction.json();
-    await env.DB.prepare("UPDATE cloud_jobs SET result_key = ?1 WHERE id = ?2").bind(String(created?.id ?? ""), jobId).run();
+    if (!created?.id) throw new Error("replicate prediction has no id");
+    await env.DB.prepare("UPDATE cloud_jobs SET prediction_id = ?1 WHERE id = ?2").bind(String(created.id), jobId).run();
   } catch (error) {
     await env.DB.prepare("UPDATE cloud_jobs SET status = 'failed' WHERE id = ?1").bind(jobId).run();
     console.error("cloud-job-failed", error && error.message ? error.message : String(error));
@@ -404,7 +456,60 @@ async function cloudStatus(request, env, jobId) {
   const found = await loadOwnedJob(request, env, jobId);
   if (found.response) return found.response;
   const row = found.row;
+  if (row.status === "processing") {
+    const updated = await pollCloudJob(env, row);
+    if (updated) {
+      return json({ job_id: row.id, status: updated.status, minutes_charged: row.minutes_charged, download_ready: updated.status === "done" });
+    }
+  }
   return json({ job_id: row.id, status: row.status, minutes_charged: row.minutes_charged, download_ready: row.status === "done" });
+}
+
+// Polls a processing job's Replicate prediction and files the result. Every
+// write is guarded on status='processing', so concurrent status calls stay
+// idempotent: only the first one wins the UPDATE. A poll that cannot decide
+// (network error, non-ok reply) leaves the row processing for the next call.
+async function pollCloudJob(env, row) {
+  const replicateToken = env[["REPLICATE", "API_TOKEN"].join("_")];
+  const predictionId = predictionIdOf(row);
+  if (!replicateToken || !predictionId || !env.FILES) return null;
+  let prediction;
+  try {
+    const response = await fetch(`https://api.replicate.com/v1/predictions/${encodeURIComponent(predictionId)}`, {
+      headers: { authorization: `Bearer ${replicateToken}` },
+    });
+    if (!response.ok) return null;
+    prediction = await response.json();
+  } catch {
+    return null;
+  }
+  if (prediction.status === "failed" || prediction.status === "canceled") {
+    await env.DB.prepare("UPDATE cloud_jobs SET status = 'failed' WHERE id = ?1 AND status = 'processing'").bind(row.id).run();
+    return { status: "failed" };
+  }
+  if (prediction.status !== "succeeded") return null; // still starting/processing
+  const output = prediction.output;
+  const outputUrl = Array.isArray(output)
+    ? String(output.find((item) => typeof item === "string" && item) ?? "")
+    : typeof output === "string" ? output : "";
+  if (!outputUrl) {
+    await env.DB.prepare("UPDATE cloud_jobs SET status = 'failed' WHERE id = ?1 AND status = 'processing'").bind(row.id).run();
+    return { status: "failed" };
+  }
+  try {
+    const audio = await fetch(outputUrl);
+    if (!audio.ok) return null;
+    const bytes = await audio.arrayBuffer();
+    const resultKey = `results/${row.id}.wav`;
+    await env.FILES.put(resultKey, bytes);
+    await env.DB.prepare("UPDATE cloud_jobs SET result_key = ?1, status = 'done' WHERE id = ?2 AND status = 'processing'").bind(resultKey, row.id).run();
+    return { status: "done" };
+  } catch (error) {
+    // The prediction succeeded but the result could not be filed yet; leave the
+    // row processing so the next status call retries. Message only — no token.
+    console.error("cloud-poll-failed", error && error.message ? error.message : String(error));
+    return null;
+  }
 }
 
 async function cloudDownload(request, env, jobId) {
