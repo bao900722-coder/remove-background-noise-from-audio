@@ -18,6 +18,10 @@
 const SESSION_COOKIE = "shipsite_session";
 const VID_COOKIE = "shipsite_vid";
 const OAUTH_STATE_COOKIE = "shipsite_oauth_state";
+// Readable (non-HttpOnly) hint that a session cookie exists; AccountArea.tsx
+// only calls GET /api/auth/me when it is present, so a signed-in redirect
+// must set it and a sign-out must clear it alongside the session cookie.
+const SESSION_HINT_COOKIE = "shipsite_session_hint";
 const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
 const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const HEX16_RE = /^[0-9a-f]{16}$/;
@@ -80,10 +84,14 @@ export async function handleApi(request, env) {
 // ---------- small helpers ----------
 
 function json(body, status = 200, headers = {}) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
-  });
+  // A Headers instance with append(): an array (e.g. session + hint cookies
+  // cleared together) is separate Set-Cookie headers, never one comma-joined line.
+  const out = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+  for (const [name, value] of Object.entries(headers)) {
+    if (Array.isArray(value)) value.forEach((one) => out.append(name, String(one)));
+    else out.append(name, String(value));
+  }
+  return new Response(JSON.stringify(body), { status, headers: out });
 }
 
 function redirect(location, extraHeaders = {}, status = 302) {
@@ -267,13 +275,17 @@ async function authCallback(request, env, url) {
   const signature = await hmacHex(sessionSecret(env), encoded);
   const cookies = [
     `${SESSION_COOKIE}=${encoded}.${signature}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`,
+    `${SESSION_HINT_COOKIE}=1; Path=/; Max-Age=2592000; Secure; SameSite=Lax`,
     `${OAUTH_STATE_COOKIE}=; Path=/api/auth/google/callback; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
   ];
   return redirect(new URL("/?signed_in=1", request.url).toString(), { "set-cookie": cookies });
 }
 
 function authSignout(request) {
-  const clear = `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+  const clear = [
+    `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`,
+    `${SESSION_HINT_COOKIE}=; Path=/; Max-Age=0; Secure; SameSite=Lax`,
+  ];
   if (wantHtml(request)) return redirect(new URL("/", request.url).toString(), { "set-cookie": clear });
   return json({ ok: true }, 200, { "set-cookie": clear });
 }
