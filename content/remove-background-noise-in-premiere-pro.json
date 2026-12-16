@@ -101,28 +101,69 @@
       ]
     },
     {
-      "id": "hand-off",
-      "title": "When to hand the file to the free browser tool",
-      "body": "If you've worked through the steps above and the noise still wins, export the audio from Premiere (right-click the clip → Export, or File → Export → Audio) and run it through the [free noise removal tool on our home page](/). It applies AI noise reduction entirely in your browser — no uploads, nothing leaves your device — plays you a before-and-after so you hear the result before committing, and gives you the full cleaned file for free, with no sign-up. Import the cleaned file back into your Premiere project and drop it on the timeline in place of the original. The manual workflow on this page is the guide for Premiere's limits; the browser tool is the way past them. (If you also edit in Audacity, we have the equivalent walkthrough for [noise reduction in Audacity](/audacity-noise-reduction/).)"
+      "id": "denoise-amount",
+      "title": "How much DeNoise is enough — and when to stop",
+      "body": "How much DeNoise is enough for premiere pro denoise audio has no fixed number: the right Amount depends on the recording's own noise floor, and the setting that counts is the one where the noise stops drawing attention. Work the knob the same way every time — drag the Amount up while the clip plays, stop the moment the background fades behind the voice, then toggle the effect off and on against the original.\n\nThe signs of going too far are consistent: consonants smudge, a watery shimmer spreads over the recording, the voice takes on a hollow, underwater tone. Any of those means one nudge too many — back the Amount down until the voice is solid again. A faint, steady trace of noise left in the file is the cheaper trade: listeners hear \"recorded in a room\", not \"badly repaired\"."
+    },
+    {
+      "id": "anr-or-dehummer",
+      "title": "Choosing by noise type: Adaptive Noise Reduction or DeHummer",
+      "body": "Match the tool to the fault before reaching for a broadband reducer — each built-in tool has a noise it is made for:",
+      "items": [
+        {
+          "title": "Electrical hum — DeHummer",
+          "body": "DeHummer in premiere pro is the purpose-built fix for mains interference: it locks onto the steady hum frequency and its multiples and removes that tone, leaving the rest of the spectrum alone. Use it first on any hum, then follow with a light DeNoise pass for whatever residue is left."
+        },
+        {
+          "title": "Steady fan, air-conditioning or computer drone — Adaptive Noise Reduction",
+          "body": "Adaptive noise reduction in premiere pro listens continuously and keeps re-learning noise that never changes character, which suits a constant drone better than one fixed setting. Give it a few seconds of the clip to settle before you judge it."
+        },
+        {
+          "title": "Broadband hiss and static — DeNoiser first",
+          "body": "The DeNoiser in the Repair section takes the airy hiss of a cheap microphone or noisy room; DeNoise handles only the residue, so it never has to work hard enough to hurt the voice."
+        },
+        {
+          "title": "Wind — a high-pass filter, and an honest limit",
+          "body": "Light wind partly clears: a high-pass filter (or the panel's Low Cut) removes the low rumble, and a gentle DeNoise pass settles what remains. Gusty wind blowing across the microphone overwhelms the mic itself, so clean signal and noise are mixed beyond what reduction can separate — no built-in setting reliably rescues that, and no amount of stacking changes it."
+        }
+      ]
+    },
+    {
+      "id": "hand-to-tool",
+      "title": "When Premiere can't settle it: hand the recording to the tool, step by step",
+      "body": "If the noise still wins after the workflow above — heavy wind, noise that changes character, a voice buried under the room — stop stacking effects. The straightest route left for premiere pro remove background noise from audio is the free browser tool on our home page, which runs an AI separation model on the file in your browser. The hand-off is five steps:",
+      "items": [
+        {
+          "title": "1. Export the audio from Premiere",
+          "body": "Right-click the clip and choose Export, or File → Export → Audio, and write the problem section out as a WAV."
+        },
+        {
+          "title": "2. Drop it into the tool",
+          "body": "Open [our home page](/) and drop the WAV into the tool at the top. It runs entirely on your device — no upload, no account."
+        },
+        {
+          "title": "3. Listen to the before and after",
+          "body": "Play the original and the cleaned track side by side in the tool and judge with your own ears before you commit to the result."
+        },
+        {
+          "title": "4. Export the cleaned WAV",
+          "body": "The download keeps the original length, so the file picks up exactly where the Premiere export left off."
+        },
+        {
+          "title": "5. Lay it back on the timeline",
+          "body": "Import the WAV into your project and place it in the original clip's slot — the next section keeps it locked to the picture."
+        }
+      ]
+    },
+    {
+      "id": "wav-back-timeline",
+      "title": "Back on the timeline: keeping the cleaned WAV in sync with the picture",
+      "body": "The exchange stays in sync because nothing changes length: the tool exports the cleaned audio at the original duration — same start, same end as the file you exported from Premiere — so it drops onto the timeline in the original clip's place with no re-aligning. Two habits keep it that way.\n\nExport the audio from the exact clip or sequence range you are replacing, not a rougher stretch around it: the WAV then matches the picture frame for frame. And mute the original clip rather than deleting it — switching back for an A/B against Premiere's own result takes one click. If you trimmed, nudged or split the clip after exporting, redo the export before you clean, or the cleaned file will land out of step with the picture."
     },
     {
       "id": "cta",
-      "title": "Hear the difference now",
-      "body": "No install, no upload, no account — drop in the recording that brought you here and listen to the before and after. [Remove background noise from your audio — free](/)."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does DeNoise hurt voice quality?",
-      "answer": "At a low Amount, barely — you trade a faint trace of background for a natural voice. The damage starts when you push the Amount high enough that the tool consumes voice and noise together: smudged consonants, a watery shimmer, a hollow tone. The rule is to stop at the lowest setting where the noise stops being noticeable, and A/B against the original clip before committing."
-    },
-    {
-      "question": "Which tool should I use for constant hum?",
-      "answer": "DeHummer. It's built for electrical hum specifically: it locks onto the steady frequency of mains interference and removes that tone, rather than broadband-reducing the whole recording the way DeNoise does. For a hum that DeHummer can't fully settle, follow it with a low Amount of DeNoise for the residue."
-    },
-    {
-      "question": "Can Premiere Pro fix wind noise?",
-      "answer": "Light wind, partly: a high-pass filter clears the low rumble, and a gentle DeNoise pass can settle what remains. Gusty wind blowing across the microphone is a different problem — the bursts overwhelm the microphone itself, so there's clean signal and noise mixed beyond what reduction tools can separate, and no built-in setting reliably rescues it. For badly wind-damaged recordings, an AI model such as the one in the [free browser tool](/) is the better bet."
+      "title": "Drop the recording into the tool",
+      "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job — drop the recording in, listen to the before and after, and take the cleaned WAV back to your timeline. No install, no upload, no account."
     }
   ]
 }

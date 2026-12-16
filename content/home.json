@@ -45,10 +45,26 @@
       "body": "You do not have to extract the sound first or open an editor: place the MP4 or WebM file itself on the page, the way you would drop a voice recording, and the tool reads the audio track out of it and cleans it with the same on-device model as a recording.",
       "table": {
         "caption": "What you can drop on the page",
-        "columns": ["What you bring", "Formats", "Limit"],
+        "columns": [
+          "What you bring",
+          "Formats",
+          "Limit"
+        ],
         "rows": [
-          { "cells": ["Video", "MP4, WebM, MOV", "Up to 100 MB"] },
-          { "cells": ["Audio", "WAV, MP3, M4A, AAC, FLAC, OGG, Opus", "Up to 100 MB"] }
+          {
+            "cells": [
+              "Video",
+              "MP4, WebM, MOV",
+              "Up to 100 MB"
+            ]
+          },
+          {
+            "cells": [
+              "Audio",
+              "WAV, MP3, M4A, AAC, FLAC, OGG, Opus",
+              "Up to 100 MB"
+            ]
+          }
         ]
       },
       "items": [
@@ -126,6 +142,68 @@
           "body": "It adds only what a browser on your machine cannot give you: cloud speed, batch runs and longer files. Nothing about your file is stored — the [privacy policy](/privacy/) says how the two paths handle data."
         }
       ]
+    },
+    {
+      "id": "direct-answer",
+      "title": "How to remove background noise from audio: the direct three-step answer",
+      "body": "If you came here asking how to remove background noise from audio, the answer is three steps, and every one of them happens on this page: [drag the recording into the tool at the top](#tool), let it separate the voice from the noise on your own device, then listen to the before and after and download the cleaned file. Nothing installed, nothing uploaded, nothing to sign — this is remove background noise from audio online, free, from the first drop to the last download.",
+      "steps": [
+        {
+          "title": "1. Drag the recording in",
+          "body": "Drop your WAV, MP3, M4A, FLAC or OGG file straight into the [drop zone at the top of this page](#tool). A voice memo, an interview, a podcast episode — whole files, not previews."
+        },
+        {
+          "title": "2. Let the separation run",
+          "body": "The tool works voice and noise apart on your device, so the clock that matters is your own machine's, not a server queue. Watch the progress bar; the job moves stage by stage."
+        },
+        {
+          "title": "3. Listen, then export the WAV",
+          "body": "Play the cleaned track against the original, and when it sounds right, export the WAV at the original length — same start, same end, ready to drop back where the file came from."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: an interview recording with fan noise underneath",
+      "body": "Take the recording this page gets asked about most: a spoken interview captured in a room with a desk fan running. The voice sits clear up close, but every pause hums with the fan, and the question is always the same — can the fan come out without taking the voice with it? Follow the same three-step path on that file and it goes like this:",
+      "steps": [
+        {
+          "title": "1. Drop the interview in",
+          "body": "Drag the whole file into the [tool at the top of the page](#tool). No noise sample to select first, no profile to tune — the tool works the noise out on its own."
+        },
+        {
+          "title": "2. Let the separation settle",
+          "body": "On-device separation splits the steady fan drone from the speech. While the bar runs, you can already see the two waveforms taking shape."
+        },
+        {
+          "title": "3. Judge the pauses first",
+          "body": "Play the before and after tracks and listen to the pauses before the sentences — that is where fan noise lives. The voice should stay solid and unmistakably the same person."
+        },
+        {
+          "title": "4. Export and reuse",
+          "body": "Download the cleaned WAV at the original length. That is the whole job of this free background noise remover: the full file, cleaned, with no account and no upload."
+        }
+      ]
+    },
+    {
+      "id": "video-audio-track",
+      "title": "Drop the video in: denoise an MP4/WebM audio track, the picture doesn't move",
+      "body": "To remove background noise from video you do not have to strip the sound out first: drag the MP4 or WebM straight into the [tool at the top](#tool). The tool reads the file's audio track and cleans it with the same on-device separation — and the video stream is never re-encoded, so nothing happens to the frame.",
+      "items": [
+        {
+          "title": "MP4 or WebM in, cleaned WAV out",
+          "body": "The result exports as a WAV at the original length. Mute the original track in your editor and lay the cleaned audio under the picture — the clip is done without a re-render."
+        },
+        {
+          "title": "Why the frame never changes",
+          "body": "The tool only ever reads the audio: it separates voice from noise and hands you the cleaned audio. Your picture keeps every pixel exactly as you shot it."
+        }
+      ]
+    },
+    {
+      "id": "listen-and-export",
+      "title": "How to hear the before and after, and export the cleaned WAV",
+      "body": "The A/B preview is the part worth taking slowly. Once the separation finishes, the original and the cleaned track sit side by side in the [tool at the top of this page](#tool), each with its own play control. Judge in this order: first the background — does the noise stop drawing attention? — then the voice — does it still sound like the same recording, consonants solid, nothing hollow or underwater? Trust your ears over any meter; if the voice has thinned out, the honest answer is to judge again, not to stack a second pass on top.\n\nWhen it sounds right, export the WAV. The cleaned file comes out at the original length — same duration as the file you dropped in — so it slots back over your picture or into your timeline with no re-aligning. That closes the loop on how to remove background noise from audio online, free: one page, one drop, one download, and the file never left your device."
     },
     {
       "id": "faq",
