@@ -60,6 +60,7 @@ export function PremiereGuidePage({ content, config, route }: PremiereGuidePageP
           .filter((section: PageSection) => section.id !== "cta")
           .map((section: PageSection) => (
             <Section key={section.id} id={section.id} title={section.title}>
+              {section.id === "hand-to-tool" ? <span id="hand-off" aria-hidden="true" /> : null}
               {prose(section.body)}
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
@@ -72,7 +73,7 @@ export function PremiereGuidePage({ content, config, route }: PremiereGuidePageP
           </Section>
         ) : null}
         <Closing
-          id="closing"
+          id="cta"
           title={cta?.title ?? t.closingTitle}
           line={cta?.body ? rich(cta.body) : t.closingLine}
           action={

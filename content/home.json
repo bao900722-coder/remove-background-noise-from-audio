@@ -107,8 +107,8 @@
       "body": "Free noise removal runs on your machine's clock, and the model has real boundaries. Here they are plainly.",
       "items": [
         {
-          "title": "Speed depends on your hardware",
-          "body": "A short clip cleans in moments; an hour-long file can take several minutes on an older laptop. The page stays usable while it works."
+          "title": "You see the wait, not a frozen page",
+          "body": "While a longer file cleans, the tool names the stage it is on — reading, loading the model, denoising, writing the WAV — and fills one progress bar for the whole job, so you always know how far along it is. The page stays usable while it works."
         },
         {
           "title": "The model downloads once",

@@ -24,11 +24,18 @@ function SectionFigure({ image }: { image: PageImage }) {
   );
 }
 
+/** The home's visible last-updated marker: the latest date the page's content carries (strategy commits show_last_updated). */
+function lastUpdatedFrom(content: PageContent): string | null {
+  const dates = JSON.stringify(content).match(/\d{4}-\d{2}-\d{2}/g);
+  return dates ? dates[dates.length - 1] : null;
+}
+
 /** The tool's home: the working denoiser as the first screen, the questions below, the way back at the end. */
 export function HomePage({ content, config }: HomePageProps) {
   const t = uiStringsFor(config.language || "en");
   const primary = content.ctas?.[0];
   const routes = Array.isArray(config.routes) ? config.routes : [];
+  const updated = lastUpdatedFrom(content);
   return (
     <>
       <SiteHeader config={config} t={t} />
@@ -80,6 +87,12 @@ export function HomePage({ content, config }: HomePageProps) {
           <Section id="faq" title={t.faqTitle}>
             <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
+        ) : null}
+        {updated ? (
+          <p className="legal-updated">
+            Last updated:{" "}
+            {new Date(updated).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+          </p>
         ) : null}
         <Closing
           id="closing"

@@ -255,6 +255,11 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
           });
           setWork(null);
           setPhase("done");
+          track("task_complete", {
+            lane: "device",
+            ms: Math.round(msg.elapsedMs ?? 0),
+            dur_s: Math.round(run.duration),
+          });
         });
         return;
       }
@@ -275,6 +280,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     setDone(null);
     jobReportedRef.current = false;
     setPhase("working");
+    track("task_start", { lane: "device" });
     setWork({ stage: "read", percent: 0, elapsedMs: 0 });
     try {
       const decoded = await decodeToMono48k(file);
@@ -560,7 +566,15 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
               </div>
             </dl>
             <div className="result-foot">
-              <a className="download ss-primary" href={done.url} download={done.name} onClick={() => reportJob("download")}>
+              <a
+                className="download ss-primary"
+                href={done.url}
+                download={done.name}
+                onClick={() => {
+                  reportJob("download");
+                  track("export", { format: "wav", lane: "device" });
+                }}
+              >
                 {t.download}
               </a>
               <button type="button" className="quiet-reset" onClick={reset}>

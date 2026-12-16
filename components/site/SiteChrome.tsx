@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
 import { AccountArea } from "../AccountArea";
 import { RecoveryNotice } from "../RecoveryNotice";
+import { SiteEvents } from "../SiteEvents";
 import type { UiStrings } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -49,6 +50,7 @@ export function SiteHeader({ config, t, currentPath }: { config: SiteConfig; t: 
         }
         menuLabel={t.menuLabel}
       />
+      <SiteEvents />
       <RecoveryNotice />
     </>
   );
