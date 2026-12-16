@@ -165,5 +165,19 @@
       "title": "Drop the recording into the tool",
       "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job — drop the recording in, listen to the before and after, and take the cleaned WAV back to your timeline. No install, no upload, no account."
     }
+  ],
+  "faq": [
+    {
+      "question": "The dialogue is still hissy after DeNoise",
+      "answer": "Don't keep raising the Amount — that's the road to underwater voice. Instead, stack tools: enable DeNoiser in the Repair section for the broadband hiss, and let DeNoise handle only the residue. If the hiss sits in a known frequency band, an EQ cut targeting that band removes it without touching the rest of the spectrum."
+    },
+    {
+      "question": "The voice sounds over-processed or underwater",
+      "answer": "Too much reduction, from too many tools at once. Disable everything, then re-enable one tool at a time and stop as soon as the noise is no longer distracting. A faint, steady background noise reads as 'recorded in a room' to listeners; a smudged, hollow voice reads as 'badly repaired'."
+    },
+    {
+      "question": "Premiere's tools genuinely aren't enough",
+      "answer": "Heavy wind, noise that varies wildly, or a recording where the voice itself is buried — Premiere's hand-turned knobs struggle here, and no amount of stacking fixes it. That's the honest limit of manual reduction, and it's the point to try a dedicated AI model instead."
+    }
   ]
 }

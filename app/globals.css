@@ -681,6 +681,9 @@ input[type="range"]::-moz-range-thumb {
   .bench {
     margin: 4px 12px 0;
     padding: 16px 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
   }
   .tool-h1 {
     font-size: 24px;
