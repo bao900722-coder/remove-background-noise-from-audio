@@ -1106,3 +1106,81 @@ main p { max-width: 70ch; }
     padding: 10px 10px;
   }
 }
+
+/* The recovery consent (conversion step 8): the buyer's explicit opt-in for
+   the one reminder, set beside the plans' terms under the cards. */
+.ss-reminder-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 64ch;
+  margin: 18px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.ss-reminder-consent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+/* The one recovery reminder banner, served once to a signed-in buyer whose
+   checkout the provider confirmed expired unpaid. It sits under the header on
+   the page the buyer lands on, inside the container's measure. */
+.ss-recovery-notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: var(--measure-wide, 1196px);
+  margin: 12px auto 0;
+  padding: 12px 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ss-recovery-notice p {
+  flex: 1;
+  margin: 0;
+}
+
+.ss-recovery-cta {
+  flex: none;
+  padding: 8px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-control);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ss-recovery-dismiss {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ss-recovery-dismiss:hover {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  .ss-recovery-notice {
+    flex-wrap: wrap;
+    margin: 12px 16px 0;
+  }
+}

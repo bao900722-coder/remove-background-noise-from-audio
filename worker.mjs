@@ -19,7 +19,7 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, sweepAbandonedCheckouts } from "./backend/api.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -281,6 +281,19 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     return withTransportHeaders(new Response(response.body, { status: response.status, statusText: response.statusText, headers }), request, env);
+  },
+
+  // Conversion step 8 (recovery): verify, against the payment provider, which
+  // long-pending checkouts really expired without payment. This is the only
+  // thing the hourly run does — a reminder is never sent from here; it is
+  // served in site, once, only to the buyer who ticked the consent box and
+  // only once the provider confirmed the checkout expired (payRecovery).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      sweepAbandonedCheckouts(env).catch((error) => {
+        console.error(`recovery-sweep: ${error?.stack ?? error}`);
+      })
+    );
   },
 };
 

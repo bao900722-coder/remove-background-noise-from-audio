@@ -1,5 +1,6 @@
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { PlanReminderConsent } from "../PlanReminderConsent";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { resolveHref } from "../../lib/content";
 import type { PageContent, PageSection, Route, SiteConfig } from "../../lib/content";
@@ -184,6 +185,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                     );
                   })}
                 </Plans>
+                <PlanReminderConsent />
                 <p className="ss-plan-terms">
                   Subscriptions are managed and cancelled from the billing portal:{" "}
                   <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a>

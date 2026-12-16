@@ -65,6 +65,8 @@ export async function handleApi(request, env) {
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
     if (path === "/api/pay/restore" && method === "GET") return payRestore(request, env);
+    if (path === "/api/pay/recovery" && method === "GET") return payRecovery(request, env);
+    if (path === "/api/pay/recovery" && method === "POST") return payRecoveryAck(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
     if (path === "/api/_site/contact" && method === "POST") return siteContact(request, env);
     if (path === "/api/_site/events" && method === "POST") return siteEvents(request, env);
@@ -593,6 +595,7 @@ async function payCheckout(request, env) {
   const probe = Boolean(qaVisit(request) || request.headers.get("x-shipsite-probe") === "1");
   const mode = env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
   if (!paymentsConfigured(env)) {
+    await payEvent(env, "checkout_error", "/api/pay/checkout", { reason: "payments_not_configured", ...(mode === "test" ? { test: true } : {}) });
     if (wantHtml(request)) {
       return visitorPage("Checkout isn't connected yet", [
         "The paid plans are described on the pricing page, but payments are not connected to this site yet, so nothing can be bought at the moment.",
@@ -620,6 +623,14 @@ async function payCheckout(request, env) {
       // platform's probe identity so the redirect can be measured end to end.
       session = { account_id: "qa-probe", email: "probe+qa@example.com" };
     } else {
+      // Conversion step 7: a buy click that stops at sign-in is measured too.
+      // The owner asked for every checkout open, error and sign-in request to
+      // be recorded, so the funnel can see where buy clicks are lost.
+      await payEvent(env, "checkout_login_required", "/api/pay/checkout", {
+        plan_id: planId,
+        ...(probe ? { probe: 1 } : {}),
+        ...(mode === "test" ? { test: true } : {}),
+      });
       // A visitor who is not signed in signs in first; the callback carries the
       // checkout on from where it stopped.
       return seeOther(
@@ -650,10 +661,11 @@ async function payCheckout(request, env) {
     });
     const sessionId = result?.sessionId ?? externalId;
     await env.DB.prepare(
-      "INSERT INTO shipsite_orders (id, provider, session_id, order_id, tier, status, amount_usd, account_id, email, created_at, updated_at) VALUES (?1, 'waffo', ?1, ?2, ?3, 'pending', ?4, ?5, ?6, ?7, ?7)"
-    ).bind(sessionId, externalId, planId, TIERS[planId]?.price_usd ?? null, session.account_id, session.email ?? null, nowIso()).run();
+      "INSERT INTO shipsite_orders (id, provider, session_id, order_id, tier, status, amount_usd, account_id, email, remind_consent, created_at, updated_at) VALUES (?1, 'waffo', ?1, ?2, ?3, 'pending', ?4, ?5, ?6, ?7, ?8, ?8)"
+    ).bind(sessionId, externalId, planId, TIERS[planId]?.price_usd ?? null, session.account_id, session.email ?? null, url.searchParams.get("remind") === "1" ? 1 : 0, nowIso()).run();
     await payEvent(env, "checkout_started", "/api/pay/checkout", {
       plan_id: planId,
+      remind_consent: url.searchParams.get("remind") === "1",
       offer_id: attr.offer ?? null,
       variant: attr.variant ?? null,
       moment: attr.moment ?? null,
@@ -678,6 +690,115 @@ async function payCheckout(request, env) {
     }
     return json({ error: "checkout_failed" }, 502);
   }
+}
+
+// ---------- Conversion step 8: verified abandonment and the one consented reminder ----------
+//
+// The owner's rule: a checkout the buyer never finished is only ever acted on
+// after the payment provider confirms it expired unpaid, the reminder is shown
+// at most once and only to a buyer who explicitly agreed, and anything we
+// cannot verify is never contacted.
+
+// Checkout sessions expire on the provider after 1800 s; a pending order older
+// than this is past its provider expiry, so the sweep's expireSession call is
+// a verification of an already-expired session, never a cancellation of a
+// checkout the buyer could still finish.
+const ABANDON_AFTER_MS = 40 * 60 * 1000;
+
+/**
+ * Verify every long-pending checkout against the provider. A session the
+ * provider confirms expired is marked expired_unpaid — the only kind of row a
+ * reminder may ever be built from. A session we cannot confirm (provider
+ * error, session unknown, answer not "expired") stays pending with
+ * verify_status='unverified' and no reminder is ever built for it.
+ */
+export async function sweepAbandonedCheckouts(env) {
+  if (!env.DB || !paymentsConfigured(env)) return { checked: 0, expired: 0, unverified: 0 };
+  const cutoff = new Date(Date.now() - ABANDON_AFTER_MS).toISOString();
+  const rows = await env.DB
+    .prepare("SELECT id, session_id, tier FROM shipsite_orders WHERE status = 'pending' AND created_at <= ?1")
+    .bind(cutoff)
+    .all();
+  const pending = rows.results ?? [];
+  let expired = 0;
+  let unverified = 0;
+  for (const row of pending) {
+    let confirmed = false;
+    try {
+      const result = await waffoClient(env).checkout.expireSession({ checkoutSessionId: row.session_id });
+      confirmed = result?.status === "expired";
+    } catch {
+      // SESSION_NOT_FOUND and friends mean "retry, do not treat as expired".
+      confirmed = false;
+    }
+    if (confirmed) {
+      await env.DB.prepare(
+        "UPDATE shipsite_orders SET status = 'expired_unpaid', verify_status = 'expired', verified_at = ?2, updated_at = ?2 WHERE id = ?1 AND status = 'pending'"
+      ).bind(row.id, nowIso()).run();
+      await payEvent(env, "checkout_expired_verified", "/api/pay/recovery", { order_id: row.id, tier: row.tier });
+      expired += 1;
+    } else {
+      await env.DB.prepare(
+        "UPDATE shipsite_orders SET verify_status = 'unverified', updated_at = ?2 WHERE id = ?1 AND status = 'pending' AND verify_status IS NOT 'expired'"
+      ).bind(row.id, nowIso()).run();
+      unverified += 1;
+    }
+  }
+  return { checked: pending.length, expired, unverified };
+}
+
+/**
+ * The one reminder, served in site (no email provider, and none is promised):
+ * a signed-in buyer who ticked the reminder consent on the pricing page gets
+ * one banner for a checkout the provider confirmed expired unpaid. Until the
+ * client acknowledges it, nothing has been reminded yet.
+ */
+async function payRecovery(request, env) {
+  const session = await readSession(request, env);
+  if (!session) return json({ error: "sign_in_required" }, 401);
+  if (!env.DB) return json({ recovery: null });
+  // Verify before anything is offered: the sweep confirms against the provider
+  // which pending checkouts really expired, so a reminder never rests on a guess.
+  try {
+    await sweepAbandonedCheckouts(env);
+  } catch {
+    // A verification failure must never break the page; it also means no
+    // unverified row was marked, so nothing can be reminded off a guess.
+  }
+  const row = await env.DB.prepare(
+    "SELECT id, tier, created_at FROM shipsite_orders WHERE account_id = ?1 AND status = 'expired_unpaid' AND verify_status = 'expired' AND remind_consent = 1 AND reminded_at IS NULL ORDER BY created_at DESC LIMIT 1"
+  ).bind(session.account_id).first();
+  if (!row) return json({ recovery: null });
+  return json({
+    recovery: {
+      order_id: row.id,
+      tier: row.tier,
+      plan_name: TIERS[row.tier]?.name ?? row.tier,
+      created_at: row.created_at,
+      checkout_url: `/api/pay/checkout?plan=${encodeURIComponent(row.tier)}&remind=1`,
+    },
+  });
+}
+
+/** Mark the one reminder served: only its own consented, still-unreminded order. */
+async function payRecoveryAck(request, env) {
+  const session = await readSession(request, env);
+  if (!session) return json({ error: "sign_in_required" }, 401);
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    body = {};
+  }
+  const orderId = typeof body.order_id === "string" ? body.order_id : "";
+  if (!orderId) return json({ error: "invalid_order" }, 400);
+  if (!env.DB) return json({ error: "not_configured" }, 503);
+  const result = await env.DB.prepare(
+    "UPDATE shipsite_orders SET reminded_at = ?3, updated_at = ?3 WHERE id = ?1 AND account_id = ?2 AND remind_consent = 1 AND reminded_at IS NULL"
+  ).bind(orderId, session.account_id, nowIso()).run();
+  const served = (result?.meta?.changes ?? 0) > 0;
+  if (served) await payEvent(env, "recovery_reminder_shown", "/api/pay/recovery", { order_id: orderId });
+  return json({ acknowledged: served });
 }
 
 async function payReturn(request, env) {
