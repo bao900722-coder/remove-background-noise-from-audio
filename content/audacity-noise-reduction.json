@@ -82,25 +82,25 @@
       "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter: one drop of the file, no noise-profile step, and the tool works out the noise itself. You hear the before and after side by side before you commit, and the full cleaned file exports free. No desktop install stands between you and the result. If Premiere Pro is the editor you live in instead, the equivalent walkthrough is [removing background noise in Premiere Pro](/remove-background-noise-in-premiere-pro/)."
     },
     {
-      "id": "how-the-tool-works",
-      "title": "How to clean a recording with our free tool",
-      "body": "The tool on our home page runs AI noise reduction on your own device, built for exactly this job. Four steps, no install, no sign-up — and the audio never leaves your browser.",
+      "id": "video-audio-track",
+      "title": "Export the audio track from the video first, then denoise it in Audacity",
+      "body": "Audacity cleans audio, never picture — so when the noise you want gone is inside a video file, remove background noise from video in three movements: get the track out of the container, run the audacity noise reduction on it, and lay the cleaned result back under the picture. The step that decides how clean it comes out is the noise sample, and on a video track it has one point worth knowing.",
       "items": [
         {
-          "title": "1. Drop the file",
-          "body": "Drag your recording onto the page. Common audio and video formats are accepted."
+          "title": "1. Get the audio track out of the video",
+          "body": "Extract rather than re-export: with FFmpeg support installed, Audacity opens the MP4 or MOV itself and reads the audio track inside it, or you pull the track out with FFmpeg and import that. A track copied straight out of the container keeps the original audio untouched — exactly the noise your profile will describe. Re-exporting the video first would re-encode the track and change the noise underneath it."
         },
         {
-          "title": "2. It cleans on your device",
-          "body": "The AI model runs right there in your browser — there is no upload step, so the file stays yours."
+          "title": "2. Sample the noise from the video's own track",
+          "body": "Capture the profile the way the step-by-step above describes, with one video-specific point: take the sample from the exported track itself, not from a separately recorded room tone. The container's compression and the room's noise are baked into the same waveform, and a profile drawn from the video's own track describes both. Then apply a gentle first pass and listen before you go heavier."
         },
         {
-          "title": "3. Listen before and after",
-          "body": "Play the original against the cleaned version and hear exactly what was removed before you take anything further."
+          "title": "3. Lay the cleaned audio back under the picture",
+          "body": "Export the denoised track as a WAV, then replace the original audio track in your video editor with it. Replacing keeps the length unchanged, so sync stays where it was; muting the old track and laying the new one beside it leaves the original in the export, where the two versions fight in the mix. The WAV also keeps a second reduction pass lossless if the noise needs another go."
         },
         {
-          "title": "4. Export the full file",
-          "body": "Download the complete cleaned recording free — not a preview, the whole thing, with no account required."
+          "title": "4. When Audacity stalls, drop the video on the tool instead",
+          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, hand the video to the [tool on our home page](/): drop the MP4 or WebM file itself — up to 100 MB, no track extraction first. The cleaning runs on your own device, you hear the original and the cleaned audio side by side before you commit, and the result exports as a WAV ready to lay back under the picture."
         }
       ]
     },
