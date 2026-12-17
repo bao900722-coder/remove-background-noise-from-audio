@@ -65,6 +65,8 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Extra anchor ids that land on this section, for links from other pages (rendered as invisible targets just above it). */
+  anchors?: string[];
 };
 
 export type PageContent = {

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DenoiserTool } from "./DenoiserTool";
@@ -44,7 +45,11 @@ export function HomePage({ content, config }: HomePageProps) {
           <DenoiserTool t={t} />
         </HeroTool>
         {content.sections.map((section: PageSection) => (
-          <Section
+          <Fragment key={section.id}>
+            {(section.anchors ?? []).map((anchor) => (
+              <span key={anchor} id={anchor} aria-hidden="true" />
+            ))}
+            <Section
             key={section.id}
             id={section.id}
             title={section.title}
@@ -82,11 +87,16 @@ export function HomePage({ content, config }: HomePageProps) {
               <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
             ) : null}
           </Section>
+          </Fragment>
         ))}
         {content.faq?.length ? (
-          <Section id="faq" title={t.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
-          </Section>
+          <Fragment>
+            <span id="noise-types" aria-hidden="true" />
+            <span id="limitations" aria-hidden="true" />
+            <Section id="faq" title={t.faqTitle}>
+              <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+            </Section>
+          </Fragment>
         ) : null}
         {updated ? (
           <p className="legal-updated">

@@ -389,6 +389,13 @@ input[type="range"]::-moz-range-thumb {
 .capability-actions {
   margin-top: 18px;
 }
+/* The bench's one main control leads the panel, not a small button in empty room:
+   sized past the panel's 30% width, centred, with the hints under it. */
+.capability-actions .ss-primary {
+  min-inline-size: min(320px, 100%);
+  min-block-size: 3.25rem;
+  font-size: var(--step-1);
+}
 .hint {
   margin: 10px 2px 0;
   color: var(--text-muted);

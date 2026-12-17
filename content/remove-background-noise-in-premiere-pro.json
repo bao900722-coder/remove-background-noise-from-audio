@@ -61,12 +61,12 @@
       "body": "Put the tools together in this order, adjusting the settings to the fault you actually hear:",
       "items": [
         {
-          "title": "1. Assign the clip as dialogue",
-          "body": "Covered in the Essential Sound section above — the click that unlocks the repair controls and sets Premiere's processing to speech."
+          "title": "1. Start in the panel",
+          "body": "The one click the Essential Sound section above walks through — it tags the clip as speech and unlocks the repair controls every step below uses."
         },
         {
           "title": "2. Fix the specific fault first",
-          "body": "Electrical hum: DeHummer. A steady fan or air-conditioning drone: Adaptive Noise Reduction. Hiss and static: DeNoiser, starting from Auto. Each tool is matched to its noise in the choosing section below — and fixing the specific fault first means the final DeNoise pass has far less work to do, and far fewer chances to damage the voice."
+          "body": "Hum, drone, hiss — each has a built-in tool made for it, matched noise by noise in the choosing section below. Fixing the specific fault first means the final DeNoise pass has far less work to do, and far fewer chances to damage the voice."
         },
         {
           "title": "3. Add DeNoise as the final pass",

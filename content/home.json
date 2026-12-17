@@ -83,6 +83,7 @@
     },
     {
       "id": "browser-or-cloud",
+      "anchors": ["free-vs-paid"],
       "title": "In-browser or cloud: how to choose the way to clean a recording",
       "body": "Two ways to clean a recording exist, and the right one depends on the file and where it is going. In-browser processing (this page) runs the whole separation on your own machine: no sign-up, nothing uploaded, no daily count, and the cleaned file is yours the moment the bar finishes. Cloud processing runs the same kind of separation on a server.",
       "items": [
