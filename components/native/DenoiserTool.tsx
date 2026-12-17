@@ -463,19 +463,21 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
         </Dropzone>
       </div>
 
-      <div className="capability-actions">
-        <PrimaryAction
-          className="bench-primary"
-          data-tool-primary=""
-          aria-disabled={working ? "true" : undefined}
-          aria-busy={working ? "true" : undefined}
-          hint={failure ? failure.text : undefined}
-          onClick={onPrimary}
-        >
-          {primaryLabel}
-        </PrimaryAction>
-        <p className="hint">{t.privacyLine}</p>
-        <p className="hint model">{t.modelNote}</p>
+      <div className="ss-tool-body">
+        <div className="capability-actions ss-tool-part">
+          <PrimaryAction
+            className="bench-primary"
+            data-tool-primary=""
+            aria-disabled={working ? "true" : undefined}
+            aria-busy={working ? "true" : undefined}
+            hint={failure ? failure.text : undefined}
+            onClick={onPrimary}
+          >
+            {primaryLabel}
+          </PrimaryAction>
+          <p className="hint">{t.privacyLine}</p>
+          <p className="hint model">{t.modelNote}</p>
+        </div>
       </div>
 
       <div

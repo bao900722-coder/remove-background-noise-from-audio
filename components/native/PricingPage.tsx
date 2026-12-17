@@ -156,31 +156,42 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-plans-section">
                 <Plans periods={{ month: t.billingMonthly, year: t.billingAnnual }} defaultPeriod="month">
-                  {section.items.map((item, itemIndex) => {
-                    const meta = PLAN_PRICES[itemIndex] ?? { amount: "", kind: "free" as const };
-                    const [name, tag] = splitPlanName(item.title ?? "");
-                    const yearly = YEARLY_PLANS.has(itemIndex);
-                    const tierId = PLAN_TIERS[itemIndex] ?? "";
-                    const kind = "kind" in meta ? meta.kind : "free";
+                  {[[0], [1, 3], [2, 4], [5]].map(indices => {
+                    const first = indices[0];
+                    const yearly = YEARLY_PLANS.has(first);
+                    const pair = indices.length > 1;
+                    const items = section.items!;
+                    const [name, tag] = splitPlanName(items[first].title ?? "");
+                    const group = yearly ? "annual" : "monthly";
                     return (
-                      <PlanCard
-                        key={item.title}
-                        name={name}
-                        price={meta.amount}
-                        period={kind === "month" ? t.pricePerMonth : kind === "once" ? t.priceOnce : undefined}
-                        terms={terms[itemIndex]}
-                        features={tag ? [tag, ...planFeatures(String(item.body ?? ""), meta.amount)] : planFeatures(String(item.body ?? ""), meta.amount)}
-                        featured={itemIndex === FEATURED_PLAN ? true : undefined}
-                        billing={yearly ? "year" : kind === "month" ? "month" : undefined}
-                        action={
-                          tierId !== "free" && tierId
-                            ? planCheckout(tierId, name)
-                            : undefined
-                        }
+                      <PlanCard key={first}
+                        name={pair ? (yearly ? t.billingAnnual : t.billingMonthly) : name}
+                        price={first === 0 ? PLAN_PRICES[0].amount : null}
+                        terms={terms[first]}
+                        features={pair ? [] : [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean)}
+                        featured={first === FEATURED_PLAN || undefined}
+                        billing={pair ? (yearly ? "year" : "month") : undefined}
+                        action={first === 0 ? undefined : indices.map(i => (
+                          <div key={i} className="minute-buy">{planCheckout(PLAN_TIERS[i], splitPlanName(items[i].title ?? "")[0])}</div>
+                        ))}
                       >
-                        {itemIndex === FEATURED_PLAN ? (
-                          <p className="ss-plan-soon ss-plan-flag">{t.recommended}</p>
-                        ) : null}
+                        {first !== 0 && indices.map(i => {
+                          const [title, subtitle] = splitPlanName(items[i].title ?? "");
+                          const minutes = i === 3 || i === 4 ? 400 : 180;
+                          const amount = PLAN_PRICES[i].amount;
+                          const cost = yearly ? (i === 2 ? 99 : 199) : Number(amount.slice(1));
+                          return (
+                            <label key={i} className="minute-option" data-shipsite-plan-option="" data-product={PLAN_TIERS[i]}>
+                              <input type="radio" name={pair ? group : "pack"} value={PLAN_TIERS[i]} defaultChecked={i === first} />
+                              <strong> {pair ? title : amount + " " + t.priceOnce}</strong>
+                              {i === FEATURED_PLAN && <span className="ss-plan-flag"> {t.recommended}</span>}
+                              <br />{minutes} cloud audio minutes{pair ? " / month" : ""}
+                              {pair && <><br /><strong>{amount}{t.pricePerMonth}</strong>{yearly && ` ($${cost}/year)`}</>}
+                              <br />≈ ${(cost / minutes / (yearly ? 12 : 1)).toFixed(3)} per minute
+                              {pair && <><br />{subtitle}<br />{items[i].body}</>}
+                            </label>
+                          );
+                        })}
                       </PlanCard>
                     );
                   })}
