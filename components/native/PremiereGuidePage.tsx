@@ -62,9 +62,30 @@ export function PremiereGuidePage({ content, config, route }: PremiereGuidePageP
             <Section key={section.id} id={section.id} title={section.title}>
               {section.id === "hand-to-tool" ? <span id="hand-off" aria-hidden="true" /> : null}
               {prose(section.body)}
-              {section.items?.length ? (
-                <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
-              ) : null}
+              {section.table ? (
+              <table>
+                {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                <thead>
+                  <tr>
+                    {section.table.columns.map((column) => (
+                      <th key={column} scope="col">{column}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, index) => (
+                    <tr key={index}>
+                      {row.cells.map((cell, cellIndex) => (
+                        <td key={cellIndex}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
+            {section.items?.length ? (
+              <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+            ) : null}
             </Section>
           ))}
         {content.faq?.length ? (

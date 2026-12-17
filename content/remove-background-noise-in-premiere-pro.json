@@ -2,6 +2,7 @@
   "title": "Remove Background Noise in Premiere Pro (Built-in Tools)",
   "description": "Strip fan noise, hum and hiss from dialogue with Premiere Pro's Essential Sound panel and DeNoise effect — plus a free, no-upload browser option.",
   "h1": "Remove Background Noise in Premiere Pro",
+  "faqTitle": "Questions Premiere Pro users ask about noise reduction",
   "heroText": "Yes — Premiere Pro can remove background noise from voice recordings directly on the timeline, with its built-in repair tools and no external app. This page walks you through the Essential Sound panel, the DeNoise effect, and the settings that suit hum, hiss and wind — then shows the faster browser route for when Premiere's tools hit their limit.",
   "ctas": [
     {
@@ -37,7 +38,7 @@
     {
       "id": "denoise-effect",
       "title": "The DeNoise effect, applied with a light hand",
-      "body": "Alongside the panel, Premiere carries a standalone **DeNoise** effect you can drop straight onto any clip: select it, open the Effects panel, search for DeNoise, and drag it onto the clip. In the Effect Controls panel you get a single Amount knob. Turn it up gradually and listen after every nudge — the goal is the lowest amount at which the noise stops being noticeable, not the amount at which the noise disappears completely. Push DeNoise too far and the model starts eating parts of the voice along with the noise: consonants smudge, the recording develops a watery, phasey shimmer, and the voice takes on a hollow, underwater quality. That hollow sound is the tool telling you it's over-reduced — back the Amount down until the voice sounds solid again, and accept that a faint trace of noise is the price of a natural voice."
+      "body": "Alongside the panel, Premiere carries a standalone **DeNoise** effect you can drop straight onto any clip: select it, open the Effects panel, search for DeNoise, and drag it onto the clip. In the Effect Controls panel you get a single Amount knob.\n\nTurn it up gradually and listen after every nudge — the goal is the lowest amount at which the noise stops being noticeable, not the amount at which the noise disappears completely.\n\nPush DeNoise too far and the model starts eating parts of the voice along with the noise: consonants smudge, the recording develops a watery, phasey shimmer, and the voice takes on a hollow, underwater quality. That hollow sound is the tool telling you it's over-reduced — back the Amount down until the voice sounds solid again, and accept that a faint trace of noise is the price of a natural voice."
     },
     {
       "id": "adaptive-and-gates",
@@ -61,11 +62,11 @@
       "items": [
         {
           "title": "1. Assign the clip as dialogue",
-          "body": "Essential Sound panel → Assign Dialogue. This unlocks the repair controls and sets Premiere's processing to speech."
+          "body": "Covered in the Essential Sound section above — the click that unlocks the repair controls and sets Premiere's processing to speech."
         },
         {
           "title": "2. Fix the specific fault first",
-          "body": "Electrical hum: enable DeHummer. Steady fan or air-conditioning drone: apply Adaptive Noise Reduction to the clip. Hiss and static: enable DeNoiser, starting from Auto. Fixing the specific fault before the general DeNoise pass means DeNoise has far less work to do — and far fewer chances to damage the voice."
+          "body": "Electrical hum: DeHummer. A steady fan or air-conditioning drone: Adaptive Noise Reduction. Hiss and static: DeNoiser, starting from Auto. Each tool is matched to its noise in the choosing section below — and fixing the specific fault first means the final DeNoise pass has far less work to do, and far fewer chances to damage the voice."
         },
         {
           "title": "3. Add DeNoise as the final pass",
@@ -103,30 +104,75 @@
     {
       "id": "denoise-amount",
       "title": "How much DeNoise is enough — and when to stop",
-      "body": "How much DeNoise is enough for premiere pro denoise audio has no fixed number: the right Amount depends on the recording's own noise floor, and the setting that counts is the one where the noise stops drawing attention. Work the knob the same way every time — drag the Amount up while the clip plays, stop the moment the background fades behind the voice, then toggle the effect off and on against the original.\n\nThe signs of going too far are consistent: consonants smudge, a watery shimmer spreads over the recording, the voice takes on a hollow, underwater tone. Any of those means one nudge too many — back the Amount down until the voice is solid again. A faint, steady trace of noise left in the file is the cheaper trade: listeners hear \"recorded in a room\", not \"badly repaired\"."
+      "body": "How much DeNoise is enough for premiere pro denoise audio has no fixed number: the right Amount depends on the recording's own noise floor, and the setting that counts is the one where the noise stops drawing attention. Work the knob the same way every time:",
+      "items": [
+        {
+          "title": "Raise the Amount while the clip plays",
+          "body": "Stop the moment the background fades behind the voice — that is the setting this recording wants."
+        },
+        {
+          "title": "Toggle the effect off and on against the original",
+          "body": "If the processed version sounds obviously processed, you have gone past the useful point."
+        },
+        {
+          "title": "Watch for the over-reduction signs",
+          "body": "Smudged consonants, a watery shimmer spreading over the recording, a hollow underwater tone — any of them means one nudge too many: back the Amount down until the voice is solid again."
+        },
+        {
+          "title": "Leave a faint trace rather than a smudged voice",
+          "body": "A steady trace of noise left in the file is the cheaper trade: listeners hear \"recorded in a room\", not \"badly repaired\"."
+        }
+      ]
     },
     {
       "id": "anr-or-dehummer",
       "title": "Choosing by noise type: Adaptive Noise Reduction or DeHummer",
       "body": "Match the tool to the fault before reaching for a broadband reducer — each built-in tool has a noise it is made for:",
-      "items": [
-        {
-          "title": "Electrical hum — DeHummer",
-          "body": "DeHummer in premiere pro is the purpose-built fix for mains interference: it locks onto the steady hum frequency and its multiples and removes that tone, leaving the rest of the spectrum alone. Use it first on any hum, then follow with a light DeNoise pass for whatever residue is left."
-        },
-        {
-          "title": "Steady fan, air-conditioning or computer drone — Adaptive Noise Reduction",
-          "body": "Adaptive noise reduction in premiere pro listens continuously and keeps re-learning noise that never changes character, which suits a constant drone better than one fixed setting. Give it a few seconds of the clip to settle before you judge it."
-        },
-        {
-          "title": "Broadband hiss and static — DeNoiser first",
-          "body": "The DeNoiser in the Repair section takes the airy hiss of a cheap microphone or noisy room; DeNoise handles only the residue, so it never has to work hard enough to hurt the voice."
-        },
-        {
-          "title": "Wind — a high-pass filter, and an honest limit",
-          "body": "Light wind partly clears: a high-pass filter (or the panel's Low Cut) removes the low rumble, and a gentle DeNoise pass settles what remains. Gusty wind blowing across the microphone overwhelms the mic itself, so clean signal and noise are mixed beyond what reduction can separate — no built-in setting reliably rescues that, and no amount of stacking changes it."
-        }
-      ]
+      "table": {
+        "caption": "Which built-in tool fits which noise",
+        "columns": [
+          "The noise you hear",
+          "Reach for",
+          "Why it fits"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Electrical hum (mains interference)",
+              "DeHummer first",
+              "Tuned to the mains frequency and its multiples — the tone goes, the rest of the spectrum stays; a light DeNoise pass takes the residue"
+            ]
+          },
+          {
+            "cells": [
+              "Steady fan, air-conditioning or computer drone",
+              "Adaptive Noise Reduction",
+              "Made for noise that never changes character; give it a few seconds of the clip to settle before you judge it"
+            ]
+          },
+          {
+            "cells": [
+              "Broadband hiss and static",
+              "DeNoiser in the Repair section",
+              "Takes the airy hiss of a cheap microphone or noisy room so the final DeNoise pass never has to work hard enough to hurt the voice"
+            ]
+          },
+          {
+            "cells": [
+              "Light wind",
+              "A high-pass filter (or the panel's Low Cut)",
+              "Clears the low rumble first, then a gentle DeNoise pass settles what remains"
+            ]
+          },
+          {
+            "cells": [
+              "Gusty wind across the microphone",
+              "An honest limit",
+              "Signal and noise are mixed beyond what reduction can separate — no built-in setting reliably rescues it, and stacking more tools does not change that"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "hand-to-tool",
@@ -158,26 +204,40 @@
     {
       "id": "wav-back-timeline",
       "title": "Back on the timeline: keeping the cleaned WAV in sync with the picture",
-      "body": "The exchange stays in sync because nothing changes length: the tool exports the cleaned audio at the original duration — same start, same end as the file you exported from Premiere — so it drops onto the timeline in the original clip's place with no re-aligning. Two habits keep it that way.\n\nExport the audio from the exact clip or sequence range you are replacing, not a rougher stretch around it: the WAV then matches the picture frame for frame. And mute the original clip rather than deleting it — switching back for an A/B against Premiere's own result takes one click. If you trimmed, nudged or split the clip after exporting, redo the export before you clean, or the cleaned file will land out of step with the picture."
+      "body": "The exchange stays in sync because nothing changes length: the tool exports the cleaned audio at the original duration — same start, same end as the file you exported from Premiere — so it drops onto the timeline in the original clip's place with no re-aligning. Two habits keep it that way:",
+      "items": [
+        {
+          "title": "Export the exact range you are replacing",
+          "body": "Not a rougher stretch around it — the WAV then matches the picture frame for frame."
+        },
+        {
+          "title": "Mute the original clip instead of deleting it",
+          "body": "Switching back for an A/B against Premiere's own result takes one click."
+        },
+        {
+          "title": "Redo the export if the edit changed after it",
+          "body": "If you trimmed, nudged or split the clip after exporting, export again before you clean — or the cleaned file lands out of step with the picture."
+        }
+      ]
     },
     {
       "id": "cta",
       "title": "Drop the recording into the tool",
-      "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job — drop the recording in, listen to the before and after, and take the cleaned WAV back to your timeline. No install, no upload, no account."
+      "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job. Export the WAV from your timeline, hear the before and after in the tool, and take the cleaned track straight back to the timeline — no install, and nothing leaves your machine."
     }
   ],
   "faq": [
     {
-      "question": "The dialogue is still hissy after DeNoise",
-      "answer": "Don't keep raising the Amount — that's the road to underwater voice. Instead, stack tools: enable DeNoiser in the Repair section for the broadband hiss, and let DeNoise handle only the residue. If the hiss sits in a known frequency band, an EQ cut targeting that band removes it without touching the rest of the spectrum."
+      "question": "Where is the noise reduction in Premiere Pro?",
+      "answer": "Two places. The Essential Sound panel (Window → Essential Sound) carries the repair tools — DeHummer, DeEsser, DeNoiser — once you assign the clip as dialogue, and the standalone DeNoise effect lives in the Effects panel, dragged onto the clip with its Amount knob in Effect Controls. The sections above walk both routes."
     },
     {
-      "question": "The voice sounds over-processed or underwater",
-      "answer": "Too much reduction, from too many tools at once. Disable everything, then re-enable one tool at a time and stop as soon as the noise is no longer distracting. A faint, steady background noise reads as 'recorded in a room' to listeners; a smudged, hollow voice reads as 'badly repaired'."
+      "question": "Should I use DeNoise or Adaptive Noise Reduction?",
+      "answer": "Pick by the noise, not by habit. DeNoise is one fixed reduction pass — the right final step for general residue once the specific fault is fixed. Adaptive Noise Reduction keeps re-learning noise that never changes character, which suits a steady fan or air-conditioning drone better than any one setting. For mains hum, DeHummer comes first. Fix the specific fault, then let DeNoise clean what is left."
     },
     {
-      "question": "Premiere's tools genuinely aren't enough",
-      "answer": "Heavy wind, noise that varies wildly, or a recording where the voice itself is buried — Premiere's hand-turned knobs struggle here, and no amount of stacking fixes it. That's the honest limit of manual reduction, and it's the point to try a dedicated AI model instead."
+      "question": "How far up should I push the DeNoise slider?",
+      "answer": "Raise the Amount while the clip plays and stop at the point where the noise stops drawing attention, then toggle the effect off and on to check against the original. The signs of going too far are consistent: consonants go soft at the edges, a watery shimmer creeps in, the voice turns hollow and distant. Any of those means one nudge too many — back down until the voice sounds solid again."
     }
   ]
 }

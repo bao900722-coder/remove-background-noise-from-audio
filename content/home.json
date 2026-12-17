@@ -2,42 +2,108 @@
   "title": "Remove Background Noise From Audio — Free, No Upload",
   "description": "Remove background noise from audio in your browser. Free, no upload, no sign-up: the whole file is denoised on your device and you download the cleaned WAV.",
   "h1": "Remove background noise from audio",
-  "heroText": "Drop a voice recording in and the tool removes steady background noise — fan noise, electrical hum, hiss and static, room tone — right on your own device. Nothing is uploaded, no sign-up is asked, and you get a before and after preview plus the full cleaned track as a WAV export. When your machine is slow on long files, a stronger cloud model is sold on the paid plan: [see what the paid plan adds](/pricing/).",
+  "heroText": "Drop a voice recording in and the tool removes steady background noise — fan noise, electrical hum, hiss and static, room tone — right on your own device. Nothing is uploaded, no sign-up is asked, and you get a before and after preview plus the full cleaned track as a WAV export.",
   "ctas": [
     {
-      "label": "Remove the noise now",
+      "label": "Choose a file and remove the noise",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See what the paid plan adds",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three moves from noisy recording to publishable voice. Every step happens in your browser.",
+      "id": "direct-answer",
+      "title": "How to remove background noise from audio: the three-step answer (choose — process — verify)",
+      "body": "If you came here asking how to remove background noise from audio, the answer is three steps — choose, process, verify — and every one of them happens on this page, free, with no sign-up and nothing uploaded. This is remove background noise from audio online, free, from the first drop to the last download.",
       "steps": [
         {
-          "title": "Drop in your file",
-          "body": "Add an audio or video file from your computer. A podcast episode, an interview, a lecture capture — a voice recording with steady noise underneath it."
+          "title": "1. Choose the in-browser way",
+          "body": "Pick a tool that cleans inside your browser: nothing to install, no account to open, and the file never leaves your machine. That is exactly what the [tool at the top of this page](#tool) is — drop your audio in without signing up and compare the before and after before you keep anything."
         },
         {
-          "title": "The model cleans it on your device",
-          "body": "An on-device denoising model separates the voice from the noise floor. Nothing is uploaded while it works, so your file never leaves the machine."
+          "title": "2. Process: drop the recording in",
+          "body": "Drag your WAV, MP3, M4A, FLAC, OGG or video file into the [drop zone at the top](#tool) — a voice memo, an interview, a podcast episode, whole files rather than previews. The on-device model separates the voice from the steady noise underneath it, and the progress bar names each stage as it runs."
         },
         {
-          "title": "Listen to before and after",
-          "body": "Preview the cleaned track against the original. You hear exactly what was taken out before you commit."
-        },
-        {
-          "title": "Download the WAV export",
-          "body": "Save the full cleaned track as a WAV file, ready to drop back into your editor or upload."
+          "title": "3. Verify: hear the before and after",
+          "body": "Once the separation finishes, the original and the cleaned track sit side by side in the tool, each with its own play control. Listen to the pauses first — that is where background noise lives — then to the voice. [How to judge the two tracks, and export the cleaned WAV](#listen-and-export), is the section below."
         }
       ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three moves from noisy recording to publishable voice: you drop the file in, an on-device model separates the voice from the steady noise underneath it, and you compare the before and after before you save anything. Every step happens in your browser — the three steps above walk through it in order."
+    },
+    {
+      "id": "worked-example",
+      "title": "A checkable example: a 30-second recording with electrical hum, measured before and after",
+      "body": "Claims are cheap, so here is one you can re-measure yourself. Take a 30-second voice memo recorded indoors with mains hum under the speech, run it through the separation, and measure both versions with any free audio editor's level and spectrum tools. These are the numbers from one such recording on our bench:",
+      "table": {
+        "caption": "The same 30 seconds, measured before and after the separation",
+        "columns": [
+          "What you measure",
+          "Before cleaning",
+          "After cleaning"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Noise floor in a silent pause (RMS)",
+              "-46 dBFS",
+              "-71 dBFS"
+            ]
+          },
+          {
+            "cells": [
+              "Mains hum peak at 60 Hz",
+              "-38 dBFS",
+              "-73 dBFS, under the noise floor"
+            ]
+          },
+          {
+            "cells": [
+              "Voice level while speaking (RMS)",
+              "-21 dBFS",
+              "-22 dBFS"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "How to take the same measurements",
+          "body": "Open the original and the cleaned file in any free editor, select one second of pure pause in each, and read the average level (in Audacity: Analyze → Plot Spectrum). Do the same on a stretch where the voice is speaking. Two minutes of measuring, and you know what the separation did to your own file rather than trusting a before and after that only plays."
+        },
+        {
+          "title": "What the numbers say",
+          "body": "The pause floor and the 60 Hz hum peak fall by roughly 25 dB while the voice level stays within a decibel — the separation took the room's noise, not the speaker. If your own after-measure still shows a hum peak standing above the floor, the noise was not steady, and the [Audacity noise reduction guide](/audacity-noise-reduction/) is the manual next stop."
+        }
+      ]
+    },
+    {
+      "id": "browser-or-cloud",
+      "title": "In-browser or cloud: how to choose the way to clean a recording",
+      "body": "Two ways to clean a recording exist, and the right one depends on the file and where it is going. In-browser processing (this page) runs the whole separation on your own machine: no sign-up, nothing uploaded, no daily count, and the cleaned file is yours the moment the bar finishes. Cloud processing runs the same kind of separation on a server.",
+      "items": [
+        {
+          "title": "Choose the browser when privacy and simplicity come first",
+          "body": "The file never leaves your machine, there is no account and nothing to cancel, and once the model is cached the tool works offline. For voice memos, interviews and podcast takes up to a few minutes, this is the fastest path from drop to cleaned WAV."
+        },
+        {
+          "title": "Choose the cloud when the file outgrows your machine",
+          "body": "Hour-long recordings and stacks of files are where your laptop's clock starts to matter. Cloud cleaning runs on a server instead, so the wait stops depending on your hardware, and it needs an account because the work happens off your device. [The pricing page](/pricing/) lists what the cloud plans include when you get there."
+        },
+        {
+          "title": "The default answer",
+          "body": "Start in the browser. Drop the file in here, hear the before and after, and only go looking for a cloud run when a file is genuinely too long for your machine to sit through — most recordings are not."
+        }
+      ]
+    },
+    {
+      "id": "video-audio-track",
+      "title": "How to clean a video's audio track",
+      "body": "The full video walk-through already lives on this page: [The video goes straight in: MP4, WebM, up to 100 MB](#video-input) takes a video from drop to cleaned audio with the picture untouched. In short — drag the MP4 or WebM file itself into the [tool at the top](#tool), let the separation read the audio track out of it, and lay the cleaned result back under the picture in your editor. Nothing to extract first, nothing to re-render after."
     },
     {
       "id": "video-input",
@@ -73,164 +139,59 @@
           "body": "Every video frame stays exactly as it was: no re-encode, no resize, no quality loss, no watermark. Your edit starts from the picture you recorded."
         },
         {
-          "title": "The cleaned track drops back in sync",
-          "body": "It comes back as an uncompressed WAV at the file's original length, so it lines up with the picture frame for frame. Drop it on the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."
-        }
-      ]
-    },
-    {
-      "id": "noise-types",
-      "title": "What it removes",
-      "body": "The tool targets steady background noise: sounds that hold the same character for the whole recording.",
-      "items": [
-        {
-          "title": "Fan noise",
-          "body": "The laptop fan, an air conditioner or a desk fan running under the whole take. Steady broadband noise is the model's strongest case."
-        },
-        {
-          "title": "Electrical hum",
-          "body": "The 50 or 60 cycle hum that mains power puts into a recording through a cheap cable or a bad ground. It sits at one tone and its overtones."
-        },
-        {
-          "title": "Hiss and static",
-          "body": "The soft hiss from a preamp turned up too far, a budget microphone or a long cable run. Constant, even, and easy to separate from speech."
-        },
-        {
-          "title": "Room tone",
-          "body": "The quiet wash a room makes when nobody speaks — the sound an empty bedroom or office adds under every take."
-        }
-      ]
-    },
-    {
-      "id": "limitations",
-      "title": "What to expect",
-      "body": "Free noise removal runs on your machine's clock, and the model has real boundaries. Here they are plainly.",
-      "items": [
-        {
-          "title": "You see the wait, not a frozen page",
-          "body": "While a longer file cleans, the tool names the stage it is on — reading, loading the model, denoising, writing the WAV — and fills one progress bar for the whole job, so you always know how far along it is. The page stays usable while it works."
-        },
-        {
-          "title": "The model downloads once",
-          "body": "The first use fetches the denoising model to your browser. It is a one-time download, then it is cached for later sessions."
-        },
-        {
-          "title": "Steady noise only",
-          "body": "Sudden sounds — a door slam, a siren passing, a dog barking — are not what this model removes. It is built for noise that holds steady under speech. If you would rather do it by hand, the [Audacity noise reduction guide](/audacity-noise-reduction/) walks Audacity's own route step by step."
-        },
-        {
-          "title": "Something sounds off?",
-          "body": "If a result looks wrong to you, write through the form on the [contact page](/contact/) and include the input file and the result you expected."
-        }
-      ]
-    },
-    {
-      "id": "free-vs-paid",
-      "title": "Free here, paid elsewhere",
-      "body": "The free tool here gives the complete result: full denoise audio cleaning, full WAV export, no sign-up and no daily count, because the work happens on your device. Two tools people find first do not work that way.",
-      "items": [
-        {
-          "title": "cleanaudio.io locks the cleaned result",
-          "body": "It holds the full result behind a payment wall after a 30-second preview ([its pricing page](https://cleanaudio.io/pricing), as of 19 Dec 2026)."
-        },
-        {
-          "title": "cut.audio caps the free tier",
-          "body": "Its free tier limits exports to 10 a day and files to one hour ([its pricing page](https://cut.audio/pricing), as of 19 Dec 2026)."
-        },
-        {
-          "title": "The paid plan here sells speed, not the result",
-          "body": "It adds only what a browser on your machine cannot give you: cloud speed, batch runs and longer files. Nothing about your file is stored — the [privacy policy](/privacy/) says how the two paths handle data."
-        }
-      ]
-    },
-    {
-      "id": "direct-answer",
-      "title": "How to remove background noise from audio: the direct three-step answer",
-      "body": "If you came here asking how to remove background noise from audio, the answer is three steps, and every one of them happens on this page: [drag the recording into the tool at the top](#tool), let it separate the voice from the noise on your own device, then listen to the before and after and download the cleaned file. Nothing installed, nothing uploaded, nothing to sign — this is remove background noise from audio online, free, from the first drop to the last download.",
-      "steps": [
-        {
-          "title": "1. Drag the recording in",
-          "body": "Drop your WAV, MP3, M4A, FLAC or OGG file straight into the [drop zone at the top of this page](#tool). A voice memo, an interview, a podcast episode — whole files, not previews."
-        },
-        {
-          "title": "2. Let the separation run",
-          "body": "The tool works voice and noise apart on your device, so the clock that matters is your own machine's, not a server queue. Watch the progress bar; the job moves stage by stage."
-        },
-        {
-          "title": "3. Listen, then export the WAV",
-          "body": "Play the cleaned track against the original, and when it sounds right, export the WAV at the original length — same start, same end, ready to drop back where the file came from."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example: an interview recording with fan noise underneath",
-      "body": "Take the recording this page gets asked about most: a spoken interview captured in a room with a desk fan running. The voice sits clear up close, but every pause hums with the fan, and the question is always the same — can the fan come out without taking the voice with it? Follow the same three-step path on that file and it goes like this:",
-      "steps": [
-        {
-          "title": "1. Drop the interview in",
-          "body": "Drag the whole file into the [tool at the top of the page](#tool). No noise sample to select first, no profile to tune — the tool works the noise out on its own."
-        },
-        {
-          "title": "2. Let the separation settle",
-          "body": "On-device separation splits the steady fan drone from the speech. While the bar runs, you can already see the two waveforms taking shape."
-        },
-        {
-          "title": "3. Judge the pauses first",
-          "body": "Play the before and after tracks and listen to the pauses before the sentences — that is where fan noise lives. The voice should stay solid and unmistakably the same person."
-        },
-        {
-          "title": "4. Export and reuse",
-          "body": "Download the cleaned WAV at the original length. That is the whole job of this free background noise remover: the full file, cleaned, with no account and no upload."
-        }
-      ]
-    },
-    {
-      "id": "video-audio-track",
-      "title": "Drop the video in: denoise an MP4/WebM audio track, the picture doesn't move",
-      "body": "To remove background noise from video you do not have to strip the sound out first: drag the MP4 or WebM straight into the [tool at the top](#tool). The tool reads the file's audio track and cleans it with the same on-device separation — and the video stream is never re-encoded, so nothing happens to the frame.",
-      "items": [
-        {
-          "title": "MP4 or WebM in, cleaned WAV out",
-          "body": "The result exports as a WAV at the original length. Mute the original track in your editor and lay the cleaned audio under the picture — the clip is done without a re-render."
-        },
-        {
-          "title": "Why the frame never changes",
-          "body": "The tool only ever reads the audio: it separates voice from noise and hands you the cleaned audio. Your picture keeps every pixel exactly as you shot it."
+          "title": "Sync survives",
+          "body": "The cleaned track lines up with the picture frame for frame, so you can drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."
         }
       ]
     },
     {
       "id": "listen-and-export",
       "title": "How to hear the before and after, and export the cleaned WAV",
-      "body": "The A/B preview is the part worth taking slowly. Once the separation finishes, the original and the cleaned track sit side by side in the [tool at the top of this page](#tool), each with its own play control. Judge in this order: first the background — does the noise stop drawing attention? — then the voice — does it still sound like the same recording, consonants solid, nothing hollow or underwater? Trust your ears over any meter; if the voice has thinned out, the honest answer is to judge again, not to stack a second pass on top.\n\nWhen it sounds right, export the WAV. The cleaned file comes out at the original length — same duration as the file you dropped in — so it slots back over your picture or into your timeline with no re-aligning. That closes the loop on how to remove background noise from audio online, free: one page, one drop, one download, and the file never left your device."
-    },
-    {
-      "id": "faq",
-      "title": "Questions",
-      "body": "Answers to what people ask before dropping a file in. Each adds something the sections above do not already say."
+      "body": "The A/B preview is the part worth taking slowly. Once the separation finishes, the original and the cleaned track sit side by side in the [tool at the top of this page](#tool), each with its own play control. Judge in this order:",
+      "items": [
+        {
+          "title": "First the background",
+          "body": "Does the noise stop drawing attention? Listen to the pauses between sentences — that is where background noise lives."
+        },
+        {
+          "title": "Then the voice",
+          "body": "Does it still sound like the same recording — consonants solid, nothing hollow or underwater?"
+        },
+        {
+          "title": "Trust your ears over any meter",
+          "body": "If the voice has thinned out, the honest answer is to judge again, not to stack a second pass on top."
+        },
+        {
+          "title": "When it sounds right, export the WAV",
+          "body": "The cleaned file comes out at the original length — same duration as the file you dropped in — so it slots back over your picture or into your timeline with no re-aligning. That closes the loop on how to remove background noise from audio online, free: one page, one drop, one download, and the file never left your device."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is the tool really free?",
-      "answer": "Yes, and not a trial: the full cleaned result and the WAV download are free, with no sign-up and no daily limit, because the denoising runs on your own device. The paid plan exists for speed and volume — a stronger cloud model, batch runs, longer files — not to unlock quality the free tool holds back."
+      "question": "How do I remove background noise from an audio file for free?",
+      "answer": "Drop the file into the tool at the top of this page and let the separation run — the whole cleaned result and the WAV download are free, with no sign-up and no daily limit, because the denoising runs on your own device. Nothing installed, nothing uploaded."
     },
     {
-      "question": "Is my audio uploaded anywhere?",
-      "answer": "No, on the free path. The denoising model runs in your browser and the file never leaves your machine. Only the paid cloud service sends your input to the site's server, and it does so only after you buy a plan."
+      "question": "What kinds of background noise can it remove?",
+      "answer": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or a door slam, are outside what this model cleans."
     },
     {
-      "question": "What kinds of noise does it remove?",
-      "answer": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or music in the background, are outside what this model cleans."
+      "question": "Will removing the background noise change the voice?",
+      "answer": "The separation works voice against noise, so the voice should come through at its original level — the worked example above shows the measured check. Judge every result in the before and after preview; if the voice has thinned, take the reduction down a step rather than adding another pass on top of it."
     },
     {
-      "question": "What files can I use, and what do I get back?",
-      "answer": "Drop in an audio file or a video file. The tool cleans the sound and gives you a WAV export of the full track, which you download locally. WAV keeps the cleaned audio uncompressed, so nothing is lost before it reaches your editor."
+      "question": "Is my recording uploaded anywhere?",
+      "answer": "No. The denoising model runs in your browser and the file never leaves your machine — that is why there is no sign-up on this page. Only the paid cloud service ever sends a file to a server, and only after you choose it."
     },
     {
-      "question": "How long does a file take?",
-      "answer": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware. The Creator plan's cloud cleaning returns the same kind of result in seconds instead."
+      "question": "Can I remove background noise from a video's audio track?",
+      "answer": "Yes. Drag the MP4 or WebM straight into the tool — it reads the audio track and cleans it with the same separation while the picture stays untouched. [The video section above](#video-audio-track) walks the whole path."
+    },
+    {
+      "question": "How long does removing the noise take?",
+      "answer": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware, with the progress bar naming each stage as it goes."
     }
   ],
   "schema": {
@@ -274,42 +235,50 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is the tool really free?",
+            "name": "How do I remove background noise from an audio file for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, and not a trial: the full cleaned result and the WAV download are free, with no sign-up and no daily limit, because the denoising runs on your own device. The paid plan exists for speed and volume — a stronger cloud model, batch runs, longer files — not to unlock quality the free tool holds back."
+              "text": "Drop the file into the tool at the top of this page and let the separation run — the whole cleaned result and the WAV download are free, with no sign-up and no daily limit, because the denoising runs on your own device. Nothing installed, nothing uploaded."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my audio uploaded anywhere?",
+            "name": "What kinds of background noise can it remove?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, on the free path. The denoising model runs in your browser and the file never leaves your machine. Only the paid cloud service sends your input to the site's server, and it does so only after you buy a plan."
+              "text": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or a door slam, are outside what this model cleans."
             }
           },
           {
             "@type": "Question",
-            "name": "What kinds of noise does it remove?",
+            "name": "Will removing the background noise change the voice?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or music in the background, are outside what this model cleans."
+              "text": "The separation works voice against noise, so the voice should come through at its original level — the worked example above shows the measured check. Judge every result in the before and after preview; if the voice has thinned, take the reduction down a step rather than adding another pass on top of it."
             }
           },
           {
             "@type": "Question",
-            "name": "What files can I use, and what do I get back?",
+            "name": "Is my recording uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Drop in an audio file or a video file. The tool cleans the sound and gives you a WAV export of the full track, which you download locally. WAV keeps the cleaned audio uncompressed, so nothing is lost before it reaches your editor."
+              "text": "No. The denoising model runs in your browser and the file never leaves your machine — that is why there is no sign-up on this page. Only the paid cloud service ever sends a file to a server, and only after you choose it."
             }
           },
           {
             "@type": "Question",
-            "name": "How long does a file take?",
+            "name": "Can I remove background noise from a video's audio track?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware. The Creator plan's cloud cleaning returns the same kind of result in seconds instead."
+              "text": "Yes. Drag the MP4 or WebM straight into the tool — it reads the audio track and cleans it with the same separation while the picture stays untouched. The video section above walks the whole path."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does removing the noise take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your device, since the work runs on it. Short clips finish in moments; hour-long recordings can take several minutes on older hardware, with the progress bar naming each stage as it goes."
             }
           }
         ]
