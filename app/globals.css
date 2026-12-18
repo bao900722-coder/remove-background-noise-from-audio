@@ -1187,3 +1187,14 @@ main p { max-width: 70ch; }
     margin: 12px 16px 0;
   }
 }
+
+.minute-option {
+  display: block;
+  cursor: pointer;
+  padding: var(--space-s);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.minute-option:has(:checked) { border-color: var(--accent); }
+.ss-plan:has(.minute-option:first-of-type input:checked) .minute-buy + .minute-buy,
+.ss-plan:has(.minute-option + .minute-option input:checked) .minute-buy:first-of-type { display: none; }
