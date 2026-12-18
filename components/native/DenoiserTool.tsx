@@ -465,16 +465,18 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
 
       <div className="ss-tool-body">
         <div className="capability-actions ss-tool-part">
-          <PrimaryAction
-            className="bench-primary"
-            data-tool-primary=""
-            aria-disabled={working ? "true" : undefined}
-            aria-busy={working ? "true" : undefined}
-            hint={failure ? failure.text : undefined}
-            onClick={onPrimary}
-          >
-            {primaryLabel}
-          </PrimaryAction>
+          {fileMeta ? (
+            <PrimaryAction
+              className="bench-primary"
+              data-tool-primary=""
+              aria-disabled={working ? "true" : undefined}
+              aria-busy={working ? "true" : undefined}
+              hint={failure ? failure.text : undefined}
+              onClick={onPrimary}
+            >
+              {primaryLabel}
+            </PrimaryAction>
+          ) : null}
           <p className="hint">{t.privacyLine}</p>
           <p className="hint model">{t.modelNote}</p>
         </div>
