@@ -401,7 +401,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     : phase === "error"
       ? t.primaryRetry
       : !fileMeta
-        ? t.chooseFile
+        ? t.primaryNotReady
         : t.primaryReady;
 
   const noiseLabel = done && done.noiseDb >= 0.1 ? `−${done.noiseDb.toFixed(1)} dB` : "0.0 dB";
@@ -465,18 +465,18 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
 
       <div className="ss-tool-body">
         <div className="capability-actions ss-tool-part">
-          {fileMeta ? (
+          {(
             <PrimaryAction
               className="bench-primary"
               data-tool-primary=""
-              aria-disabled={working ? "true" : undefined}
+              aria-disabled={!fileMeta || working ? "true" : undefined}
               aria-busy={working ? "true" : undefined}
-              hint={failure ? failure.text : undefined}
+              hint={!fileMeta || working ? t.primaryNotReady : undefined}
               onClick={onPrimary}
             >
               {primaryLabel}
             </PrimaryAction>
-          ) : null}
+          )}
           <p className="hint">{t.privacyLine}</p>
           <p className="hint model">{t.modelNote}</p>
         </div>

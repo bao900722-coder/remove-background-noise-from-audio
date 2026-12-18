@@ -1216,6 +1216,7 @@ main p { max-width: 70ch; }
   line-height: 1.5;
 }
 .minute-option:has(:checked) { border-color: var(--accent); }
+.minute-buy .ss-plan-buy { display: flex; width: 100%; }
 .ss-plan:has(.minute-option:first-of-type input:checked) .minute-buy + .minute-buy,
 .ss-plan:has(.minute-option + .minute-option input:checked) .minute-buy:first-of-type,
 .ss-plan:has(.minute-option:first-of-type input:checked) .minute-features + .minute-features,
