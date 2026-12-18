@@ -1,6 +1,7 @@
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PlanReminderConsent } from "../PlanReminderConsent";
+import { YearlyCardPrice } from "./YearlyCardPrice";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { resolveHref } from "../../lib/content";
 import type { PageContent, PageSection, Route, SiteConfig } from "../../lib/content";
@@ -15,7 +16,7 @@ const PLAN_PRICES = [
   { amount: "$9.99", kind: "month" },
   { amount: "$8.25", kind: "month" },
   { amount: "$19.99", kind: "month" },
-  { amount: "$16.58", kind: "month" },
+  { amount: "$19.99", kind: "month" },
   { amount: "$12.49", kind: "once" },
 ] as const;
 
@@ -161,7 +162,9 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                     return (
                       <PlanCard key={first}
                         name={pair ? (yearly ? t.billingAnnual : t.billingMonthly) : name}
-                        price={first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
+                        price={yearly
+                          ? <YearlyCardPrice options={indices.map((i) => ({ tier: PLAN_TIERS[i], amount: PLAN_PRICES[i].amount }))} />
+                          : first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
                         period={first === 0 ? undefined : first === 5 ? t.priceOnce : t.pricePerMonth}
                         terms={terms[first]}
                         features={first === 0 ? [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean) : []}

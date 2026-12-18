@@ -101,11 +101,17 @@
           "body": "Choose the desktop route when you are already there; choose the browser when you just want the noise gone."
         }
       ]
+    },
+    {
+      "id": "cta",
+      "title": "Try the full walkthrough on your own file — free in your browser",
+      "body": "The steps above work on any voice recording. Drop your file into the tool, follow the three steps, and judge the before and after with your own ears — nothing is uploaded, nothing is installed, and the cleaned file is yours free."
     }
   ],
+  "faqTitle": "Questions people ask while following the walkthrough",
   "faq": [
     {
-      "question": "Will noise reduction damage my voice?",
+      "question": "Does noise reduction ruin audio quality?",
       "answer": "Light, well-matched reduction does not — the AI separates the voice from the noise and leaves the speech intact. Damage comes from pushing reduction past what the recording needs: the voice turns hollow, consonants smudge, and a watery shimmer spreads over the file. That is why the before-and-after check exists — if the voice sounds processed, ease off. A faint trace of remaining background is always the better trade for a natural-sounding voice."
     },
     {
