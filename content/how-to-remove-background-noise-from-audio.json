@@ -104,23 +104,23 @@
     },
     {
       "id": "cta",
-      "title": "Try the full walkthrough on your own file — free in your browser",
-      "body": "The steps above work on any voice recording. Drop your file into the tool, follow the three steps, and judge the before and after with your own ears — nothing is uploaded, nothing is installed, and the cleaned file is yours free."
+      "title": "That's the walkthrough — now run it on your own recording",
+      "body": "You've seen every step, every noise source and the before-and-after check. The last move is yours: head back to the [denoiser on the home page](/), drop your file in, follow the three steps you just read, and judge the result with your own ears — nothing is uploaded, nothing is installed, and the cleaned file is yours free."
     }
   ],
   "faqTitle": "Questions people ask while following the walkthrough",
   "faq": [
     {
-      "question": "Does noise reduction ruin audio quality?",
-      "answer": "Light, well-matched reduction does not — the AI separates the voice from the noise and leaves the speech intact. Damage comes from pushing reduction past what the recording needs: the voice turns hollow, consonants smudge, and a watery shimmer spreads over the file. That is why the before-and-after check exists — if the voice sounds processed, ease off. A faint trace of remaining background is always the better trade for a natural-sounding voice."
+      "question": "How do I know the walkthrough didn't damage my voice?",
+      "answer": "You don't guess — you run the before-and-after check from the section above. Play the pause passages first: the background should sit far behind the voice. Then play the loudest passage: if the consonants stay crisp and the tone stays warm, the reduction matched this recording. A hollow, watery or underwater voice means it went too far — and since nothing is uploaded, you can simply run the file again with a lighter touch and compare once more, all before you export anything."
     },
     {
-      "question": "Which file formats does the tool support?",
-      "answer": "The common audio formats — MP3, WAV, M4A and friends — plus video files whose audio track you want cleaned. Drop the file in and the browser handles the rest; you export the cleaned result in a standard audio format ready to publish."
+      "question": "What can I actually drop into the tool in step 1?",
+      "answer": "Whatever your recording arrived as: the common audio formats the guide names — MP3, WAV, M4A, FLAC and OGG — plus the audio track of an MP4 or WebM video if that's where your voice lives. Step 1 is just the drag; the browser reads the file and shows the waveform, and you export the cleaned result in a standard audio format ready to publish."
     },
     {
-      "question": "Is my file uploaded to a server?",
-      "answer": "No. The noise reduction model runs inside your browser, on your own device. The file is read locally, processed locally, and exported locally — it never leaves your machine, so there is nothing to leak, store or review."
+      "question": "Does step 2 send my recording anywhere?",
+      "answer": "No. Step 2 runs the noise reduction model inside your browser, on your own device — the file is read into memory, cleaned locally and handed straight back to the player, so the before-and-after check in the guide costs nothing and leaks nothing. A cloud lane exists only for the paid Studio plans, and it never starts on its own: it runs when you choose it, not as a side effect of following this walkthrough."
     },
     {
       "question": "How does this compare to Audacity or Premiere Pro noise reduction?",
