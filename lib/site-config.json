@@ -229,6 +229,17 @@
       "navLabel": "Premiere Pro",
       "lastModified": "2026-12-15",
       "canonical": "/remove-background-noise-in-premiere-pro/"
+    },
+    {
+      "path": "/how-to-remove-background-noise-from-audio/",
+      "contentKey": "how-to-remove-background-noise-from-audio",
+      "role": "guide",
+      "title": "How to Remove Background Noise From Audio",
+      "description": "Follow-along steps to remove background noise from audio, then denoise your file free in the browser — no upload, before/after listening and clean export.",
+      "index": true,
+      "navLabel": "Noise Removal Guide",
+      "lastModified": "2026-12-18",
+      "canonical": "/how-to-remove-background-noise-from-audio/"
     }
   ],
   "nav": [
@@ -247,6 +258,10 @@
     {
       "label": "Premiere Pro",
       "href": "/remove-background-noise-in-premiere-pro/"
+    },
+    {
+      "label": "Noise Removal Guide",
+      "href": "/how-to-remove-background-noise-from-audio/"
     }
   ],
   "navGroups": [],
@@ -1065,6 +1080,10 @@
         {
           "label": "Premiere Pro",
           "href": "/remove-background-noise-in-premiere-pro/"
+        },
+        {
+          "label": "Noise Removal Guide",
+          "href": "/how-to-remove-background-noise-from-audio/"
         }
       ]
     },

@@ -1,0 +1,104 @@
+{
+  "title": "How to Remove Background Noise From Audio",
+  "description": "Follow-along steps to remove background noise from audio, then denoise your file free in the browser — no upload, before/after listening and clean export.",
+  "h1": "How to Remove Background Noise From Audio",
+  "heroText": "Yes — you can remove background noise from audio in three steps, entirely in your browser: drag your file in, let the on-device AI clean it, then listen to the before and after and export the result. Nothing is uploaded, nothing is installed, and the full cleaned file is yours free. This page walks you through each step, then shows you how to match the fix to the noise you actually have.",
+  "ctas": [
+    {
+      "label": "Remove the noise now — free, in your browser",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "The short answer: three steps, all in your browser",
+      "body": "Here is the whole task, start to finish:\n\n**1. Drag your file into the browser.** Open the [remove background noise from audio](/) tool on the home page and drop your audio or video file onto it. No account, no install, no upload — the file never leaves your device.\n\n**2. Let the on-device AI clean it.** The tool runs a noise-reduction model inside your browser, on your own hardware. One click and the background noise is stripped from the voice.\n\n**3. Listen, then export.** Play the before and after, check that the voice is clear and the background is gone, and export the full cleaned file free.\n\nThat is the fast path. The rest of this page makes it work well: how to identify which noise you have before you process anything, what to do about each noise source, and how to check the result before you commit."
+    },
+    {
+      "id": "listen-first",
+      "title": "Listen first: find the noise before you cut it",
+      "body": "Before you process anything, spend one minute listening to the raw recording with headphones on. Find a passage where nobody is speaking and just the background plays — that gap tells you everything. Most home recordings have one of four noises, and each wants a different treatment:",
+      "items": [
+        {
+          "title": "Fan noise",
+          "body": "A steady, low whoosh or drone that never changes — a computer fan, an air conditioner, a desk fan. It sits under the voice constantly, at roughly the same volume from start to finish."
+        },
+        {
+          "title": "Electrical hum",
+          "body": "A fixed, low-pitched buzz or drone, usually at mains frequency — 50 or 60 Hz with harmonics. It comes from mains wiring, ungrounded equipment, or a cheap power supply near the mic, and it stays on the same pitch no matter what."
+        },
+        {
+          "title": "Hiss and static",
+          "body": "A broadband, airy shhh spread across the whole frequency range — the fingerprint of a cheap microphone, a long unbalanced cable, or a high gain setting. It has no single pitch; it is noise everywhere at once."
+        },
+        {
+          "title": "Room tone",
+          "body": "The ambient sound of the space itself — the hollow, echoing quality of a hard-walled room rather than a distinct noise source. It is a reverb problem as much as a noise problem."
+        }
+      ]
+    },
+    {
+      "id": "denoise-step",
+      "title": "Step by step: clean the file in the browser",
+      "body": "With the noise identified, the cleanup itself takes minutes:\n\n**1. Open the tool and drop your file in.** Go to the home page and drag your audio — or a video whose track you want cleaned — onto the page. The file loads locally; nothing is transmitted anywhere.\n\n**2. Run the noise reduction.** The on-device AI model analyzes the background and separates it from the voice, then removes it. There is no login, nothing to install, and no settings to learn — one pass handles fan noise, hum, hiss and the steady parts of room tone.\n\n**3. Compare and export.** Play the before and after versions back to back (the next section covers what to listen for), then export the complete cleaned file. The full result is free — no watermark, no trial-length preview, no daily cap."
+    },
+    {
+      "id": "check-result",
+      "title": "The before-and-after check: what to listen for",
+      "body": "Export nothing until you have listened to the comparison. Three checks, in order:\n\n- **Is the noise gone where nobody speaks?** Find a pause and listen. The background should sit far behind the voice — a faint, steady remainder is fine and natural; a clearly audible drone is not.\n- **Does the voice still sound solid?** Listen to the loudest, most energetic passage. Consonants should stay crisp and the tone should stay warm. If the voice sounds hollow, watery, or underwater, the reduction went too far — reduce it and listen again.\n- **Is anything missing?** Soft word endings, breaths, the trailing note of a sentence — over-aggressive reduction can swallow them. Spot-check a few places across the file, not just the first ten seconds.\n\nIf all three pass, export and move on to publishing. If not, most problems trace back to one of the noise sources below — and the fix depends on which one you have."
+    },
+    {
+      "id": "noise-sources",
+      "title": "Fix the noise you actually have: source by source",
+      "body": "Generic advice treats all noise the same; the result is half-cleaned files and damaged voices. Here is what actually works for each source — what to do before you record, and what to do after, with steps you can follow in the browser tool above.",
+      "items": [
+        {
+          "title": "Fan noise — prevent and treat",
+          "body": "Before: move the mic away from the computer, turn off desk fans and AC during takes, or point the mic's rear at the noise source if it has a directional pattern. After: a steady drone is the easiest noise for AI reduction — run the file through the tool and it will remove the constant whoosh cleanly without touching the voice."
+        },
+        {
+          "title": "Electrical hum — prevent and treat",
+          "body": "Before: move audio cables away from power cables, avoid daisy-chained unpowered hubs, and try a different outlet for your interface. After: the AI model removes the fixed-pitch hum along with its harmonics. If a trace of buzz survives, check the physical setup first — a hum that changes pitch when you touch the mic means a grounding fault no software can fully fix."
+        },
+        {
+          "title": "Hiss and static — prevent and treat",
+          "body": "Before: lower the gain and get the mic closer to your mouth — hiss comes from cranking a quiet signal up, so record hotter and cleaner instead. After: broadband hiss is exactly what the AI separation handles best. Run one pass; if the hiss was severe, listen closely to the consonants afterward to confirm the voice survived intact."
+        },
+        {
+          "title": "Room tone — prevent and treat",
+          "body": "Before: record in a soft-furnished space, hang a duvet behind the mic, and get close to it — distance is what turns a voice into a room recording. After: reduction cleans the steady ambient floor, but the echo in the voice itself is baked in and only partly fixable. If the room dominates, re-record rather than rescue — ten minutes of new setup beats any amount of processing."
+        }
+      ]
+    },
+    {
+      "id": "when-free-tools-lapse",
+      "title": "When free online tools stop you at the gate",
+      "body": "You may have already tried an online denoiser and hit a wall: a preview that cuts off mid-sentence, an export that asks for a subscription, or a daily limit that resets tomorrow — when you need the file today. These are trial walls, not capability walls: the tool cleaned your audio and then locked the result.\n\nThe route around it is simple: process the file where it already lives. Because this site's tool runs the AI model in your browser on your own device, there is no server metering your exports — the full file is processed and exported free, every time, with no login and no daily count. You listen to the finished result before you export, so there is no uncertainty about what you are getting.\n\nThe trade-off is honest: processing happens on your hardware, so a long file takes as long as your machine takes, and the page tells you the progress while it works. If you regularly need cloud-speed processing, batch jobs or video-track export, that is what the paid subscription adds — but for getting today's recording cleaned and published, the browser path has no gate."
+    },
+    {
+      "id": "when-to-use-desktoftware",
+      "title": "When a desktop editor is the better choice",
+      "body": "Browser reduction is the right tool when you have a recording to publish and want it clean now. A desktop editor earns its keep when noise reduction is one step inside a larger edit you are already doing there — and both major editors do the job well with a little guidance. If you cut in Audacity, its three-step Noise Reduction effect is free and precise; our [Audacity noise reduction guide](/audacity-noise-reduction/) walks through capturing a noise profile and setting the sliders. If you edit video in Premiere Pro, the Essential Sound panel's repair tools handle dialogue cleanup on the timeline; the [Premiere Pro noise reduction guide](/remove-background-noise-in-premiere-pro/) covers DeNoise, DeHummer and when to stop. Choose the desktop route when you are already there; choose the browser when you just want the noise gone."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will noise reduction damage my voice?",
+      "answer": "Light, well-matched reduction does not — the AI separates the voice from the noise and leaves the speech intact. Damage comes from pushing reduction past what the recording needs: the voice turns hollow, consonants smudge, and a watery shimmer spreads over the file. That is why the before-and-after check exists — if the voice sounds processed, ease off. A faint trace of remaining background is always the better trade for a natural-sounding voice."
+    },
+    {
+      "question": "Which file formats does the tool support?",
+      "answer": "The common audio formats — MP3, WAV, M4A and friends — plus video files whose audio track you want cleaned. Drop the file in and the browser handles the rest; you export the cleaned result in a standard audio format ready to publish."
+    },
+    {
+      "question": "Is my file uploaded to a server?",
+      "answer": "No. The noise reduction model runs inside your browser, on your own device. The file is read locally, processed locally, and exported locally — it never leaves your machine, so there is nothing to leak, store or review."
+    },
+    {
+      "question": "How does this compare to Audacity or Premiere Pro noise reduction?",
+      "answer": "Audacity and Premiere give you precise, hand-turned controls and fit naturally inside an edit you are already doing there — our Audacity and Premiere guides cover them in depth. The browser tool wins on speed to done: no install, no learning curve, no upload — drop the file in, one pass removes the noise, and you export the full result free. Use the desktop when you are editing there anyway; use the browser when the task is only 'make this recording publishable'."
+    }
+  ]
+}
