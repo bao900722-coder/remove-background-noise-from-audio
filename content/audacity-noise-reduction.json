@@ -5,7 +5,7 @@
   "heroText": "Audacity's Noise Reduction can clean fan noise, electrical hum and hiss out of a voice recording — but it is a manual, two-pass process on a desktop app you have to install. The free tool on our home page does the same denoising automatically: drop the file in, listen to before and after, export the full result, all in your browser.",
   "ctas": [
     {
-      "label": "Remove the noise from a recording — free",
+      "label": "Choose a file to denoise — free",
       "href": "/",
       "primary": true
     },
@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Capture a noise profile first",
-          "body": "You select a stretch of the recording where nobody speaks and have Audacity learn the noise from it."
+          "body": "Audacity's first pass teaches it what the noise is — the mechanics are in the section below."
         },
         {
           "title": "Apply the reduction by hand",
@@ -32,7 +32,18 @@
           "title": "No noise profile, no settings to tune",
           "body": "Our browser tool runs the same denoising automatically — drop the file in and listen to the before and after."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The two routes side by side",
+        "columns": ["", "Audacity", "Browser tool on our home page"],
+        "rows": [
+          { "cells": ["Noise profile", "Capture it by hand from a noise-only stretch", "None — the model works out the noise itself"] },
+          { "cells": ["Settings", "Reduction, sensitivity and smoothing tuned by hand", "None to set"] },
+          { "cells": ["Setup", "Desktop app to download and install", "Nothing to install, runs in the browser"] },
+          { "cells": ["Before/after", "Export, then compare in a player", "Side-by-side playback before you commit"] },
+          { "cells": ["Cost", "Free software", "Free export, no account"] }
+        ]
+      }
     },
     {
       "id": "how-audacity-works",
@@ -79,7 +90,21 @@
     {
       "id": "when-browser-is-faster",
       "title": "When browser noise removal is the faster route",
-      "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter: one drop of the file, no noise-profile step, and the tool works out the noise itself. You hear the before and after side by side before you commit, and the full cleaned file exports free. No desktop install stands between you and the result. If Premiere Pro is the editor you live in instead, the equivalent walkthrough is [removing background noise in Premiere Pro](/remove-background-noise-in-premiere-pro/)."
+      "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter.\n\nIf Premiere Pro is the editor you live in instead, the equivalent walkthrough is [removing background noise in Premiere Pro](/remove-background-noise-in-premiere-pro/).",
+      "items": [
+        {
+          "title": "One drop, no noise-profile step",
+          "body": "The tool works the noise out itself — you never select a sample or tune settings."
+        },
+        {
+          "title": "Hear it before you commit",
+          "body": "The original and the cleaned track play side by side before you decide."
+        },
+        {
+          "title": "The full cleaned file exports free",
+          "body": "No desktop install stands between you and the result."
+        }
+      ]
     },
     {
       "id": "video-audio-track",

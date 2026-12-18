@@ -38,7 +38,16 @@
     {
       "id": "denoise-effect",
       "title": "The DeNoise effect, applied with a light hand",
-      "body": "Alongside the panel, Premiere carries a standalone **DeNoise** effect you can drop straight onto any clip: select it, open the Effects panel, search for DeNoise, and drag it onto the clip. In the Effect Controls panel you get a single Amount knob.\n\nTurn it up gradually and listen after every nudge — the goal is the lowest amount at which the noise stops being noticeable, not the amount at which the noise disappears completely.\n\nPush DeNoise too far and the model starts eating parts of the voice along with the noise: consonants smudge, the recording develops a watery, phasey shimmer, and the voice takes on a hollow, underwater quality. That hollow sound is the tool telling you it's over-reduced — back the Amount down until the voice sounds solid again, and accept that a faint trace of noise is the price of a natural voice."
+      "body": "Alongside the panel, Premiere carries a standalone **DeNoise** effect you can drop straight onto any clip: select it, open the Effects panel, search for DeNoise, and drag it onto the clip. In the Effect Controls panel you get a single Amount knob.\n\nTurn it up gradually and listen after every nudge — the goal is the lowest amount at which the noise stops being noticeable, not the amount at which the noise disappears completely.\n\nPush DeNoise too far and the model starts eating parts of the voice along with the noise: consonants smudge, the recording develops a watery, phasey shimmer, and the voice takes on a hollow, underwater quality. That hollow sound is the tool telling you it's over-reduced — back the Amount down until the voice sounds solid again, and accept that a faint trace of noise is the price of a natural voice.",
+      "table": {
+        "caption": "What the Amount knob does at each setting",
+        "columns": ["Amount", "What you hear", "What to do"],
+        "rows": [
+          { "cells": ["Too low", "The noise still draws attention underneath the voice", "Keep raising"] },
+          { "cells": ["The sweet spot", "The background stops being noticeable and the voice is unchanged", "This is the setting to keep"] },
+          { "cells": ["Pushed past it", "Consonants smudge, a watery phasey shimmer spreads, the voice turns hollow and underwater", "Back down until the voice sounds solid again"] }
+        ]
+      }
     },
     {
       "id": "adaptive-and-gates",
@@ -66,7 +75,7 @@
         },
         {
           "title": "2. Fix the specific fault first",
-          "body": "Electrical hum: DeHummer. A steady fan or air-conditioning drone: Adaptive Noise Reduction. Hiss and static: DeNoiser, starting from Auto. Each tool is matched to its noise in the choosing section below — and fixing the specific fault first means the final DeNoise pass has far less work to do, and far fewer chances to damage the voice."
+          "body": "Electrical hum: DeHummer. A steady fan or air-conditioning drone: [Adaptive Noise Reduction](#adaptive-and-gates), matched to its noise in the section above. Hiss and static: DeNoiser, starting from Auto. Fixing the specific fault first means the final DeNoise pass has far less work to do — and far fewer chances to damage the voice."
         },
         {
           "title": "3. Add DeNoise as the final pass",
@@ -93,7 +102,7 @@
         },
         {
           "title": "The voice sounds over-processed or underwater",
-          "body": "Too much reduction, from too many tools at once. Disable everything, then re-enable one tool at a time and stop as soon as the noise is no longer distracting. A faint, steady background noise reads as 'recorded in a room' to listeners; a smudged, hollow voice reads as 'badly repaired'."
+          "body": "Too much reduction, from too many tools at once. Disable everything, then re-enable one tool at a time and stop as soon as the noise is no longer distracting. The trade you are making is judged in the section below on how much DeNoise is enough."
         },
         {
           "title": "Premiere's tools genuinely aren't enough",

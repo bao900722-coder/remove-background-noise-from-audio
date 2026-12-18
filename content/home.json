@@ -26,9 +26,18 @@
         },
         {
           "title": "3. Verify: hear the before and after",
-          "body": "Once the separation finishes, the original and the cleaned track sit side by side in the tool, each with its own play control. Listen to the pauses first — that is where background noise lives — then to the voice. [How to judge the two tracks, and export the cleaned WAV](#listen-and-export), is the section below."
+          "body": "When the separation finishes, A/B the two tracks in the [tool at the top](#tool) — [how to judge them and export the cleaned WAV](#listen-and-export) is the section below."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three steps at a glance",
+        "columns": ["Step", "What you do", "Where"],
+        "rows": [
+          { "cells": ["1. Choose", "Use a tool that cleans inside your browser — nothing to install, no account, no upload of the original recording", "The tool at the top of this page"] },
+          { "cells": ["2. Process", "Drop your WAV, MP3, M4A, FLAC, OGG or video in; the on-device model separates the voice from the steady noise", "The drop zone at the top"] },
+          { "cells": ["3. Verify", "Play the original and the cleaned track side by side, pauses first", "The A/B preview in the tool"] }
+        ]
+      }
     },
     {
       "id": "how-it-works",
@@ -133,16 +142,14 @@
           }
         ]
       },
-      "items": [
-        {
-          "title": "The picture stays untouched",
-          "body": "Every video frame stays exactly as it was: no re-encode, no resize, no quality loss, no watermark. Your edit starts from the picture you recorded."
-        },
-        {
-          "title": "Sync survives",
-          "body": "The cleaned track lines up with the picture frame for frame, so you can drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."
-        }
-      ]
+      "table": {
+        "caption": "What the video keeps when its audio track is cleaned",
+        "columns": ["What stays as it is", "What that means for your edit"],
+        "rows": [
+          { "cells": ["The picture — every frame exactly as recorded", "No re-encode, no resize, no quality loss, no watermark: your edit starts from the picture you recorded"] },
+          { "cells": ["Sync — the cleaned track lines up with the picture frame for frame", "Drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."] }
+        ]
+      }
     },
     {
       "id": "listen-and-export",

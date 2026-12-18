@@ -618,11 +618,28 @@ input[type="range"]::-moz-range-thumb {
 .ss-lead {
   color: var(--text-muted);
   font-size: 17px;
-  max-width: 68ch;
+  max-width: var(--ss-measure);
+  text-wrap: pretty;
 }
 .section-body {
   margin: 0 0 18px;
-  max-width: 72ch;
+  max-width: var(--ss-measure);
+  text-wrap: pretty;
+}
+
+/* one reading measure and balanced headings across every page */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
+}
+/* long lists breathe: each item reads as its own point */
+.ss-flow > ul > li + li,
+.ss-flow > ol > li + li,
+.section-body ul li + li,
+.section-body ol li + li {
+  margin-top: 0.5em;
 }
 .site-card {
   background: var(--surface);

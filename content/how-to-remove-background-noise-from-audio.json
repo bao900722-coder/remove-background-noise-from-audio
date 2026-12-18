@@ -20,24 +20,16 @@
       "id": "listen-first",
       "title": "Listen first: find the noise before you cut it",
       "body": "Before you process anything, spend one minute listening to the raw recording with headphones on. Find a passage where nobody is speaking and just the background plays — that gap tells you everything. Most home recordings have one of four noises, and each wants a different treatment:",
-      "items": [
-        {
-          "title": "Fan noise",
-          "body": "A steady, low whoosh or drone that never changes — a computer fan, an air conditioner, a desk fan. It sits under the voice constantly, at roughly the same volume from start to finish."
-        },
-        {
-          "title": "Electrical hum",
-          "body": "A fixed, low-pitched buzz or drone, usually at mains frequency — 50 or 60 Hz with harmonics. It comes from mains wiring, ungrounded equipment, or a cheap power supply near the mic, and it stays on the same pitch no matter what."
-        },
-        {
-          "title": "Hiss and static",
-          "body": "A broadband, airy shhh spread across the whole frequency range — the fingerprint of a cheap microphone, a long unbalanced cable, or a high gain setting. It has no single pitch; it is noise everywhere at once."
-        },
-        {
-          "title": "Room tone",
-          "body": "The ambient sound of the space itself — the hollow, echoing quality of a hard-walled room rather than a distinct noise source. It is a reverb problem as much as a noise problem."
-        }
-      ]
+      "table": {
+        "caption": "The four noises, and what each one is",
+        "columns": ["Noise", "How it sounds", "Where it comes from"],
+        "rows": [
+          { "cells": ["Fan noise", "A steady, low whoosh or drone that never changes — it sits under the voice constantly, at roughly the same volume from start to finish", "A computer fan, an air conditioner, a desk fan"] },
+          { "cells": ["Electrical hum", "A fixed, low-pitched buzz or drone, usually at mains frequency — 50 or 60 Hz with harmonics — on the same pitch no matter what", "Mains wiring, ungrounded equipment, or a cheap power supply near the mic"] },
+          { "cells": ["Hiss and static", "A broadband, airy shhh spread across the whole frequency range, with no single pitch — noise everywhere at once", "A cheap microphone, a long unbalanced cable, or a high gain setting"] },
+          { "cells": ["Room tone", "The ambient sound of the space itself — a hollow, echoing quality rather than a distinct noise source; a reverb problem as much as a noise problem", "A hard-walled room"] }
+        ]
+      }
     },
     {
       "id": "denoise-step",
@@ -47,7 +39,21 @@
     {
       "id": "check-result",
       "title": "The before-and-after check: what to listen for",
-      "body": "Export nothing until you have listened to the comparison. Three checks, in order:\n\n- **Is the noise gone where nobody speaks?** Find a pause and listen. The background should sit far behind the voice — a faint, steady remainder is fine and natural; a clearly audible drone is not.\n- **Does the voice still sound solid?** Listen to the loudest, most energetic passage. Consonants should stay crisp and the tone should stay warm. If the voice sounds hollow, watery, or underwater, the reduction went too far — reduce it and listen again.\n- **Is anything missing?** Soft word endings, breaths, the trailing note of a sentence — over-aggressive reduction can swallow them. Spot-check a few places across the file, not just the first ten seconds.\n\nIf all three pass, export and move on to publishing. If not, most problems trace back to one of the noise sources below — and the fix depends on which one you have."
+      "body": "Export nothing until you have listened to the comparison. Three checks, in order:",
+      "items": [
+        {
+          "title": "Is the noise gone where nobody speaks?",
+          "body": "Find a pause and listen. The background should sit far behind the voice — a faint, steady remainder is fine and natural; a clearly audible drone is not."
+        },
+        {
+          "title": "Does the voice still sound solid?",
+          "body": "Listen to the loudest, most energetic passage. Consonants should stay crisp and the tone should stay warm. If the voice sounds hollow, watery, or underwater, the reduction went too far — reduce it and listen again."
+        },
+        {
+          "title": "Is anything missing?",
+          "body": "Soft word endings, breaths, the trailing note of a sentence — over-aggressive reduction can swallow them. Spot-check a few places across the file, not just the first ten seconds. If all three pass, export and move on to publishing; if not, most problems trace back to one of the noise sources below — and the fix depends on which one you have."
+        }
+      ]
     },
     {
       "id": "noise-sources",
@@ -80,7 +86,21 @@
     {
       "id": "when-to-use-desktoftware",
       "title": "When a desktop editor is the better choice",
-      "body": "Browser reduction is the right tool when you have a recording to publish and want it clean now. A desktop editor earns its keep when noise reduction is one step inside a larger edit you are already doing there — and both major editors do the job well with a little guidance. If you cut in Audacity, its three-step Noise Reduction effect is free and precise; our [Audacity noise reduction guide](/audacity-noise-reduction/) walks through capturing a noise profile and setting the sliders. If you edit video in Premiere Pro, the Essential Sound panel's repair tools handle dialogue cleanup on the timeline; the [Premiere Pro noise reduction guide](/remove-background-noise-in-premiere-pro/) covers DeNoise, DeHummer and when to stop. Choose the desktop route when you are already there; choose the browser when you just want the noise gone."
+      "body": "Browser reduction is the right tool when you have a recording to publish and want it clean now. A desktop editor earns its keep when noise reduction is one step inside a larger edit you are already doing there — and both major editors do the job well with a little guidance.",
+      "items": [
+        {
+          "title": "Audacity — free and precise",
+          "body": "Its three-step Noise Reduction effect is free and precise; our [Audacity noise reduction guide](/audacity-noise-reduction/) walks through capturing a noise profile and setting the sliders."
+        },
+        {
+          "title": "Premiere Pro — repair on the timeline",
+          "body": "If you edit video there, the Essential Sound panel's repair tools handle dialogue cleanup on the timeline; the [Premiere Pro noise reduction guide](/remove-background-noise-in-premiere-pro/) covers DeNoise, DeHummer and when to stop."
+        },
+        {
+          "title": "Choose by where you already are",
+          "body": "Choose the desktop route when you are already there; choose the browser when you just want the noise gone."
+        }
+      ]
     }
   ],
   "faq": [

@@ -3,9 +3,26 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DenoiserTool } from "./DenoiserTool";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { resolveHref } from "../../lib/content";
-import type { PageContent, PageSection, Route, SiteConfig } from "../../lib/content";
+import type { PageContent, PageImage, PageSection, Route, SiteConfig } from "../../lib/content";
+import { imageDerivatives } from "../../lib/images";
 
 type AudacityGuidePageProps = { content: PageContent; config: SiteConfig; route?: Route };
+
+/** A planned media entry as a figure, the way the home renders one. */
+function SectionFigure({ image }: { image: PageImage }) {
+  const derived = imageDerivatives(image.src);
+  return (
+    <figure className="ss-media-figure">
+      <picture>
+        {derived?.sources.map((source) => (
+          <source key={source.type} type={source.type} srcSet={source.srcSet} />
+        ))}
+        <img src={image.src} alt={image.alt} width={derived?.width} height={derived?.height} loading="lazy" />
+      </picture>
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+    </figure>
+  );
+}
 
 /**
  * The Audacity guide: the steps written out, the same denoising working right on the page
@@ -26,8 +43,40 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
         {content.sections
           .filter((section: PageSection) => section.id !== "cta")
           .map((section: PageSection) => (
-            <Section key={section.id} id={section.id} title={section.title}>
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              aside={section.image ? <SectionFigure image={section.image} /> : undefined}
+            >
               {section.body}
+              {section.table ? (
+                <table>
+                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {section.table.columns.map((column) => (
+                        <th key={column} scope="col">{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, index) => (
+                      <tr key={index}>
+                        {row.cells.map((cell, cellIndex) => (
+                          <td key={cellIndex}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+              {section.steps?.length ? (
+                <Points
+                  items={section.steps.map((step) => ({ title: step.title, text: step.body }))}
+                  ordered
+                />
+              ) : null}
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
               ) : null}

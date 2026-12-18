@@ -162,7 +162,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                       <PlanCard key={first}
                         name={pair ? (yearly ? t.billingAnnual : t.billingMonthly) : name}
                         price={first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
-                        period={first === 0 ? undefined : t.pricePerMonth}
+                        period={first === 0 ? undefined : first === 5 ? t.priceOnce : t.pricePerMonth}
                         terms={terms[first]}
                         features={first === 0 ? [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean) : []}
                         featured={first === FEATURED_PLAN || undefined}
