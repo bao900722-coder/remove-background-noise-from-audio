@@ -181,7 +181,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                           const cost = yearly ? (i === 2 ? 99 : 199) : Number(amount.slice(1));
                           return (
                             <label key={i} className="minute-option" data-shipsite-plan-option="" data-product={PLAN_TIERS[i]}>
-                              <input type="radio" name={pair ? group : "pack"} value={PLAN_TIERS[i]} defaultChecked={i === first} />
+                              <input type="radio" name={pair ? group : "pack"} value={PLAN_TIERS[i]} defaultChecked={i === (pair && yearly ? indices[indices.length - 1] : first)} />
                               <strong> {pair ? title : amount + " " + t.priceOnce}</strong>
                               {i === FEATURED_PLAN && <span className="ss-plan-flag"> {t.recommended}</span>}
                               <br />{minutes} cloud audio minutes{pair ? " / month" : ""}
