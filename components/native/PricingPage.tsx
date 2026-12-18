@@ -104,11 +104,6 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
         <header className="pricing-head">
           <h1>{content.h1}</h1>
           <p className="pricing-lead">{inline(String(content.heroText ?? ""))}</p>
-          {primary ? (
-            <a className="ss-button ss-primary pricing-cta" href={ctaHref}>
-              {primary.label}
-            </a>
-          ) : null}
         </header>
         {content.sections.map((section: PageSection) => {
           const table = (section as SectionWithTable).table;
@@ -166,9 +161,10 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                     return (
                       <PlanCard key={first}
                         name={pair ? (yearly ? t.billingAnnual : t.billingMonthly) : name}
-                        price={first === 0 ? PLAN_PRICES[0].amount : null}
+                        price={first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
+                        period={first === 0 ? undefined : t.pricePerMonth}
                         terms={terms[first]}
-                        features={pair ? [] : [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean)}
+                        features={first === 0 ? [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean) : []}
                         featured={first === FEATURED_PLAN || undefined}
                         billing={pair ? (yearly ? "year" : "month") : undefined}
                         action={first === 0 ? undefined : indices.map(i => (
@@ -188,10 +184,18 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                               <br />{minutes} cloud audio minutes{pair ? " / month" : ""}
                               {pair && <><br /><strong>{amount}{t.pricePerMonth}</strong>{yearly && ` ($${cost}/year)`}</>}
                               <br />≈ ${(cost / minutes / (yearly ? 12 : 1)).toFixed(3)} per minute
-                              {pair && <><br />{subtitle}<br />{items[i].body}</>}
                             </label>
                           );
                         })}
+                        {first !== 0 && indices.map(i => (
+                          <div key={'f' + i} className="minute-features">
+                            <ul>
+                              {[splitPlanName(items[i].title ?? "")[1], ...planFeatures(String(items[i].body ?? ""), PLAN_PRICES[i].amount)].filter(Boolean).map((f, j) => (
+                                <li key={j}>{f}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
                       </PlanCard>
                     );
                   })}
