@@ -1206,6 +1206,7 @@ main p { max-width: 70ch; }
   }
 }
 
+.ss-plan-price-name { font-size: var(--step--1); font-weight: 600; color: var(--text-muted, inherit); white-space: nowrap; }
 .minute-option {
   display: block;
   cursor: pointer;

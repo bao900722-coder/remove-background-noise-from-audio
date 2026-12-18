@@ -159,12 +159,12 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                     const items = section.items!;
                     const [name, tag] = splitPlanName(items[first].title ?? "");
                     const group = yearly ? "annual" : "monthly";
+                    const pairDefault = indices.includes(FEATURED_PLAN) ? FEATURED_PLAN : yearly ? indices[indices.length - 1] : first;
+                    const priceOptions = indices.map((i) => ({ tier: PLAN_TIERS[i], amount: PLAN_PRICES[i].amount, label: splitPlanName(items[i].title ?? "")[0] }));
                     return (
                       <PlanCard key={first}
                         name={pair ? (yearly ? t.billingAnnual : t.billingMonthly) : name}
-                        price={yearly
-                          ? <YearlyCardPrice options={indices.map((i) => ({ tier: PLAN_TIERS[i], amount: PLAN_PRICES[i].amount }))} />
-                          : first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
+                        price={<YearlyCardPrice options={priceOptions} defaultTier={PLAN_TIERS[pairDefault]} />}
                         period={first === 0 ? undefined : first === 5 ? t.priceOnce : t.pricePerMonth}
                         terms={terms[first]}
                         features={first === 0 ? [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean) : []}
@@ -181,7 +181,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                           const cost = yearly ? (i === 2 ? 99 : 199) : Number(amount.slice(1));
                           return (
                             <label key={i} className="minute-option" data-shipsite-plan-option="" data-product={PLAN_TIERS[i]}>
-                              <input type="radio" name={pair ? group : "pack"} value={PLAN_TIERS[i]} defaultChecked={i === first} />
+                              <input type="radio" name={pair ? group : "pack"} value={PLAN_TIERS[i]} defaultChecked={i === pairDefault} />
                               <strong> {pair ? title : amount + " " + t.priceOnce}</strong>
                               {i === FEATURED_PLAN && <span className="ss-plan-flag"> {t.recommended}</span>}
                               <br />{minutes} cloud audio minutes{pair ? " / month" : ""}
