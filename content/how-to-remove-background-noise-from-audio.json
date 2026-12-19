@@ -22,12 +22,40 @@
       "body": "Before you process anything, spend one minute listening to the raw recording with headphones on. Find a passage where nobody is speaking and just the background plays — that gap tells you everything. Most home recordings have one of four noises, and each wants a different treatment:",
       "table": {
         "caption": "The four noises, and what each one is",
-        "columns": ["Noise", "How it sounds", "Where it comes from"],
+        "columns": [
+          "Noise",
+          "How it sounds",
+          "Where it comes from"
+        ],
         "rows": [
-          { "cells": ["Fan noise", "A steady, low whoosh or drone that never changes — it sits under the voice constantly, at roughly the same volume from start to finish", "A computer fan, an air conditioner, a desk fan"] },
-          { "cells": ["Electrical hum", "A fixed, low-pitched buzz or drone, usually at mains frequency — 50 or 60 Hz with harmonics — on the same pitch no matter what", "Mains wiring, ungrounded equipment, or a cheap power supply near the mic"] },
-          { "cells": ["Hiss and static", "A broadband, airy shhh spread across the whole frequency range, with no single pitch — noise everywhere at once", "A cheap microphone, a long unbalanced cable, or a high gain setting"] },
-          { "cells": ["Room tone", "The ambient sound of the space itself — a hollow, echoing quality rather than a distinct noise source; a reverb problem as much as a noise problem", "A hard-walled room"] }
+          {
+            "cells": [
+              "Fan noise",
+              "A steady, low whoosh or drone that never changes — it sits under the voice constantly, at roughly the same volume from start to finish",
+              "A computer fan, an air conditioner, a desk fan"
+            ]
+          },
+          {
+            "cells": [
+              "Electrical hum",
+              "A fixed, low-pitched buzz or drone, usually at mains frequency — 50 or 60 Hz with harmonics — on the same pitch no matter what",
+              "Mains wiring, ungrounded equipment, or a cheap power supply near the mic"
+            ]
+          },
+          {
+            "cells": [
+              "Hiss and static",
+              "A broadband, airy shhh spread across the whole frequency range, with no single pitch — noise everywhere at once",
+              "A cheap microphone, a long unbalanced cable, or a high gain setting"
+            ]
+          },
+          {
+            "cells": [
+              "Room tone",
+              "The ambient sound of the space itself — a hollow, echoing quality rather than a distinct noise source; a reverb problem as much as a noise problem",
+              "A hard-walled room"
+            ]
+          }
         ]
       }
     },
@@ -81,7 +109,7 @@
     {
       "id": "when-free-tools-lapse",
       "title": "When free online tools stop you at the gate",
-      "body": "You may have already tried an online denoiser and hit a wall: a preview that cuts off mid-sentence, an export that asks for a subscription, or a daily limit that resets tomorrow — when you need the file today. These are trial walls, not capability walls: the tool cleaned your audio and then locked the result.\n\nThe route around it is simple: process the file where it already lives. Because this site's tool runs the AI model in your browser on your own device, there is no server metering your exports — the full file is processed and exported free, every time, with no login and no daily count. You listen to the finished result before you export, so there is no uncertainty about what you are getting.\n\nThe trade-off is honest: processing happens on your hardware, so a long file takes as long as your machine takes, and the page tells you the progress while it works. If you regularly need cloud-speed processing, batch jobs or video-track export, that is what the paid subscription adds — but for getting today's recording cleaned and published, the browser path has no gate."
+      "body": "You may have already tried an online denoiser and hit a wall: a preview that cuts off mid-sentence, an export that asks for a subscription, or a daily limit that resets tomorrow — when you need the file today. These are trial walls, not capability walls: the tool cleaned your audio and then locked the result.\n\nThe route around it is simple: process the file where it already lives. Because this site's tool runs the AI model in your browser on your own device, there is no server metering your exports — the full file is processed and exported free, every time, with no login and no daily count.\n\nYou listen to the finished result before you export, so there is no uncertainty about what you are getting.\n\nThe trade-off is honest: processing happens on your hardware, so a long file takes as long as your machine takes, and the page tells you the progress while it works. If you regularly need cloud-speed processing, batch jobs or video-track export, that is what the paid subscription adds — but for getting today's recording cleaned and published, the browser path has no gate."
     },
     {
       "id": "when-to-use-desktoftware",
