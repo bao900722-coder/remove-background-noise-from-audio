@@ -2,7 +2,7 @@
   "title": "Audacity Noise Reduction: How It Works + Free Alternative",
   "description": "How Audacity's Noise Reduction works, a step-by-step guide and its limits — plus a free browser tool that cleans voice recordings without installing anything.",
   "h1": "How to Remove Background Noise in Audacity (and a Faster Free Alternative)",
-  "heroText": "Audacity's Noise Reduction can clean fan noise, electrical hum and hiss out of a voice recording — but it is a manual, two-pass process on a desktop app you have to install. The free tool on our home page does the same denoising automatically: drop the file in, listen to before and after, export the full result, all in your browser.",
+  "heroText": "Use the browser denoiser at the top of this page: on-device processing, a before-and-after listen, and the full cleaned track exported free — in one drop, no install.",
   "ctas": [
     {
       "label": "Choose a file to denoise — free",
@@ -17,7 +17,7 @@
   "sections": [
     {
       "id": "short-answer",
-      "title": "Can Audacity remove background noise? The short answer",
+      "title": "The one-minute answer: what Audacity cleans well",
       "body": "Yes, Audacity can remove background noise from a recording — steady noise like a fan, a laptop hum or hiss cleans up well. The catch is that it never happens in one move: Audacity's route has two manual passes, and the browser tool below runs the same denoising automatically.\n\nIf you just recorded something and need it clean before you publish, the browser route gets you there in one drop; the rest of this page walks through Audacity's way step by step, so you can pick which suits the job in front of you.",
       "items": [
         {
@@ -35,7 +35,7 @@
       ],
       "table": {
         "caption": "The two routes side by side",
-        "columns": ["", "Audacity", "Browser tool on our home page"],
+        "columns": ["", "Audacity", "Browser tool on this page"],
         "rows": [
           { "cells": ["Noise profile", "Capture it by hand from a noise-only stretch", "None — the model works out the noise itself"] },
           { "cells": ["Settings", "Reduction, sensitivity and smoothing tuned by hand", "None to set"] },
@@ -47,7 +47,7 @@
     },
     {
       "id": "how-audacity-works",
-      "title": "Inside Audacity's two-pass noise reduction",
+      "title": "Two passes: the noise profile and the full-track effect",
       "body": "Audacity's Noise Reduction is a two-pass effect built around a sample of the noise itself. Where it earns its keep — and where it falls short:",
       "items": [
         {
@@ -66,7 +66,7 @@
     },
     {
       "id": "step-by-step",
-      "title": "Removing noise in Audacity, step by step",
+      "title": "Step by step: clean a track in Audacity",
       "body": "If you have Audacity installed and want to do it by hand, this is the standard route.",
       "items": [
         {
@@ -89,7 +89,7 @@
     },
     {
       "id": "when-browser-is-faster",
-      "title": "When browser noise removal is the faster route",
+      "title": "When one browser drop is the faster route",
       "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter.\n\nIf Premiere Pro is the editor you live in instead, the equivalent walkthrough is [removing background noise in Premiere Pro](/remove-background-noise-in-premiere-pro/).",
       "items": [
         {
@@ -108,7 +108,7 @@
     },
     {
       "id": "video-audio-track",
-      "title": "Export the audio track from the video first, then denoise it in Audacity",
+      "title": "Export a video's audio track first, then denoise",
       "body": "Audacity cleans audio, never picture — so when the noise you want gone is inside a video file, remove background noise from video in three movements: get the track out of the container, run the audacity noise reduction on it, and lay the cleaned result back under the picture. The step that decides how clean it comes out is the noise sample, and on a video track it has one point worth knowing.",
       "items": [
         {
@@ -125,17 +125,17 @@
         },
         {
           "title": "4. When Audacity stalls, drop the video on the tool instead",
-          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, hand the video to the [tool on our home page](/): drop the MP4 or WebM file itself — up to 100 MB, no track extraction first. The cleaning runs on your own device, you hear the original and the cleaned audio side by side before you commit, and the result exports as a WAV ready to lay back under the picture."
+          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, hand the video to the [browser tool at the top of this page](#tool): drop the MP4 or WebM file itself — up to 100 MB, no track extraction first. The cleaning runs on your own device, you hear the original and the cleaned audio side by side before you commit, and the result exports as a WAV ready to lay back under the picture."
         }
       ]
     },
     {
       "id": "cta",
-      "title": "Denoise your recording now",
-      "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](/).\n\nIf you would rather skip the settings entirely, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide matches each noise source to a fix and cleans the file free in your browser."
+      "title": "Clean your recording now",
+      "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](#tool).\n\nIf you would rather skip the settings entirely, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide matches each noise source to a fix and cleans the file free in your browser."
     }
   ],
-  "faqTitle": "Audacity noise reduction FAQ: what people ask",
+  "faqTitle": "Questions only this page answers",
   "faq": [
     {
       "question": "How should I set Audacity's three Noise Reduction sliders — reduction, sensitivity and smoothing?",
@@ -155,7 +155,7 @@
     },
     {
       "question": "When is it faster to skip Audacity altogether?",
-      "answer": "When the job is simply a recording that needs to be clean — no tuning, no installing, no second seat at a desktop app. The [tool on our home page](/) runs the same denoising in your browser: drag the file in, and the model works out the noise itself with no noise profile to capture and no settings to set. You hear the original and the cleaned version side by side before you take anything further, and the full result exports as a complete WAV — not a preview, no account needed. The audio never leaves your device, so it suits recordings you cannot or would rather not upload. Use Audacity when you want hands-on control of every setting; use the browser route when you want the cleaned file now."
+      "answer": "When the job is simply a recording that needs to be clean — no tuning, no installing, no second seat at a desktop app. The [browser tool at the top of this page](#tool) runs the same denoising in your browser: drag the file in, and the model works out the noise itself with no noise profile to capture and no settings to set. You hear the original and the cleaned version side by side before you take anything further, and the full result exports as a complete WAV — not a preview, no account needed. The audio never leaves your device, so it suits recordings you cannot or would rather not upload. Use Audacity when you want hands-on control of every setting; use the browser route when you want the cleaned file now."
     }
   ]
 }
