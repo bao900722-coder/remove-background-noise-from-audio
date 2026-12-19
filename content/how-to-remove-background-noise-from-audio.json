@@ -105,14 +105,14 @@
     {
       "id": "cta",
       "title": "That's the walkthrough — now run it on your own recording",
-      "body": "You've seen every step, every noise source and the before-and-after check. The last move is yours: head back to the [denoiser on the home page](/), drop your file in, follow the three steps you just read, and judge the result with your own ears — nothing is uploaded, nothing is installed, and the cleaned file is yours free."
+      "body": "You've seen every step, every noise source and the before-and-after check. The last move is yours: head back to the [denoiser on the home page](/), drop your file in, follow the three steps you just read, and judge the result with your own ears — the cleaned file is yours free."
     }
   ],
   "faqTitle": "Questions people ask while following the walkthrough",
   "faq": [
     {
       "question": "How do I know the walkthrough didn't damage my voice?",
-      "answer": "You don't guess — you run the before-and-after check from the section above. Play the pause passages first: the background should sit far behind the voice. Then play the loudest passage: if the consonants stay crisp and the tone stays warm, the reduction matched this recording. A hollow, watery or underwater voice means it went too far — and since nothing is uploaded, you can simply run the file again with a lighter touch and compare once more, all before you export anything."
+      "answer": "You don't guess — you run the before-and-after check from the section above. Play the pause passages first: the background should sit far behind the voice. Then play the loudest passage: if the consonants stay crisp and the tone stays warm, the reduction matched this recording. A hollow, watery or underwater voice means it went too far — and a second pass on the same page costs you nothing, so you can simply run the file again with a lighter touch and compare once more, all before you export anything."
     },
     {
       "question": "What can I actually drop into the tool in step 1?",
