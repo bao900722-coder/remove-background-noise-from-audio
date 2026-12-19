@@ -17,7 +17,7 @@
   "sections": [
     {
       "id": "short-answer",
-      "title": "The short answer",
+      "title": "Can Audacity remove background noise? The short answer",
       "body": "Yes, Audacity can remove background noise from a recording — steady noise like a fan, a laptop hum or hiss cleans up well. The catch is that it never happens in one move: Audacity's route has two manual passes, and the browser tool below runs the same denoising automatically.\n\nIf you just recorded something and need it clean before you publish, the browser route gets you there in one drop; the rest of this page walks through Audacity's way step by step, so you can pick which suits the job in front of you.",
       "items": [
         {
@@ -47,7 +47,7 @@
     },
     {
       "id": "how-audacity-works",
-      "title": "How Audacity's Noise Reduction works",
+      "title": "Inside Audacity's two-pass noise reduction",
       "body": "Audacity's Noise Reduction is a two-pass effect built around a sample of the noise itself. Where it earns its keep — and where it falls short:",
       "items": [
         {
@@ -135,7 +135,7 @@
       "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](/).\n\nIf you would rather skip the settings entirely, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide matches each noise source to a fix and cleans the file free in your browser."
     }
   ],
-  "faqTitle": "Audacity noise reduction: the questions this page answers",
+  "faqTitle": "Audacity noise reduction FAQ: what people ask",
   "faq": [
     {
       "question": "How should I set Audacity's three Noise Reduction sliders — reduction, sensitivity and smoothing?",
