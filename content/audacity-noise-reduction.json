@@ -18,7 +18,7 @@
     {
       "id": "short-answer",
       "title": "The one-minute answer: what Audacity cleans well",
-      "body": "Yes, Audacity can remove background noise from a recording — steady noise like a fan, a laptop hum or hiss cleans up well. The catch is that it never happens in one move: Audacity's route has two manual passes, and the browser tool below runs the same denoising automatically.\n\nIf you just recorded something and need it clean before you publish, the browser route gets you there in one drop; the rest of this page walks through Audacity's way step by step, so you can pick which suits the job in front of you.",
+      "body": "Yes, Audacity can remove background noise from a recording — steady noise like a fan, a laptop hum or hiss cleans up well. The catch is that it never happens in one move: Audacity's route has two manual passes, and the browser tool below runs the same denoising automatically.\n\nIf you just recorded something and need it clean before you publish, the [remove background noise from audio](/) browser route gets you there in one drop; the rest of this page walks through Audacity's way step by step, so you can pick which suits the job in front of you.",
       "items": [
         {
           "title": "Capture a noise profile first",

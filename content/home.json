@@ -108,7 +108,7 @@
         },
         {
           "title": "What the numbers say",
-          "body": "The pause floor and the 60 Hz hum peak fall by roughly 25 dB while the voice level stays within a decibel — the separation took the room's noise, not the speaker. If your own after-measure still shows a hum peak standing above the floor, the noise was not steady, and the [Audacity noise reduction guide](/audacity-noise-reduction/) is the manual next stop."
+          "body": "The pause floor and the 60 Hz hum peak fall by roughly 25 dB while the voice level stays within a decibel — the separation took the room's noise, not the speaker. If your own after-measure still shows a hum peak standing above the floor, the noise was not steady, and the [remove background noise audacity](/audacity-noise-reduction/) guide is the manual next stop."
         }
       ]
     },
@@ -194,7 +194,7 @@
           {
             "cells": [
               "Sync — the cleaned track lines up with the picture frame for frame",
-              "Drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."
+              "Drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor. If Premiere is the editor you live in, [remove background noise in premiere pro](/remove-background-noise-in-premiere-pro/) walks the timeline route step by step."
             ]
           }
         ]
