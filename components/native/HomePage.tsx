@@ -1,4 +1,4 @@
-import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
+import { Closing, Faq, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DenoiserTool } from "./DenoiserTool";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -65,7 +65,7 @@ export function HomePage({ content, config }: HomePageProps) {
                   {section.table.rows.map((row, index) => (
                     <tr key={index}>
                       {row.cells.map((cell, cellIndex) => (
-                        <td key={cellIndex}>{cell}</td>
+                        <td key={cellIndex}>{inline(cell)}</td>
                       ))}
                     </tr>
                   ))}
