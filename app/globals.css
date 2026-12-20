@@ -605,8 +605,9 @@ input[type="range"]::-moz-range-thumb {
 .lede {
   color: var(--text);
   font-size: 17px;
-  max-width: 72ch;
+  max-width: min(var(--ss-measure), 48rem);
   margin: 30px auto 0;
+  text-wrap: balance;
 }
 .lede a,
 .section-body a,
@@ -618,9 +619,10 @@ input[type="range"]::-moz-range-thumb {
 .ss-lead {
   color: var(--text-muted);
   font-size: 17px;
-  max-width: var(--ss-measure);
-  text-wrap: pretty;
+  max-width: min(var(--ss-measure), 48rem);
+  text-wrap: balance;
 }
+
 .section-body {
   margin: 0 0 18px;
   max-width: var(--ss-measure);

@@ -35,18 +35,52 @@
       ],
       "table": {
         "caption": "The two routes side by side",
-        "columns": ["", "Audacity", "Browser tool on this page"],
+        "columns": [
+          "",
+          "Audacity",
+          "Browser tool on this page"
+        ],
         "rows": [
-          { "cells": ["Noise profile", "Capture it by hand from a noise-only stretch", "None — the model works out the noise itself"] },
-          { "cells": ["Settings", "Reduction, sensitivity and smoothing tuned by hand", "None to set"] },
-          { "cells": ["Setup", "Desktop app to download and install", "Nothing to install, runs in the browser"] },
-          { "cells": ["Before/after", "Export, then compare in a player", "Side-by-side playback before you commit"] },
-          { "cells": ["Cost", "Free software", "Free export, no account"] }
+          {
+            "cells": [
+              "Noise profile",
+              "Capture it by hand from a noise-only stretch",
+              "None — the model works out the noise itself"
+            ]
+          },
+          {
+            "cells": [
+              "Settings",
+              "Reduction, sensitivity and smoothing tuned by hand",
+              "None to set"
+            ]
+          },
+          {
+            "cells": [
+              "Setup",
+              "Desktop app to download and install",
+              "Nothing to install, runs in the browser"
+            ]
+          },
+          {
+            "cells": [
+              "Before/after",
+              "Export, then compare in a player",
+              "Side-by-side playback before you commit"
+            ]
+          },
+          {
+            "cells": [
+              "Cost",
+              "Free software",
+              "Free export, no account"
+            ]
+          }
         ]
       }
     },
     {
-      "id": "how-audacity-works",
+      "id": "how-the-tool-works",
       "title": "Two passes: the noise profile and the full-track effect",
       "body": "Audacity's Noise Reduction is a two-pass effect built around a sample of the noise itself. Where it earns its keep — and where it falls short:",
       "items": [
@@ -109,23 +143,23 @@
     {
       "id": "video-audio-track",
       "title": "Export a video's audio track first, then denoise",
-      "body": "Audacity cleans audio, never picture — so when the noise you want gone is inside a video file, remove background noise from video in three movements: get the track out of the container, run the audacity noise reduction on it, and lay the cleaned result back under the picture. The step that decides how clean it comes out is the noise sample, and on a video track it has one point worth knowing.",
+      "body": "Audacity cleans audio, never picture — so when the noise you want gone is inside a video file, remove background noise from video in three movements: get the track out of the container, run the audacity noise reduction on it, and lay the cleaned result back under the picture. The step that decides the result is the noise sample.",
       "items": [
         {
           "title": "1. Get the audio track out of the video",
-          "body": "Extract rather than re-export: with FFmpeg support installed, Audacity opens the MP4 or MOV itself and reads the audio track inside it, or you pull the track out with FFmpeg and import that. A track copied straight out of the container keeps the original audio untouched — exactly the noise your profile will describe. Re-exporting the video first would re-encode the track and change the noise underneath it."
+          "body": "Extract rather than re-export: with FFmpeg support installed, Audacity opens the MP4 or MOV itself and reads the audio track inside it, or you pull the track out with FFmpeg and import that. Extracting keeps the original audio untouched; re-exporting the video first would re-encode it and change the noise underneath."
         },
         {
           "title": "2. Sample the noise from the video's own track",
-          "body": "Capture the profile the way the step-by-step above describes, with one video-specific point: take the sample from the exported track itself, not from a separately recorded room tone. The container's compression and the room's noise are baked into the same waveform, and a profile drawn from the video's own track describes both. Then apply a gentle first pass and listen before you go heavier."
+          "body": "Capture the profile as the step-by-step above describes, with one video-specific point: take the sample from the exported track itself, not from separately recorded room tone — the container's compression and the room's noise are baked into the same waveform, and a profile drawn from the video's own track describes both. Start gentle and listen before going heavier."
         },
         {
           "title": "3. Lay the cleaned audio back under the picture",
-          "body": "Export the denoised track as a WAV, then replace the original audio track in your video editor with it. Replacing keeps the length unchanged, so sync stays where it was; muting the old track and laying the new one beside it leaves the original in the export, where the two versions fight in the mix. The WAV also keeps a second reduction pass lossless if the noise needs another go."
+          "body": "Export the denoised track as a WAV, then replace the original audio track in your video editor with it. Replacing keeps the length unchanged, so sync stays put; muting the old track and laying the new one beside it leaves the original in the export, where the two fight in the mix. WAV keeps a second pass lossless too."
         },
         {
           "title": "4. When Audacity stalls, drop the video on the tool instead",
-          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, hand the video to the [browser tool at the top of this page](#tool): drop the MP4 or WebM file itself — up to 100 MB, no track extraction first. The cleaning runs on your own device, you hear the original and the cleaned audio side by side before you commit, and the result exports as a WAV ready to lay back under the picture."
+          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, hand the video to the [browser tool at the top of this page](#tool): drop the MP4 or WebM file itself — up to 100 MB, no extraction first. It cleans on your own device, plays the original and the cleaned audio side by side, and exports a WAV ready to lay back under the picture."
         }
       ]
     },
@@ -139,23 +173,23 @@
   "faq": [
     {
       "question": "How should I set Audacity's three Noise Reduction sliders — reduction, sensitivity and smoothing?",
-      "answer": "Start from the dialog's own defaults — 12 dB of reduction, sensitivity 6, frequency smoothing 3 — and change one slider at a time, listening after each change. Those defaults are a workable starting point for the audacity noise reduction settings most recordings need. If the noise survives the first pass, raise the reduction amount in 2–4 dB steps rather than jumping straight to 20 dB. If the voice starts to thin out or ring, step the reduction back down and give frequency smoothing a little more instead, because smoothing hides the metallic artifacts without touching the voice as much as extra reduction does. Sensitivity decides how aggressively Audacity treats anything resembling the profile, so leave it near 6 unless the noise is stubborn. And because the settings interact, judge them on the same stretch of audio every time — a result tuned on one recording rarely transfers to the next."
+      "answer": "Start from the dialog's own defaults — 12 dB of reduction, sensitivity 6, frequency smoothing 3 — and change one slider at a time, listening after each change. If the noise survives the first pass, raise the reduction amount in 2–4 dB steps rather than jumping straight to 20 dB. If the voice thins out or rings, step the reduction back down and give frequency smoothing a little more instead — smoothing hides the metallic artifacts better than extra reduction does. Leave sensitivity near 6 unless the noise is stubborn, and judge on the same stretch of audio every time."
     },
     {
       "question": "My voice sounds muffled or robotic after the reduction. How do I fix it?",
-      "answer": "That is the effect working too hard: with a high reduction amount or a high sensitivity, parts of the speech itself resemble the noise profile closely enough to get removed, which is what leaves an audacity denoise voice result dull, metallic or robotic. Undo it rather than stacking a second pass on top: step the reduction amount back down until the voice opens up again, and raise frequency smoothing a band or two if a ringing or swishing quality remains under the words. If a single gentle pass still leaves noise, two light passes beat one heavy one — run the first at a modest setting, capture a fresh profile from what noise remains, and reduce again lightly. Keep the original file untouched so you can start over from the clean source instead of from an already-damaged copy."
+      "answer": "That is the effect working too hard: with a high reduction amount or sensitivity, parts of the speech resemble the noise profile closely enough to get removed, leaving the voice dull, metallic or robotic. Undo it rather than stacking a second pass on top: step the reduction amount back down until the voice opens up, and raise frequency smoothing a band or two if a ringing quality remains under the words. If a gentle pass still leaves noise, two light passes beat one heavy one — reduce lightly, capture a fresh profile from what remains, and reduce again. Keep the original file untouched so you can start over from the clean source."
     },
     {
       "question": "The noise profile didn't capture the noise properly — what do I check?",
-      "answer": "Two things, in this order. First the sample: go back and capture the profile from a longer, steadier stretch of noise-only audio — a pause before you start talking, not a second between words — with no clicks, breaths or door sounds in it, because a profile built from a busy or too-short sample misses the noise it is meant to describe. If the sample is clean and the noise still survives, the second check is the noise itself: a profile is a snapshot of one moment, so a fan that changes speed or a background that shifts is only partly described by it. In that case apply a gentler first pass, then capture a second profile from the middle of the treated track and run a light second pass — two profiles aimed at two states of the noise do the job one profile cannot."
+      "answer": "Two things, in this order. First the sample: capture the profile from a longer, steadier stretch of noise-only audio — a pause before you start talking, not a second between words — with no clicks or breaths in it, because a profile from a busy or too-short sample misses the noise it is meant to describe. If the sample is clean and the noise survives, the noise itself is the problem: a profile is a snapshot of one moment, so a fan that changes speed is only partly described by it. Apply a gentler first pass, capture a second profile from the middle of the treated track, and run a light second pass — two profiles aimed at two states of the noise do what one cannot."
     },
     {
       "question": "Can I clean the audio of a video file in Audacity?",
-      "answer": "Yes, but always in two movements: extract, then reduce. Open the video file in Audacity directly — with FFmpeg support installed it reads the audio track inside an MP4 or MOV — or pull the track out with FFmpeg and import that. Clean the track exactly as the steps above describe, then export it as a WAV, and take that WAV back into your video editor as a replacement audio track. What you should not do is mute the noisy track and lay the cleaned one beside it without replacing the original: a track left in place stays in the export, and the two versions fight in the mix. Exporting the cleaned audio as WAV rather than a compressed format also keeps a second reduction pass lossless if you need one."
+      "answer": "Yes, but always in two movements: extract, then reduce. Get the track out of the video first — the video-audio-track section above shows every way — then clean it as the steps above describe, export it as a WAV and take that WAV back into your video editor as a replacement audio track. Never just mute the noisy track and lay the cleaned one beside it: a track left in place stays in the export, and the two versions fight in the mix. WAV also keeps a second reduction pass lossless if you need one."
     },
     {
       "question": "When is it faster to skip Audacity altogether?",
-      "answer": "When the job is simply a recording that needs to be clean — no tuning, no installing, no second seat at a desktop app. The [browser tool at the top of this page](#tool) runs the same denoising in your browser: drag the file in, and the model works out the noise itself with no noise profile to capture and no settings to set. You hear the original and the cleaned version side by side before you take anything further, and the full result exports as a complete WAV — not a preview, no account needed. The audio never leaves your device, so it suits recordings you cannot or would rather not upload. Use Audacity when you want hands-on control of every setting; use the browser route when you want the cleaned file now."
+      "answer": "When the job is simply a recording that needs to be clean — no installing, no second seat at a desktop app. The [browser tool at the top of this page](#tool) runs the same denoising in your browser: drag the file in, and the model works out the noise itself — no profile to capture, no settings to set. You hear the original and the cleaned version side by side before you commit, and the full result exports as a complete WAV — not a preview, no account needed. The audio never leaves your device, so it suits recordings you would rather not upload. Use Audacity for hands-on control; use the browser route when you want the cleaned file now."
     }
   ]
 }

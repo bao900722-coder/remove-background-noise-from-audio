@@ -31,11 +31,33 @@
       ],
       "table": {
         "caption": "The three steps at a glance",
-        "columns": ["Step", "What you do", "Where"],
+        "columns": [
+          "Step",
+          "What you do",
+          "Where"
+        ],
         "rows": [
-          { "cells": ["1. Choose", "Use a tool that cleans inside your browser — nothing to install, no account, no upload of the original recording", "The tool at the top of this page"] },
-          { "cells": ["2. Process", "Drop your WAV, MP3, M4A, FLAC, OGG or video in; the on-device model separates the voice from the steady noise", "The drop zone at the top"] },
-          { "cells": ["3. Verify", "Play the original and the cleaned track side by side, pauses first", "The A/B preview in the tool"] }
+          {
+            "cells": [
+              "1. Choose",
+              "Use a tool that cleans inside your browser — nothing to install, no account, no upload of the original recording",
+              "The tool at the top of this page"
+            ]
+          },
+          {
+            "cells": [
+              "2. Process",
+              "Drop your WAV, MP3, M4A, FLAC, OGG or video in; the on-device model separates the voice from the steady noise",
+              "The drop zone at the top"
+            ]
+          },
+          {
+            "cells": [
+              "3. Verify",
+              "Play the original and the cleaned track side by side, pauses first",
+              "The A/B preview in the tool"
+            ]
+          }
         ]
       }
     },
@@ -107,7 +129,45 @@
           "title": "The default answer",
           "body": "Start in the browser. Drop the file in here, hear the before and after, and only go looking for a cloud run when a file is genuinely too long for your machine to sit through — most recordings are not."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Browser cleaning or cloud cleaning: what each way costs you",
+        "columns": [
+          "",
+          "In-browser (this page)",
+          "Cloud"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where the file goes",
+              "Nowhere — it stays on your machine",
+              "Uploaded to a server"
+            ]
+          },
+          {
+            "cells": [
+              "Account needed",
+              "None",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Best for",
+              "Voice memos, interviews, podcast takes of a few minutes",
+              "Hour-long recordings and stacks of files"
+            ]
+          },
+          {
+            "cells": [
+              "Wait depends on",
+              "Your machine (offline once the model is cached)",
+              "The server, not your hardware"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "video-audio-track",
@@ -119,35 +179,24 @@
       "title": "The video goes straight in: MP4, WebM, up to 100 MB",
       "body": "You do not have to extract the sound first or open an editor: place the MP4 or WebM file itself on the page, the way you would drop a voice recording, and the tool reads the audio track out of it and cleans it with the same on-device model as a recording.",
       "table": {
-        "caption": "What you can drop on the page",
+        "caption": "What the video keeps when its audio track is cleaned",
         "columns": [
-          "What you bring",
-          "Formats",
-          "Limit"
+          "What stays as it is",
+          "What that means for your edit"
         ],
         "rows": [
           {
             "cells": [
-              "Video",
-              "MP4, WebM, MOV",
-              "Up to 100 MB"
+              "The picture — every frame exactly as recorded",
+              "No re-encode, no resize, no quality loss, no watermark: your edit starts from the picture you recorded"
             ]
           },
           {
             "cells": [
-              "Audio",
-              "WAV, MP3, M4A, AAC, FLAC, OGG, Opus",
-              "Up to 100 MB"
+              "Sync — the cleaned track lines up with the picture frame for frame",
+              "Drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."
             ]
           }
-        ]
-      },
-      "table": {
-        "caption": "What the video keeps when its audio track is cleaned",
-        "columns": ["What stays as it is", "What that means for your edit"],
-        "rows": [
-          { "cells": ["The picture — every frame exactly as recorded", "No re-encode, no resize, no quality loss, no watermark: your edit starts from the picture you recorded"] },
-          { "cells": ["Sync — the cleaned track lines up with the picture frame for frame", "Drop it straight onto the audio track of your editing software — Premiere, Resolve, CapCut, ScreenFlow — mute or delete the original sound, and the cleaned voice takes its place. The picture never has to leave your editor."] }
         ]
       }
     },
