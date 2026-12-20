@@ -127,7 +127,7 @@
         },
         {
           "title": "The default answer",
-          "body": "Start in the browser. Drop the file in here, hear the before and after, and only go looking for a cloud run when a file is genuinely too long for your machine to sit through — most recordings are not."
+          "body": "Start in the browser. Drop the file in here, hear the before and after, and only go looking for a cloud run when a file is genuinely too long for your machine to sit through — most recordings are not. If you would rather work in a desktop editor, [remove background noise in Audacity](/audacity-noise-reduction/) covers the free Noise Reduction effect step by step."
         }
       ],
       "table": {
