@@ -142,7 +142,7 @@
     },
     {
       "id": "video-audio-track",
-      "title": "Export a video's audio track first, then denoise",
+      "title": "Get the video's audio into Audacity before denoising",
       "body": "Audacity cleans audio, never picture — so when the noise you want gone is inside a video file, remove background noise from video in three movements: get the track out of the container, run the audacity noise reduction on it, and lay the cleaned result back under the picture. The step that decides the result is the noise sample.",
       "items": [
         {
@@ -165,7 +165,7 @@
     },
     {
       "id": "cta",
-      "title": "Clean your recording now",
+      "title": "Clean your next track right here",
       "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](#tool).\n\nIf you would rather skip the settings entirely, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide matches each noise source to a fix and cleans the file free in your browser."
     }
   ],
