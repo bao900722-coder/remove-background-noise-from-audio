@@ -232,7 +232,7 @@
     {
       "id": "cta",
       "title": "Drop the recording into the tool",
-      "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job. Export the WAV from your timeline, hear the before and after in the tool, and take the cleaned track straight back to the timeline — no install, and nothing leaves your machine.\n\nIf you are working on audio alone, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide pairs each noise source with its fix and does the whole cleanup free in the browser."
+      "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job. Export the WAV from your timeline, hear the before and after in the tool, and take the cleaned track straight back to the timeline — no install, and nothing leaves your machine.\n\nIf you would rather stay in a desktop editor, [remove background noise in Audacity](/audacity-noise-reduction/) walks the free Noise Reduction effect from profile capture to export.\n\nIf you are working on audio alone, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide pairs each noise source with its fix and does the whole cleanup free in the browser."
     }
   ],
   "faq": [
