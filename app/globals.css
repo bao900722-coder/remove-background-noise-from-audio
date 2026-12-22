@@ -168,7 +168,7 @@ h1, h2, h3, h4 {
   align-items: center;
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
@@ -377,17 +377,22 @@ input[type="range"]::-moz-range-thumb {
 }
 .sample-btn {
   margin-top: 10px;
-  padding: 8px 18px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
+  padding: 10px 18px;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
   background: transparent;
-  color: var(--accent);
-  font-size: 14px;
+  color: var(--text);
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .sample-btn:hover:not(:disabled) {
-  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
 }
 .sample-btn:disabled {
   opacity: 0.6;
@@ -630,7 +635,7 @@ input[type="range"]::-moz-range-thumb {
 .lede {
   color: var(--text);
   font-size: 17px;
-  max-width: min(var(--ss-measure), 48rem);
+  max-width: var(--ss-measure);
   margin: 30px auto 0;
   text-wrap: balance;
 }
@@ -644,7 +649,7 @@ input[type="range"]::-moz-range-thumb {
 .ss-lead {
   color: var(--text-muted);
   font-size: 17px;
-  max-width: min(var(--ss-measure), 48rem);
+  max-width: var(--ss-measure);
   text-wrap: balance;
 }
 
@@ -1237,8 +1242,8 @@ main p { max-width: 70ch; }
   display: block;
   cursor: pointer;
   padding: var(--space-s);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 1.5;
 }
