@@ -43,6 +43,11 @@
       ]
     },
     {
+      "id": "real-example",
+      "title": "See it on a real example",
+      "body": "You do not have to take the free plan's word for it: on the home page, use the \"No file handy? Try a noisy sample\" button in the tool. It builds a reproducible ten-second noisy voice clip right in your browser and runs it through the exact same cleaning pipeline as an uploaded file — real model, real before/after result, full WAV download, nothing uploaded. That is the whole free tier, demonstrated. What paying adds is only what your machine cannot give: the cloud model finishes in seconds instead of on your device's clock, Creator cleans batches of up to 5 files up to 3 hours each, Studio raises that to 20 files, 6 hours and priority queue, and the one-time pack buys cloud minutes that never expire."
+    },
+    {
       "id": "comparison",
       "title": "What differs between the plans",
       "body": "One row per plan; the columns are where the money actually changes the job.",
@@ -185,6 +190,10 @@
     {
       "question": "Can I cancel a subscription?",
       "answer": "Yes, at any time from the billing portal — the Manage subscription button under the plans on this page, or the same control in your account menu. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes. Request a refund within 14 days of a charge through the [contact form](/contact/). One-time packs are refundable within those 14 days only if their cloud minutes have not been used; subscriptions are refunded within 14 days of a charge. Full terms are in the [refund policy](/refund/)."
     },
     {
       "question": "Do the pack's minutes expire?",

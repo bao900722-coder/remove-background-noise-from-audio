@@ -96,6 +96,53 @@ export function encodeWav16(samples: Float32Array, sampleRate = TARGET_RATE): Bl
   return new Blob([buffer], { type: "audio/wav" });
 }
 
+/** A ~10 s reproducible clip: a voiced tone pattern mixed with steady
+ * fan-like noise. Made entirely in the browser, so "try a sample" needs no
+ * upload, no download and no server — and always produces the same input. */
+export function makeNoisySampleFile(): File {
+  const rate = TARGET_RATE;
+  const seconds = 10;
+  const n = rate * seconds;
+  const out = new Float32Array(n);
+  let fanState = 0;
+  let seed = 1234567;
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648 - 0.5;
+  };
+  // Steady fan-like noise: low-passed broadband hiss plus a 120 Hz hum.
+  const hum = 2 * Math.PI * 120;
+  for (let i = 0; i < n; i++) {
+    fanState += 0.18 * (rand() - fanState); // one-pole low-pass on white noise
+    out[i] = fanState * 1.4 + Math.sin((hum * i) / rate) * 0.018;
+  }
+  // Voiced syllables: ~140 Hz pitch with harmonics, one syllable every ~0.32 s,
+  // with short pauses so the clip reads as speech-like, not a tone.
+  const syllable = 0.32;
+  const f0 = 138;
+  for (let s = 0; s < seconds / syllable; s++) {
+    if (s % 7 === 3) continue; // a breath pause
+    const start = Math.floor(s * syllable * rate);
+    const len = Math.floor(syllable * rate * 0.8);
+    const drift = 1 + ((s % 5) - 2) * 0.012;
+    for (let i = 0; i < len && start + i < n; i++) {
+      const t = i / rate;
+      const env = Math.min(1, i / (rate * 0.02)) * Math.min(1, (len - i) / (rate * 0.05));
+      const pitch = f0 * drift;
+      let v = 0;
+      v += Math.sin(2 * Math.PI * pitch * t);
+      v += Math.sin(4 * Math.PI * pitch * t) * 0.5;
+      v += Math.sin(6 * Math.PI * pitch * t) * 0.25;
+      v += Math.sin(8 * Math.PI * pitch * t) * 0.12;
+      out[start + i] += (v / 1.9) * env * 0.5;
+    }
+  }
+  // keep the mix clear of clipping
+  for (let i = 0; i < n; i++) out[i] = out[i] < -0.98 ? -0.98 : out[i] > 0.98 ? 0.98 : out[i];
+  const blob = encodeWav16(out, rate);
+  return new File([blob], "noisy-sample.wav", { type: "audio/wav" });
+}
+
 /** m:ss for readouts. */
 export function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
