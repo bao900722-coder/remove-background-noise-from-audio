@@ -142,24 +142,28 @@
     },
     {
       "id": "video-audio-track",
-      "title": "Get the video's audio into Audacity before denoising",
-      "body": "Audacity cleans audio, never picture — so when the noise you want gone is inside a video file, remove background noise from video in three movements: get the track out of the container, run the audacity noise reduction on it, and lay the cleaned result back under the picture. The step that decides the result is the noise sample.",
+      "title": "Remove background noise audacity can't reach through picture: fix the video's audio track",
+      "body": "To denoise a video's sound, pull the audio track out of the MP4, capture a noise profile and run Audacity's Noise Reduction on that track, then re-export it and swap it in for the original audio. Audacity edits sound only — the picture stays wherever your video editor keeps it — so four moves below take a noisy video track to a clean one.",
       "items": [
         {
-          "title": "1. Get the audio track out of the video",
+          "title": "1. Extract the audio track from the video",
           "body": "Extract rather than re-export: with FFmpeg support installed, Audacity opens the MP4 or MOV itself and reads the audio track inside it, or you pull the track out with FFmpeg and import that. Extracting keeps the original audio untouched; re-exporting the video first would re-encode it and change the noise underneath."
         },
         {
-          "title": "2. Sample the noise from the video's own track",
+          "title": "2. Profile the noise from that extracted track",
           "body": "Capture the profile as the step-by-step above describes, with one video-specific point: take the sample from the exported track itself, not from separately recorded room tone — the container's compression and the room's noise are baked into the same waveform, and a profile drawn from the video's own track describes both. Start gentle and listen before going heavier."
         },
         {
-          "title": "3. Lay the cleaned audio back under the picture",
-          "body": "Export the denoised track as a WAV, then replace the original audio track in your video editor with it. Replacing keeps the length unchanged, so sync stays put; muting the old track and laying the new one beside it leaves the original in the export, where the two fight in the mix. WAV keeps a second pass lossless too."
+          "title": "3. Re-export the denoised track",
+          "body": "Export the denoised track as a WAV — WAV keeps a second pass lossless too. Exporting as its own file is what makes the last move a clean swap."
         },
         {
-          "title": "4. When Audacity stalls, drop the video on the tool instead",
-          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, hand the video to the [browser tool at the top of this page](#tool): drop the MP4 or WebM file itself — up to 100 MB, no extraction first. It cleans on your own device, plays the original and the cleaned audio side by side, and exports a WAV ready to lay back under the picture."
+          "title": "4. Replace the video's original audio with the WAV",
+          "body": "In your video editor, replace the original audio track with the exported WAV. Replacing keeps the length unchanged, so sync stays put; muting the old track and laying the new one beside it leaves the original in the export, where the two fight in the mix."
+        },
+        {
+          "title": "When Audacity stalls, hand the video to the [browser denoiser](#tool)",
+          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, drop the MP4 or WebM file itself into the [browser denoiser](#tool) — up to 100 MB, no extraction first. It cleans on your own device, plays the original and the cleaned audio side by side, and exports a WAV ready for step 4."
         }
       ]
     },
