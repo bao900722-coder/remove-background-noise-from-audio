@@ -82,6 +82,9 @@ const primary = {
   errorType: "That file is not an audio or video recording. Try MP3, WAV, M4A, FLAC, OGG, WebM or MP4.",
   errorDecode: "This recording could not be opened. It may be damaged or use a rare codec. Try MP3 or WAV.",
   errorModel: "The noise model could not be loaded. Check your connection and try again.",
+  sampleLabel: "No file handy? Try a noisy sample",
+  sampleBusy: "Making the sample…",
+  errorSample: "The sample could not be made in this browser. Check your connection and try again, or choose your own file.",
   errorUnknown: "Cleaning failed. Try again with the same file.",
 
   // --- contact form ---

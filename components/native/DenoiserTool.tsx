@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Dropzone, PrimaryAction } from "../Layout";
 import { SiteEvents } from "../SiteEvents";
-import { decodeToMono48k, encodeWav16, formatTime, TARGET_RATE } from "../../lib/denoise-client";
+import { decodeToMono48k, encodeWav16, formatTime, makeNoisySampleFile, TARGET_RATE } from "../../lib/denoise-client";
 import { formatMessage } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
@@ -191,6 +191,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
   // name the download after it without re-binding on every file change.
   const inputNameRef = useRef<string | null>(null);
   const [over, setOver] = useState(false);
+  const [sampleBusy, setSampleBusy] = useState(false);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [peaksBefore, setPeaksBefore] = useState<Float32Array | null>(null);
 
@@ -202,6 +203,8 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
   const peaksBeforeRef = useRef<Float32Array | null>(null);
   const resultUrlRef = useRef<string | null>(null);
   const playersRef = useRef<{ before: HTMLAudioElement | null; after: HTMLAudioElement | null }>({ before: null, after: null });
+  // Was this run started from the built-in noisy sample? Needed on task_complete.
+  const sampleRunRef = useRef(false);
 
   const working = phase === "working";
 
@@ -257,6 +260,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
           setPhase("done");
           track("task_complete", {
             lane: "device",
+            sample: sampleRunRef.current,
             ms: Math.round(msg.elapsedMs ?? 0),
             dur_s: Math.round(run.duration),
           });
@@ -273,14 +277,15 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     };
   }, []);
 
-  async function start() {
+  async function start(isSample = false) {
     const file = fileRef.current;
     if (!file || working) return;
     setFailure(null);
     setDone(null);
     jobReportedRef.current = false;
+    sampleRunRef.current = isSample;
     setPhase("working");
-    track("task_start", { lane: "device" });
+    track("task_start", { lane: "device", sample: isSample });
     setWork({ stage: "read", percent: 0, elapsedMs: 0 });
     try {
       const decoded = await decodeToMono48k(file);
@@ -393,6 +398,22 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     void start();
   }
 
+  /** The secondary entry: a noisy sample made in the browser, through the
+   * same pipeline as an uploaded file. No upload, no sign-up, no paid tier. */
+  async function loadSample() {
+    if (working || sampleBusy) return;
+    setSampleBusy(true);
+    setFailure(null);
+    try {
+      acceptFile(makeNoisySampleFile());
+      await start(true);
+    } catch {
+      fail(t.errorSample, "sample_failed");
+    } finally {
+      setSampleBusy(false);
+    }
+  }
+
   const stageLabel = (stage: Stage) =>
     stage === "read" ? t.stageRead : stage === "model" ? t.stageModel : stage === "denoise" ? t.stageDenoise : t.stageWrite;
 
@@ -458,6 +479,18 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
                 <strong>{fileMeta.name}</strong>
                 <span>{(fileMeta.size / 1048576).toFixed(1)} MB</span>
               </p>
+            ) : null}
+            {!fileMeta && !working ? (
+              <button
+                type="button"
+                className="sample-btn"
+                disabled={sampleBusy}
+                onClick={() => {
+                  void loadSample();
+                }}
+              >
+                {sampleBusy ? t.sampleBusy : t.sampleLabel}
+              </button>
             ) : null}
           </div>
         </Dropzone>

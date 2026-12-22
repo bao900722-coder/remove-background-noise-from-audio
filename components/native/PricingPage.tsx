@@ -213,7 +213,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
               </Section>
             );
           }
-          if (!faqShown && content.faq?.length) {
+          if (section.id === "faq" && !faqShown && content.faq?.length) {
             faqShown = true;
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-faq">
