@@ -45,7 +45,15 @@
     {
       "id": "real-example",
       "title": "See it on a real example",
-      "body": "You do not have to take the free plan's word for it: on the home page, use the \"No file handy? Try a noisy sample\" button in the tool. It builds a reproducible ten-second noisy voice clip right in your browser and runs it through the exact same cleaning pipeline as an uploaded file — real model, real before/after result, full WAV download, nothing uploaded. That is the whole free tier, demonstrated. What paying adds is only what your machine cannot give: the cloud model finishes in seconds instead of on your device's clock, Creator cleans batches of up to 5 files up to 3 hours each, Studio raises that to 20 files, 6 hours and priority queue, and the one-time pack buys cloud minutes that never expire."
+      "body": "You do not have to take the free plan's word for it: on the home page, use the \"No file handy? Try a noisy sample\" button in the tool. What it proves, and what paying adds — only what your machine cannot give:",
+      "list": [
+        "The sample builds a reproducible ten-second noisy voice clip right in your browser and runs it through the exact same cleaning pipeline as an uploaded file.",
+        "Real model, real before/after result, full WAV download, nothing uploaded — that is the whole free tier, demonstrated.",
+        "Cloud plan: the cloud model finishes in seconds instead of on your device's clock.",
+        "Creator cleans batches of up to 5 files up to 3 hours each.",
+        "Studio raises that to 20 files, 6 hours and priority queue.",
+        "The one-time pack buys cloud minutes that never expire."
+      ]
     },
     {
       "id": "comparison",
