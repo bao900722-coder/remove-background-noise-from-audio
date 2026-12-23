@@ -1,4 +1,4 @@
-import { Closing, Faq, HeroTool, Points, Section } from "../Layout";
+import { Closing, HeroTool, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DenoiserTool } from "./DenoiserTool";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -84,7 +84,16 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
           ))}
         {content.faq?.length ? (
           <Section id="faq" title={content.faqTitle ?? t.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+            <div className="ss-faq">
+              {content.faq.map((entry) => (
+                <div key={entry.question} className="ss-faq-item">
+                  <h3>{entry.question}</h3>
+                  {String(entry.answer).split(/\n{2,}/).map((para, i) => (
+                    <p key={i} className="section-body">{para}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
           </Section>
         ) : null}
         <Closing

@@ -138,7 +138,45 @@
           "title": "The full cleaned file exports free",
           "body": "No desktop install stands between you and the result."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What drops away in the browser",
+        "columns": [
+          "",
+          "Audacity route",
+          "Browser tool on this page"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Noise sample",
+              "Select a silent stretch and capture it by hand",
+              "Not needed — the tool works the noise out itself"
+            ]
+          },
+          {
+            "cells": [
+              "Settings",
+              "Reduction, sensitivity and smoothing tuned by hand, often more than once",
+              "None to set"
+            ]
+          },
+          {
+            "cells": [
+              "Result check",
+              "Export first, then compare in a player",
+              "Original and cleaned play side by side before you decide"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "Free software, after the install and two passes",
+              "The full cleaned file, free, no account"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "video-audio-track",
@@ -189,7 +227,7 @@
     },
     {
       "question": "Can I clean the audio of a video file in Audacity?",
-      "answer": "Yes, but always in two movements: extract, then reduce. Get the track out of the video first — the video-audio-track section above shows every way — then clean it as the steps above describe, export it as a WAV and take that WAV back into your video editor as a replacement audio track. Never just mute the noisy track and lay the cleaned one beside it: a track left in place stays in the export, and the two versions fight in the mix. WAV also keeps a second reduction pass lossless if you need one."
+      "answer": "Yes, but always in two movements: extract, then reduce. Get the track out of the video first — the video-audio-track section above shows every way — then clean it as the steps above describe, export it as a WAV and take that WAV back into your video editor as a replacement audio track. Never just mute the noisy track and lay the cleaned one beside it: a track left in place stays in the export, and the two versions fight in the mix. Export as WAV rather than MP3 there — re-encoding to MP3 would lay a fresh layer of compression artifacts over the voice you just cleaned."
     },
     {
       "question": "When is it faster to skip Audacity altogether?",
