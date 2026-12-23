@@ -30,7 +30,7 @@
         },
         {
           "title": "None of that here: the tool learns the noise for you",
-          "body": "The denoiser at the top of this page skips both passes — drop the recording in, hear the before and after, export the cleaned track free."
+          "body": "The denoiser at the top of this page runs both passes for you — it works out the noise itself and picks the reduction — while staying free and in your browser."
         }
       ],
       "table": {
