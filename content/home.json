@@ -231,7 +231,7 @@
     },
     {
       "question": "What kinds of background noise can it remove?",
-      "answer": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or a door slam, are outside what this model cleans."
+      "answer": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or a door slam, are outside what this model cleans. For a noise-by-noise walkthrough of what each sound needs, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide pairs every noise source with its remedy."
     },
     {
       "question": "Will removing the background noise change the voice?",
@@ -302,7 +302,7 @@
             "name": "What kinds of background noise can it remove?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or a door slam, are outside what this model cleans."
+              "text": "Steady background noise: fan noise, electrical hum, hiss and static, and room tone under speech. It is built for voice recordings — podcasts, interviews, lectures, calls. Sounds that come and go, like passing traffic or a door slam, are outside what this model cleans. For a noise-by-noise walkthrough of what each sound needs, the how to remove background noise from audio guide pairs every noise source with its remedy."
             }
           },
           {
