@@ -192,6 +192,9 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
   const inputNameRef = useRef<string | null>(null);
   const [over, setOver] = useState(false);
   const [sampleBusy, setSampleBusy] = useState(false);
+  // Renders the sample marker on the sample control and on a sample run's
+  // result, so sample exports and results sit outside the customer totals.
+  const [sampleRun, setSampleRun] = useState(false);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [peaksBefore, setPeaksBefore] = useState<Float32Array | null>(null);
 
@@ -284,6 +287,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     setDone(null);
     jobReportedRef.current = false;
     sampleRunRef.current = isSample;
+    setSampleRun(isSample);
     setPhase("working");
     track("task_start", { lane: "device", sample: isSample });
     setWork({ stage: "read", percent: 0, elapsedMs: 0 });
@@ -349,6 +353,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
     fileRef.current = file;
     setFileMeta({ name: file.name, size: file.size });
     inputNameRef.current = file.name;
+    setSampleRun(false);
     setDone(null);
     setPeaksBefore(null);
     peaksBeforeRef.current = null;
@@ -484,6 +489,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
               <button
                 type="button"
                 className="sample-btn"
+                data-shipsite-sample=""
                 disabled={sampleBusy}
                 onClick={() => {
                   void loadSample();
@@ -537,7 +543,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
           </p>
         ) : null}
         {done && sourceUrl ? (
-          <div className="result">
+          <div className="result" data-shipsite-sample={sampleRun ? "" : undefined}>
             <div className="result-answer">
               <strong>{t.resultTitle}</strong>
               <span>{t.resultStateDone}</span>
@@ -609,7 +615,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
                 download={done.name}
                 onClick={() => {
                   reportJob("download");
-                  track("export", { format: "wav", lane: "device" });
+                  track("export", { format: "wav", lane: "device", sample: sampleRunRef.current });
                 }}
               >
                 {t.download}

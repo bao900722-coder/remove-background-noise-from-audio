@@ -50,7 +50,6 @@
         "The sample builds a reproducible ten-second noisy voice clip right in your browser and runs it through the exact same cleaning pipeline as an uploaded file.",
         "Real model, real before/after result, full WAV download, nothing uploaded — that is the whole free tier, demonstrated.",
         "Cloud plan: the cloud model finishes in seconds instead of on your device's clock.",
-        "Creator cleans batches of up to 5 files up to 3 hours each.",
         "Studio raises that to 20 files, 6 hours and priority queue.",
         "The one-time pack buys cloud minutes that never expire."
       ]
