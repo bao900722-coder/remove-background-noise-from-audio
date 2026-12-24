@@ -221,6 +221,17 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
               </Section>
             );
           }
+          if (section.list?.length) {
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                <ul className="legal-list">
+                  {section.list.map((entry, index) => (
+                    <li key={index}>{entry}</li>
+                  ))}
+                </ul>
+              </Section>
+            );
+          }
           return (
             <Closing
               key={section.id}
