@@ -709,7 +709,7 @@ p, li {
 }
 .ss-faq-answer {
   color: var(--text-muted);
-  max-width: 72ch;
+  max-width: 64ch;
 }
 .ss-closing-action {
   display: flex;
@@ -721,12 +721,17 @@ p, li {
 
 /* Post-launch rhythm fixes: one reading measure (~45-90 chars/line), one gap
    between same-level sections, and no orphaned last item in a two-column list. */
-:root { --ss-measure: 72ch; }
-.ss-section:not(.ss-band) + .ss-section.ss-closing { padding-block-start: 0; }
+:root { --ss-measure: 64ch; }
+/* One gap between any two adjacent sections, from the one spacing token:
+   a section that follows another never adds its own top padding on top of
+   the previous one's bottom padding (frame.css collapses only non-band
+   pairs; this covers band pairs too, e.g. before the closing band). */
+.ss-section + .ss-section { padding-block-start: 0; }
 @container (min-width: 36rem) {
   .ss-points[data-columns="2"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ss-points[data-columns="3"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* At three real columns a three-item list fills its one row; undo the span. */
 @container (min-width: 56rem) {
   .ss-points[data-columns="3"] > :last-child:nth-child(odd) { grid-column: auto; }
 }

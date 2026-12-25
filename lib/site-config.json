@@ -1056,8 +1056,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+    "/fonts/fonts.css"
   ],
   "ogImage": "/images/podcaster-session.png",
   "brandLogo": "/brand/logo.svg",
