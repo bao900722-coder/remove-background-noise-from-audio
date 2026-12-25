@@ -719,6 +719,18 @@ p, li {
   padding: 40px 0 8px;
 }
 
+/* Post-launch rhythm fixes: one reading measure (~45-90 chars/line), one gap
+   between same-level sections, and no orphaned last item in a two-column list. */
+:root { --ss-measure: 72ch; }
+.ss-section:not(.ss-band) + .ss-section.ss-closing { padding-block-start: 0; }
+@container (min-width: 36rem) {
+  .ss-points[data-columns="2"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .ss-points[data-columns="3"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@container (min-width: 56rem) {
+  .ss-points[data-columns="3"] > :last-child:nth-child(odd) { grid-column: auto; }
+}
+
 /* ── phone ─────────────────────────────────────────────────────────────── */
 @media (max-width: 760px) {
   .tracks {
