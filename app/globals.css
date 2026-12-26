@@ -408,6 +408,17 @@ input[type="range"]::-moz-range-thumb {
 .bench-sample-row .sample-btn {
   margin-top: 0;
 }
+.demo-chip {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 3px 10px;
+  flex: none;
+}
 .file-chip {
   display: flex;
   align-items: center;
@@ -737,6 +748,9 @@ p, li {
    the previous one's bottom padding (frame.css collapses only non-band
    pairs; this covers band pairs too, e.g. before the closing band). */
 .ss-section + .ss-section:not(.ss-band) { padding-block-start: 0; }
+/* Post-launch: a closing band's heading must not sit flush against the band's
+   background edge — keep the band's own room above its heading. */
+.ss-closing { padding-block-start: var(--ss-section); }
 @container (min-width: 36rem) {
   .ss-points[data-columns="2"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ss-points[data-columns="3"] > :last-child:nth-child(odd) { grid-column: 1 / -1; }

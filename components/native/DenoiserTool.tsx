@@ -33,6 +33,7 @@ type WorkerMessage = {
   elapsedMs?: number;
   samples?: ArrayBuffer;
   peaksAfter?: ArrayBuffer;
+  noiseDb?: number;
   message?: string;
 };
 
@@ -41,6 +42,11 @@ function rmsOf(values: Float32Array): number {
   for (let i = 0; i < values.length; i += 1) sum += values[i] * values[i];
   return Math.sqrt(sum / (values.length || 1));
 }
+
+/** The dB number shown in the result comes from the worker (see
+ *  public/workers/denoise-worker.js): it holds the input samples — the page
+ *  receives them back only as a transferred buffer — and measures the noise
+ *  floor (10th-percentile frame RMS) of input and output. */
 
 /** One waveform drawn from the tool's own peak buckets; the playhead rides on --playhead. */
 function drawPeaks(canvas: HTMLCanvasElement, peaks: Float32Array, varName: string) {
@@ -239,9 +245,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
         }
         const after = new Float32Array(msg.samples);
         const peaksAfter = new Float32Array(msg.peaksAfter);
-        let db = 20 * Math.log10(run.rmsBefore / Math.max(rmsOf(after), 1e-9));
-        if (!Number.isFinite(db) || db < 0) db = 0;
-        db = Math.min(db, 60);
+        const db = typeof msg.noiseDb === "number" && Number.isFinite(msg.noiseDb) ? msg.noiseDb : 0;
         setWork({ stage: "write", percent: 100, elapsedMs: msg.elapsedMs ?? 0 });
         requestAnimationFrame(() => {
           const blob = encodeWav16(after, TARGET_RATE);
@@ -490,6 +494,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
 
         {!fileMeta && !working ? (
           <div className="bench-sample-row" data-shipsite-demo="">
+            <span className="demo-chip" aria-hidden="true">Demo</span>
             <button
               type="button"
               className="sample-btn"
