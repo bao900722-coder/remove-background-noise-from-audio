@@ -49,6 +49,24 @@ self.onmessage = async (event) => {
     if (frames < 1) throw new Error("too_short");
     const produced = frames * frameSize;
 
+    // Noise-floor measure, in dB: frame RMS over 100 ms frames, 10th percentile
+    // — the level a steady noise sits at. Loudness-preserving denoisers leave
+    // the overall RMS untouched; the floor is what actually moves.
+    const floorRms = (from) => {
+      const win = 4800;
+      const dbs = [];
+      for (let i = 0; i + win <= from.length; i += win) {
+        let sum = 0;
+        for (let j = i; j < i + win; j++) sum += from[j] * from[j];
+        const r = Math.sqrt(sum / win);
+        if (r > 1e-7) dbs.push(20 * Math.log10(r));
+      }
+      if (!dbs.length) return -Infinity;
+      dbs.sort((a, b) => a - b);
+      return dbs[Math.min(dbs.length - 1, Math.floor(dbs.length * 0.1))];
+    };
+    const inFloor = floorRms(samples);
+
     const bytesPerFrame = frameSize * 4;
     const inPtr = M._malloc(bytesPerFrame);
     const outPtr = M._malloc(bytesPerFrame);
@@ -59,6 +77,7 @@ self.onmessage = async (event) => {
       const heapIn = inPtr >> 2;
       const heapOut = outPtr >> 2;
       const out = new Float32Array(produced);
+      const noiseDb = Math.min(60, Math.max(0, inFloor - floorRms(out)));
 
       // Fixed-length peak summary for the waveform drawing: max |sample| per bucket.
       const buckets = 1440;
@@ -115,6 +134,7 @@ self.onmessage = async (event) => {
           type: "done",
           jobId,
           samples: out.buffer,
+          noiseDb,
           peaksAfter: peaks.buffer,
           frames,
           frameSize,
