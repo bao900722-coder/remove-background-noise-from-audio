@@ -490,6 +490,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
 
         {!fileMeta && !working ? (
           <div className="bench-sample-row" data-shipsite-demo="">
+            <span className="demo-chip" aria-hidden="true">Demo</span>
             <button
               type="button"
               className="sample-btn"
