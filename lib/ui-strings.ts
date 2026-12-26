@@ -84,6 +84,7 @@ const primary = {
   errorModel: "The noise model could not be loaded. Check your connection and try again.",
   sampleLabel: "No file handy? Try a noisy sample",
   sampleBusy: "Making the sample…",
+  sampleHint: "Demo only: this built-in noisy recording is not your file. It runs here on its own and the cleaned result appears below.",
   errorSample: "The sample could not be made in this browser. Check your connection and try again, or choose your own file.",
   errorUnknown: "Cleaning failed. Try again with the same file.",
 
