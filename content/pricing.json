@@ -2,7 +2,7 @@
   "title": "Background Noise Remover Pricing — Remove Background Noise From Audio",
   "description": "Plans for cleaning voice recordings: free on-device noise removal with full WAV export, cloud speed from $9.99 a month, or a one-time 3-hour pack.",
   "h1": "Pricing: plans for clean voice recordings",
-  "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure, and subscriptions can be cancelled any time.",
+  "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure, and subscriptions can be cancelled any time.\n\nWhen is cloud cleaning worth paying for? On-device cleaning runs on your own CPU, so a one-hour interview can take roughly as long as the recording itself, and an old laptop can take several times longer. The cloud lane sends the file to a dedicated denoising model on server GPUs and hands the cleaned file back in seconds, which matters when you have a batch of episodes due tonight, a file longer than your machine can process comfortably, or a video whose audio track your browser cannot lift on its own. If you clean one short recording now and then, the free tier already does the whole job — the plans exist for the days your clock is the bottleneck.",
   "ctas": [
     {
       "label": "Remove the noise from a recording — free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Six ways to pay for the same job: use the tool free on your device, subscribe for cloud speed, or buy cloud minutes once.",
+      "body": "Six ways to pay for the same job: use the tool free on your device, subscribe for cloud speed, or buy cloud minutes once.\n\nEvery tier cleans with the same noise model family — the difference is where the work runs and how much of it your plan can queue. The free tier is not a demo: it is the complete on-device pipeline with full WAV export, capped only by your own machine's patience. Creator buys cloud speed for people who publish on a schedule, Studio adds batch size, longer files and video audio tracks for producers who juggle many recordings a week, and the one-time pack covers a project that spikes without putting a subscription on your card. Pick by how often the wait hurts, not by how much you clean — on-device cleaning never runs out on any tier.",
       "items": [
         {
           "title": "Free — try the tool, clean the odd recording",
@@ -57,7 +57,7 @@
     {
       "id": "comparison",
       "title": "What differs between the plans",
-      "body": "One row per plan; the columns are where the money actually changes the job.",
+      "body": "One row per plan; the columns are where the money actually changes the job. Read it as a decision table: if your files fit the Free row, the free tool is the whole product for you; move right only when a column is the thing costing you time today. Every number below is the plan's real limit — nothing is trial-gated, watermarked or export-locked, and the on-device lane on every paid row is exactly the free tool, kept intact.",
       "table": {
         "caption": "Plan limits at a glance",
         "columns": [
@@ -142,7 +142,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "What people ask about paying: what a cloud minute buys, what happens when it runs out, and how to cancel.",
+      "body": "What people ask about paying: what a cloud minute buys, what happens when it runs out, and how to cancel. The table first, then the questions below — if your question is not here, the [contact form](/contact/) reaches a human.",
       "table": {
         "caption": "When the cloud allowance runs out",
         "columns": [
@@ -182,7 +182,7 @@
     {
       "id": "cta",
       "title": "Try it before you decide",
-      "body": "The free tool needs no plan, no account and no upload — use it first and see the result. [Denoise a recording now.](/)"
+      "body": "The free tool needs no plan, no account and no upload — use it first and see the result. If the result is good but the wait is what hurts, that is exactly the moment a plan with cloud minutes earns its price; if the wait never hurts, keep the free tier and spend nothing. [Denoise a recording now.](/)"
     }
   ],
   "faq": [
@@ -209,10 +209,34 @@
     {
       "question": "How do these prices compare with other tools?",
       "answer": "cleanaudio.io's PRO plan is $16.99 a month after a 30-second free preview ([its pricing page](https://cleanaudio.io/pricing), as of 19 Dec 2026), and cut.audio's Pro plan lifts daily export caps, with its price shown only at checkout ([its pricing page](https://cut.audio/pricing), as of 19 Dec 2026). Creator here is priced under the first, and the free tool here is complete rather than capped."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
+    },
+    {
+      "question": "Does the free tier really keep my files on my device?",
+      "answer": "Yes. The free tier runs the entire denoising pipeline in your browser using your machine's own processor — the audio never leaves your computer, and there is no account, no upload step and no server storage involved at all. You can confirm it yourself: disconnect from the network after the page has loaded and the free tool still cleans files normally. Cloud minutes are only spent when you explicitly choose the cloud lane, which the interface clearly labels as a separate action."
+    },
+    {
+      "question": "What is the difference between a subscription and the one-time 3-hour pack?",
+      "answer": "A subscription (Creator or Studio) renews monthly or yearly and includes a fresh allowance of cloud minutes every cycle, plus whatever the tier adds — batch size, longer files, video audio tracks, priority queue. It fits a steady routine, like a podcast published weekly. The one-time pack is a single purchase of 180 cloud minutes with no renewal and no recurring charge: it fits a project that spikes — a season of back-catalogue recordings to clean once — without putting a subscription on your card. If the project outgrows the pack, a subscription or another pack can be bought; the two do not conflict."
+    },
+    {
+      "question": "How does yearly billing work out?",
+      "answer": "Creator is $9.99 per month, or $99.99 billed once a year — the yearly price works out to about $8.33 a month, saving roughly $20 (about two months) over twelve monthly payments. Studio is $19.99 per month, or $199.99 billed once a year — about $16.67 a month, saving roughly $40 over the year. The allowance and features of the tier are identical on both cycles; only the billing rhythm and the effective monthly rate change. Yearly plans are billed in advance for the full year and, like monthly plans, can be cancelled any time — access stays active until the period you have already paid for ends."
+        },
+        {
+          "question": "What file types does cloud cleaning accept?",
+          "answer": "The cloud lane accepts the same audio formats the on-device tool does — MP3, WAV, M4A, FLAC and OGG — plus the audio track of video files (MP4, MOV and WebM) where the tier allows it, which is a Studio capability. The practical difference from the free lane is size and length, not format: paid rows lift the per-file minute and megabyte limits the free tier applies, so a long interview recording or a full video's audio track can go through in one job instead of being split by hand."
+        },
+        {
+          "question": "Which plan should I start with?",
+          "answer": "Start with the free tool — it is the complete on-device product and it costs nothing. Then watch where the friction actually appears. If a single recording a day cleans slowly on your machine, Creator's cloud minutes turn that wait into seconds. If you regularly queue several long files, or work with video audio tracks, Studio is the row built for that. If the need is a one-off burst — cleaning a whole back catalogue once — the 3-hour pack is the cheaper answer and you simply do not renew. Nothing is lost by starting free: every paid tier includes the same on-device tool you already used."
+        },
+        {
+          "question": "Is there any difference between how the free and paid versions clean audio?",
+          "answer": "The noise-reduction engine family is the same across every tier — paid plans do not unlock a secret better-sounding model. What paying changes is where the work runs and how much of it your plan can queue: the cloud lane runs on server GPUs, which is why it returns in seconds where on-device processing takes your machine's time, and paid tiers lift the file length, batch and video limits. Quality per minute of audio is the same product; speed and volume are what the plans sell."
+        }
+      ],
+    "schema": {
+      "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Product",
