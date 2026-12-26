@@ -485,21 +485,25 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
                 <span>{(fileMeta.size / 1048576).toFixed(1)} MB</span>
               </p>
             ) : null}
-            {!fileMeta && !working ? (
-              <button
-                type="button"
-                className="sample-btn"
-                data-shipsite-sample=""
-                disabled={sampleBusy}
-                onClick={() => {
-                  void loadSample();
-                }}
-              >
-                {sampleBusy ? t.sampleBusy : t.sampleLabel}
-              </button>
-            ) : null}
           </div>
         </Dropzone>
+
+        {!fileMeta && !working ? (
+          <div className="bench-sample-row" data-shipsite-demo="">
+            <button
+              type="button"
+              className="sample-btn"
+              data-shipsite-sample=""
+              disabled={sampleBusy}
+              onClick={() => {
+                void loadSample();
+              }}
+            >
+              {sampleBusy ? t.sampleBusy : t.sampleLabel}
+            </button>
+            <p className="hint">{t.sampleHint}</p>
+          </div>
+        ) : null}
       </div>
 
       <div className="ss-tool-body">

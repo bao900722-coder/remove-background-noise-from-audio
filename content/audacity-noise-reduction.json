@@ -223,7 +223,7 @@
     },
     {
       "question": "The noise profile didn't capture the noise properly — what do I check?",
-      "answer": "Two things, in this order. First the sample: capture the profile from a longer, steadier stretch of noise-only audio — a pause before you start talking, not a second between words — with no clicks or breaths in it, because a profile from a busy or too-short sample misses the noise it is meant to describe. If the sample is clean and the noise survives, the noise itself is the problem: a profile is a snapshot of one moment, so a fan that changes speed is only partly described by it. Apply a gentler first pass, capture a second profile from the middle of the treated track, and run a light second pass — two profiles aimed at two states of the noise do what one cannot."
+      "answer": "Two things, in this order.\n\nFirst the sample: capture the profile from a longer, steadier stretch of noise-only audio — a pause before you start talking, not a second between words — with no clicks or breaths in it, because a profile from a busy or too-short sample misses the noise it is meant to describe.\n\nIf the sample is clean and the noise survives, the noise itself is the problem: a profile is a snapshot of one moment, so a fan that changes speed is only partly described by it. Apply a gentler first pass, capture a second profile from the middle of the treated track, and run a light second pass — two profiles aimed at two states of the noise do what one cannot."
     },
     {
       "question": "Can I clean the audio of a video file in Audacity?",
