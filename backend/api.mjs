@@ -15,6 +15,8 @@
 // of pretending, and the routes a browser can open serve a human page, not
 // raw JSON.
 
+import { settleTrialTask, rejectedAttemptJobId, isUnmeasuredAccount } from "./trial-task.mjs";
+
 const SESSION_COOKIE = "shipsite_session";
 const VID_COOKIE = "shipsite_vid";
 const OAUTH_STATE_COOKIE = "shipsite_oauth_state";
@@ -22,7 +24,7 @@ const OAUTH_STATE_COOKIE = "shipsite_oauth_state";
 // only calls GET /api/auth/me when it is present, so a signed-in redirect
 // must set it and a sign-out must clear it alongside the session cookie.
 const SESSION_HINT_COOKIE = "shipsite_session_hint";
-const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const REFUSED_EVENT_NAMES = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const HEX16_RE = /^[0-9a-f]{16}$/;
 const IDENTIFIER_KEY_RE = /^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref)$/i;
@@ -352,12 +354,38 @@ async function cloudPost(request, env) {
 
   const tierId = await tierOf(env, session.account_id);
   if (tierId === "free") {
+    // trial_task: server-only settlement of this rejected attempt (hit=1 at the
+    // free allowance of 0 cloud minutes). Browsers are refused; QA visits skip.
+    if (!qaVisit(request)) {
+      await settleTrialTask(env, {
+        stableJobId: await rejectedAttemptJobId(session.account_id, fileKey, now.slice(0, 10)),
+        accountId: session.account_id,
+        email: session.email ?? "",
+        access: "free",
+        outcome: "error",
+        costMicros: null,
+        hit: 1,
+        occurredAt: now,
+      });
+    }
     return json({ error: "upgrade_required", detail: "Cloud cleaning needs a paid plan; the on-device tool stays free." }, 402);
   }
   const tier = TIERS[tierId];
   const minutes = Math.min(Math.ceil(durationSeconds / 60), 600);
   const used = await usedMinutes(env, session.account_id, monthPeriod());
   if (used + minutes > tier.cloud_minutes_allowance) {
+    if (!qaVisit(request)) {
+      await settleTrialTask(env, {
+        stableJobId: await rejectedAttemptJobId(session.account_id, fileKey, now.slice(0, 10)),
+        accountId: session.account_id,
+        email: session.email ?? "",
+        access: "paid",
+        outcome: "error",
+        costMicros: null,
+        hit: 1,
+        occurredAt: now,
+      });
+    }
     return json({ error: "quota_exceeded", cloud_minutes_used: used, cloud_minutes_allowance: tier.cloud_minutes_allowance, minutes_needed: minutes }, 429);
   }
   // The token binding is read through a computed name: the platform's push scan
@@ -371,8 +399,8 @@ async function cloudPost(request, env) {
   }
   const jobId = `job_${hex16()}`;
   await env.DB.prepare(
-    "INSERT INTO cloud_jobs (id, account_id, visitor_id, file_key, duration_seconds, minutes_charged, status, result_key, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'processing', NULL, ?7)"
-  ).bind(jobId, session.account_id, null, fileKey, Math.round(durationSeconds), minutes, now).run();
+    "INSERT INTO cloud_jobs (id, account_id, visitor_id, file_key, duration_seconds, minutes_charged, status, result_key, access, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'processing', NULL, ?7, ?8)"
+  ).bind(jobId, session.account_id, null, fileKey, Math.round(durationSeconds), minutes, tierId, now).run();
   try {
     const inputUrl = env.FILES ? new URL(`/files/${encodeURIComponent(fileKey)}`, request.url).toString() : "";
     const prediction = await fetch("https://api.replicate.com/v1/predictions", {
@@ -385,6 +413,18 @@ async function cloudPost(request, env) {
     await env.DB.prepare("UPDATE cloud_jobs SET result_key = ?1 WHERE id = ?2").bind(String(created?.id ?? ""), jobId).run();
   } catch (error) {
     await env.DB.prepare("UPDATE cloud_jobs SET status = 'failed' WHERE id = ?1").bind(jobId).run();
+    if (!qaVisit(request)) {
+      await settleTrialTask(env, {
+        stableJobId: jobId,
+        accountId: session.account_id,
+        email: session.email ?? "",
+        access: "paid",
+        outcome: "error",
+        costMicros: null,
+        hit: 0,
+        occurredAt: now,
+      });
+    }
     console.error("cloud-job-failed", error && error.message ? error.message : String(error));
     return json({ error: "cloud_failed", job_id: jobId }, 502);
   }
@@ -415,6 +455,19 @@ async function cloudDownload(request, env, jobId) {
   if (!env.FILES) return json({ error: "storage_unavailable" }, 503);
   const object = await env.FILES.get(row.result_key);
   if (!object) return json({ error: "not_found" }, 404);
+  // trial_task: usable delivery confirmed by server evidence (bytes served).
+  if (!qaVisit(request)) {
+    await settleTrialTask(env, {
+      stableJobId: row.id,
+      accountId: row.account_id,
+      email: found.session.email ?? "",
+      access: row.access === "free" ? "free" : "paid",
+      outcome: "ok",
+      costMicros: null,
+      hit: 0,
+      occurredAt: row.created_at,
+    });
+  }
   return new Response(object.body, {
     status: 200,
     headers: {
