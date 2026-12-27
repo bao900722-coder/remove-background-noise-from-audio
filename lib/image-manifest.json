@@ -1,1 +1,18 @@
-{}
+{
+  "/images/podcaster-session.png": {
+    "width": 731,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/podcaster-session.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/podcaster-session.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}
