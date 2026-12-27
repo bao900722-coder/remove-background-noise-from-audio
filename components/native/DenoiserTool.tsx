@@ -203,6 +203,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
   const [sampleRun, setSampleRun] = useState(false);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [peaksBefore, setPeaksBefore] = useState<Float32Array | null>(null);
+  const [strength, setStrength] = useState(1);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const fileRef = useRef<File | null>(null);
@@ -303,7 +304,7 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
       setWork({ stage: "model", percent: 0, elapsedMs: 0 });
       const job = (jobIdRef.current += 1);
       const buffer = decoded.samples.buffer;
-      workerRef.current?.postMessage({ type: "denoise", jobId: job, samples: buffer }, [buffer]);
+      workerRef.current?.postMessage({ type: "denoise", jobId: job, strength, samples: buffer }, [buffer]);
     } catch (error) {
       const code = (error as { code?: string }).code;
       if (code === "too_large") fail(t.errorTooLarge, "too_large");
@@ -439,8 +440,8 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
   return (
     <section
       className="bench"
-      data-capability="on-device-denoiser"
-      data-operation="tool-spec"
+      data-capability="denoise-audio"
+      data-operation="remove-noise"
       data-backend="wasm"
       data-state={phase}
       data-error={phase === "error" ? failure?.code : undefined}
@@ -499,6 +500,8 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
               type="button"
               className="sample-btn"
               data-shipsite-sample=""
+              data-shipsite-example=""
+              data-shipsite-example-credit="denoise-audio"
               disabled={sampleBusy}
               onClick={() => {
                 void loadSample();
@@ -509,22 +512,36 @@ export function DenoiserTool({ t }: { t: UiStrings }) {
             <p className="hint">{t.sampleHint}</p>
           </div>
         ) : null}
-      </div>
 
-      <div className="ss-tool-body">
+        <div className="ss-tool-body">
         <div className="capability-actions ss-tool-part">
-          {fileMeta ? (
-            <PrimaryAction
-              className="bench-primary"
-              data-tool-primary=""
-              aria-disabled={working ? "true" : undefined}
-              aria-busy={working ? "true" : undefined}
-              hint={failure ? failure.text : undefined}
-              onClick={onPrimary}
-            >
-              {primaryLabel}
-            </PrimaryAction>
-          ) : null}
+          <div className="strength-row" data-tool-input="ns">
+            <label className="strength-label" htmlFor="bench-strength">{t.strengthLabel}</label>
+            <input
+              id="bench-strength"
+              className="strength-slider"
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={strength}
+              onChange={(event) => setStrength(Number(event.target.value))}
+              aria-valuetext={`${Math.round(strength * 100)}%`}
+            />
+            <output className="strength-value" htmlFor="bench-strength">{Math.round(strength * 100)}%</output>
+            <p className="hint strength-hint">{t.strengthHelp}</p>
+          </div>
+          </div>
+          <PrimaryAction
+            className="bench-primary"
+            data-tool-primary=""
+            aria-disabled={!fileMeta || working ? "true" : undefined}
+            aria-busy={working ? "true" : undefined}
+            hint={failure ? failure.text : undefined}
+            onClick={onPrimary}
+          >
+            {primaryLabel}
+          </PrimaryAction>
           <p className="hint">{t.privacyLine}</p>
           <p className="hint model">{t.modelNote}</p>
         </div>

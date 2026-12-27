@@ -73,11 +73,12 @@ self.onmessage = async (event) => {
     if (!inPtr || !outPtr) throw new Error("alloc_failed");
 
     try {
+      const strength = Math.min(1, Math.max(0, typeof msg.strength === "number" ? msg.strength : 1));
+      const dry = 1 - strength;
       const heap = M.HEAPF32;
       const heapIn = inPtr >> 2;
       const heapOut = outPtr >> 2;
       const out = new Float32Array(produced);
-      const noiseDb = Math.min(60, Math.max(0, inFloor - floorRms(out)));
 
       // Fixed-length peak summary for the waveform drawing: max |sample| per bucket.
       const buckets = 1440;
@@ -98,6 +99,11 @@ self.onmessage = async (event) => {
         const prob = M._rnnoise_process_frame(statePtr, outPtr, inPtr);
         out.set(heap.subarray(heapOut, heapOut + frameSize), offset);
         speechSum += prob;
+        if (dry > 0) {
+          for (let i = 0; i < frameSize; i++) {
+            out[offset + i] = samples[offset + i] * dry + out[offset + i] * strength;
+          }
+        }
 
         const framePeak = (function () {
           let peak = 0;
@@ -128,6 +134,9 @@ self.onmessage = async (event) => {
           await tick();
         }
       }
+
+      // Noise removed, in dB, measured after the loop so the output is filled:
+      const noiseDb = Math.min(60, Math.max(0, inFloor - floorRms(out)));
 
       postMessage(
         {

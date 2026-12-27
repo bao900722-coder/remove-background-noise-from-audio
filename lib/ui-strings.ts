@@ -52,6 +52,10 @@ const primary = {
   privacyLine: "Cleaned on your device — nothing leaves your browser.",
   modelNote: "First run downloads the noise model (~0.2 MB).",
 
+  // --- tool: strength slider ---
+  strengthLabel: "Strength",
+  strengthHelp: "Lower keeps more of the original voice; 100% removes the most noise.",
+
   // --- tool: progress stages ---
   stageModel: "Loading the noise model",
   stageRead: "Reading your recording",

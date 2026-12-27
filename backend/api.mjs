@@ -813,7 +813,7 @@ export async function sweepAbandonedCheckouts(env) {
  */
 async function payRecovery(request, env) {
   const session = await readSession(request, env);
-  if (!session) return json({ error: "sign_in_required" }, 401);
+  if (!session) return json({ recovery: null });
   if (!env.DB) return json({ recovery: null });
   // Verify before anything is offered: the sweep confirms against the provider
   // which pending checkouts really expired, so a reminder never rests on a guess.
