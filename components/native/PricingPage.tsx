@@ -153,10 +153,12 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-plans-section">
                 <Plans periods={{ month: t.billingMonthly, year: t.billingAnnual }} defaultPeriod="month">
                   {[[0], [1, 3], [2, 4], [5]].map(indices => {
+                    const items = Array.isArray(section.items) ? section.items : [];
+                    // A group whose card copy is missing or malformed is skipped, never read into.
+                    if (!indices.every((i) => !!items[i] && typeof items[i].title === "string")) return null;
                     const first = indices[0];
                     const yearly = YEARLY_PLANS.has(first);
                     const pair = indices.length > 1;
-                    const items = section.items!;
                     const [name, tag] = splitPlanName(items[first].title ?? "");
                     const group = yearly ? "annual" : "monthly";
                     return (
