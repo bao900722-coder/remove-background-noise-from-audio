@@ -97,6 +97,24 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
   const ctaHref = primary ? resolveHref(primary.href, routes) : "/";
   const terms = [t.planFreeTerms, t.cardTermsMonth, t.cardTermsYear, t.cardTermsMonth, t.cardTermsYear, t.cardTermsPack];
   let faqShown = false;
+  // Each quota sentence renders once per plan: a card whose billing twin repeats a sentence loses the repeat.
+  const featureSeen = new Set<string>();
+  const dedupeFeatures = (features: (string | false | undefined)[]): string[] => {
+    const kept: string[] = [];
+    for (const feature of features) {
+      const text = typeof feature === "string" ? feature.trim() : "";
+      if (text && !featureSeen.has(text)) {
+        featureSeen.add(text);
+        kept.push(text);
+      }
+    }
+    return kept;
+  };
+  // The lead keeps the first paragraph only; the rest moves below the plans so a price is on the first screen.
+  const heroParagraphs = String(content.heroText ?? "").split(/\n{2,}/).filter((paragraph) => paragraph.trim());
+  const whyCloud = heroParagraphs.slice(1);
+  const whyTitle = whyCloud.length ? whyCloud[0].split(/(?<=\?)\s*/)[0] : "";
+  const whyLead = whyCloud.length ? whyCloud[0].slice(whyTitle.length).trim() : "";
 
   return (
     <>
@@ -104,7 +122,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
       <main id="main" className="pricing-page">
         <header className="pricing-head">
           <h1>{content.h1}</h1>
-          <p className="pricing-lead">{inline(String(content.heroText ?? ""))}</p>
+          <p className="pricing-lead">{inline(heroParagraphs[0] ?? "")}</p>
         </header>
         {content.sections.map((section: PageSection) => {
           const table = (section as SectionWithTable).table;
@@ -150,7 +168,8 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
           }
           if (section.items?.length) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-plans-section">
+            <>
+              <Section key={section.id} id={section.id} title={section.title} className="pricing-plans-section">
                 <Plans periods={{ month: t.billingMonthly, year: t.billingAnnual }} defaultPeriod="month">
                   {[[0], [1, 3], [2, 4], [5]].map(indices => {
                     const items = Array.isArray(section.items) ? section.items : [];
@@ -169,7 +188,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                           : first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
                         period={first === 0 ? undefined : first === 5 ? t.priceOnce : t.pricePerMonth}
                         terms={terms[first]}
-                        features={first === 0 ? [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean) : []}
+                        features={first === 0 ? dedupeFeatures([tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)]) : []}
                         featured={first === FEATURED_PLAN || undefined}
                         billing={pair ? (yearly ? "year" : "month") : undefined}
                         action={first === 0 ? undefined : indices.map(i => (
@@ -195,7 +214,7 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                         {first !== 0 && indices.map(i => (
                           <div key={'f' + i} className="minute-features">
                             <ul>
-                              {[splitPlanName(items[i].title ?? "")[1], ...planFeatures(String(items[i].body ?? ""), PLAN_PRICES[i].amount)].filter(Boolean).map((f, j) => (
+                              {dedupeFeatures([splitPlanName(items[i].title ?? "")[1], ...planFeatures(String(items[i].body ?? ""), PLAN_PRICES[i].amount)]).map((f, j) => (
                                 <li key={j}>{f}</li>
                               ))}
                             </ul>
@@ -212,7 +231,18 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
                   {" · "}
                   <a href="/api/pay/restore" data-shipsite-restore-purchase>Restore a purchase</a>
                 </p>
+                {String(section.body ?? "").split(/\n{2,}/).filter(Boolean).map((para, i) => (
+                  <p key={i} className="section-body">{inline(para)}</p>
+                ))}
               </Section>
+              {whyCloud.length > 0 && (
+                <Section key="why-cloud" id="why-cloud" title={whyTitle} lead={whyLead}>
+                  {whyCloud.slice(1).map((para, i) => (
+                    <p key={i} className="section-body">{para}</p>
+                  ))}
+                </Section>
+              )}
+            </>
             );
           }
           if (section.id === "faq" && !faqShown && content.faq?.length) {

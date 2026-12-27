@@ -1,4 +1,4 @@
-import { Closing, HeroTool, Points, Section } from "../Layout";
+import { Closing, HeroTool, inline, Points, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DenoiserTool } from "./DenoiserTool";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -49,7 +49,7 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
               title={section.title}
               aside={section.image ? <SectionFigure image={section.image} /> : undefined}
             >
-              {section.body}
+              {inline(section.body)}
               {section.table ? (
                 <table>
                   {section.table.caption ? <caption>{section.table.caption}</caption> : null}
@@ -64,7 +64,7 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
                     {section.table.rows.map((row, index) => (
                       <tr key={index}>
                         {row.cells.map((cell, cellIndex) => (
-                          <td key={cellIndex}>{cell}</td>
+                          <td key={cellIndex}>{inline(cell)}</td>
                         ))}
                       </tr>
                     ))}
@@ -89,7 +89,7 @@ export function AudacityGuidePage({ content, config, route }: AudacityGuidePageP
                 <div key={entry.question} className="ss-faq-item">
                   <h3>{entry.question}</h3>
                   {String(entry.answer).split(/\n{2,}/).map((para, i) => (
-                    <p key={i} className="section-body">{para}</p>
+                    <p key={i} className="section-body">{inline(para)}</p>
                   ))}
                 </div>
               ))}
