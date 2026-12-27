@@ -1,34 +1,29 @@
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PlanReminderConsent } from "../PlanReminderConsent";
-import { YearlyCardPrice } from "./YearlyCardPrice";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { resolveHref } from "../../lib/content";
 import type { PageContent, PageSection, Route, SiteConfig } from "../../lib/content";
 
 type PricingPageProps = { content: PageContent; config: SiteConfig; route?: Route };
 type PlanTable = { caption?: string; columns: readonly string[]; rows: readonly { cells: readonly string[] }[] };
-type SectionWithTable = PageSection & { table?: PlanTable };
+type SectionWithTable = PageSection & { table?: PlanTable; lastCheckedAt?: string };
 
-/** The pricing contract's price for each card, in the order the plans section's items carry them. */
-const PLAN_PRICES = [
-  { amount: "$0", kind: "free" },
-  { amount: "$9.99", kind: "month" },
-  { amount: "$8.25", kind: "month" },
-  { amount: "$19.99", kind: "month" },
-  { amount: "$19.99", kind: "month" },
-  { amount: "$12.49", kind: "once" },
-] as const;
-
-/** The monthly Creator plan is the page's recommended tier. */
-const FEATURED_PLAN = 1;
-const YEARLY_PLANS = new Set([2, 4]);
-
-/** The pricing contract's tier id for each card, in the order the plans section's items carry them. */
-const PLAN_TIERS = ["free", "creator", "creator-annual", "studio", "studio-annual", "pack-3h"] as const;
+/** One card on the plans grid: the approved item's words, the contract's price, and its one checkout link. */
+type PlanCardSpec = {
+  name: string;
+  tag?: string;
+  price: string;
+  period?: string;
+  terms: string;
+  features: string[];
+  featured?: boolean;
+  billing?: "month" | "year";
+  tier?: string;
+};
 
 /** The one checkout link a paid plan's card carries: the site's own route, tagged for the funnel. */
-function planCheckout(tierId: string, planName: string) {
+function planCheckout(tierId: string, label: string) {
   return (
     <a
       className="ss-button ss-primary ss-plan-buy"
@@ -37,9 +32,10 @@ function planCheckout(tierId: string, planName: string) {
       data-product={tierId}
       data-shipsite-cta
       data-shipsite-moment="page"
+      data-shipsite-offer={tierId}
       rel="nofollow"
     >
-      {`Get ${planName}`}
+      {label}
     </a>
   );
 }
@@ -49,43 +45,137 @@ function splitPlanName(title: string): [string, string] {
   return cut === -1 ? [title, ""] : [title.slice(0, cut), title.slice(cut + 3)];
 }
 
-/** The plan copy as feature bullets; a lead-in that only restates the card's big price becomes the price. */
-function planFeatures(body: string, amount: string): string[] {
-  const sentences = body.split(/(?<=[.!?])\s+(?=[A-Z"$])/);
-  if (sentences.length > 1 && sentences[0].startsWith(amount) && sentences[0].length <= amount.length + 12) {
-    sentences.shift();
-  }
-  return sentences;
+/** The plan copy as feature bullets: the first sentence's clauses, one per bullet. */
+function planFeatures(body: string): string[] {
+  const firstSentence = body.split(/(?<=[.!?])\s+(?=[A-Z"$])/)[0] ?? body;
+  return firstSentence
+    .split(/,\s+/)
+    .map((clause) => clause.replace(/^and\s+/i, "").trim())
+    .filter(Boolean);
 }
 
-/** The comparison and billing tables share one markup: caption, columns, first cell of each row as its row head. */
-function PlanTableView({ table }: { table: PlanTable }) {
+/** The sentences after the first: the yearly card's terms come from the body's own billing sentence. */
+function bodyAfterFirstSentence(body: string): string {
+  return body.split(/(?<=[.!?])\s+(?=[A-Z"$])/).slice(1).join(" ").trim();
+}
+
+/** The six cards the pricing contract sells, from the approved items' order (Free, Pro, Studio, pack). */
+function planCards(items: PageSection["items"], t: ReturnType<typeof uiStringsFor>): PlanCardSpec[] {
+  if (!items || items.length < 4) return [];
+  const [free, pro, studio, pack] = items;
+  const featuresOf = (item: { body?: string }) => planFeatures(String(item.body ?? ""));
+  const monthly = (item: { title?: string; body?: string }, tier: string): PlanCardSpec => {
+    const [name, tag] = splitPlanName(item.title ?? "");
+    return {
+      name,
+      tag,
+      price: name === "Pro" ? "$9" : "$19",
+      period: t.pricePerMonth,
+      terms: t.cardTermsMonth,
+      features: [...(tag ? [tag] : []), ...featuresOf(item)],
+      featured: true,
+      billing: "month",
+      tier,
+    };
+  };
+  const yearly = (item: { title?: string; body?: string }, tier: string): PlanCardSpec => {
+    const [name] = splitPlanName(item.title ?? "");
+    const rest = bodyAfterFirstSentence(String(item.body ?? ""));
+    return {
+      name,
+      price: name === "Pro" ? "$7.50" : "$15.83",
+      period: t.pricePerMonth,
+      terms: rest || t.cardTermsYear,
+      features: featuresOf(item),
+      featured: true,
+      billing: "year",
+      tier,
+    };
+  };
+  const [packName] = splitPlanName(pack.title ?? "");
+  const [packTag] = [packName];
+  return [
+    {
+      name: splitPlanName(free.title ?? "")[0],
+      price: "$0",
+      terms: t.planFreeTerms,
+      features: featuresOf(free),
+    },
+    monthly(pro, "pro"),
+    yearly(pro, "pro-annual"),
+    monthly(studio, "studio"),
+    yearly(studio, "studio-annual"),
+    {
+      name: packName,
+      price: "$6.99",
+      period: t.priceOnce,
+      terms: t.cardTermsPack,
+      features: [...(packTag ? [] : []), ...featuresOf(pack)],
+      tier: "video-pack-10",
+    },
+  ];
+}
+
+/** The plan cards with the monthly/annual switch: both sets stay in the HTML, the toggle shows the matching one. */
+function PlansCards({ cards, t }: { cards: PlanCardSpec[]; t: ReturnType<typeof uiStringsFor> }) {
   return (
-    <div className="ss-scroll">
-      <table className="ss-table pricing-table">
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>
-            {table.columns.map((column) => (
-              <th scope="col" key={column}>{column}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {table.rows.map((row) => (
-            <tr key={row.cells[0]}>
-              {row.cells.map((cell, cellIndex) =>
-                cellIndex === 0 ? (
-                  <th scope="row" key={cellIndex}>{cell}</th>
-                ) : (
-                  <td key={cellIndex}>{cell}</td>
-                ),
-              )}
+    <Plans periods={{ month: t.billingMonthly, year: t.billingAnnual }}>
+      {cards.map((card) => (
+        <PlanCard
+          key={card.tier ?? card.name}
+          name={card.name}
+          price={card.price}
+          period={card.period}
+          terms={card.terms}
+          features={card.features}
+          featured={card.featured}
+          billing={card.billing}
+          action={
+            card.tier
+              ? planCheckout(card.tier, card.tier.endsWith("pack") ? t.checkoutPack : t.checkoutCta.replace("{plan}", card.name))
+              : <a className="ss-button ss-secondary ss-plan-buy" href="/">{t.checkoutCta.replace("{plan}", t.planFreeName)}</a>
+          }
+        />
+      ))}
+    </Plans>
+  );
+}
+
+/** The comparison table shares one markup: caption, columns, first cell of each row as its row head. */
+function PlanTableView({ table, lastCheckedAt }: { table: PlanTable; lastCheckedAt?: string }) {
+  return (
+    <>
+      <div className="ss-scroll">
+        <table className="ss-table pricing-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th scope="col" key={column}>{column}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {table.rows.map((row) => (
+              <tr key={row.cells[0]}>
+                {row.cells.map((cell, cellIndex) =>
+                  cellIndex === 0 ? (
+                    <th scope="row" key={cellIndex}>{cell}</th>
+                  ) : (
+                    <td key={cellIndex}>{cell}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {lastCheckedAt ? (
+        <p className="ss-table-note">
+          Checked <time dateTime={lastCheckedAt}>{lastCheckedAt}</time> against the billing contract.
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -94,8 +184,8 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
   const t = uiStringsFor(config.language || "en");
   const routes = Array.isArray(config.routes) ? config.routes : [];
   const primary = content.ctas?.[0];
+  const second = content.ctas?.[1];
   const ctaHref = primary ? resolveHref(primary.href, routes) : "/";
-  const terms = [t.planFreeTerms, t.cardTermsMonth, t.cardTermsYear, t.cardTermsMonth, t.cardTermsYear, t.cardTermsPack];
   let faqShown = false;
 
   return (
@@ -105,106 +195,46 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
         <header className="pricing-head">
           <h1>{content.h1}</h1>
           <p className="pricing-lead">{inline(String(content.heroText ?? ""))}</p>
+          <div className="pricing-head-actions">
+            {primary ? (
+              <a className="ss-button ss-primary" href={ctaHref}>{primary.label}</a>
+            ) : null}
+            {second ? (
+              second.href?.startsWith("/api/pay/checkout") ? (
+                planCheckout("pro", second.label)
+              ) : (
+                <a className="ss-button ss-secondary" href={resolveHref(second.href, routes)}>{second.label}</a>
+              )
+            ) : null}
+          </div>
         </header>
         {content.sections.map((section: PageSection) => {
           const table = (section as SectionWithTable).table;
-          if (section.id === "faq" && table && !faqShown && content.faq?.length) {
+          const cards = section.items?.length ? planCards(section.items, t) : [];
+          if (table && !faqShown && content.faq?.length) {
             faqShown = true;
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-faq">
-                <PlanTableView table={table} />
+                {cards.length ? <PlansCards cards={cards} t={t} /> : null}
+                <PlanTableView table={table} lastCheckedAt={(section as SectionWithTable).lastCheckedAt} />
                 <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
               </Section>
             );
           }
           if (table) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-compare">
-                <div className="ss-scroll">
-                  <table className="ss-table pricing-table">
-                    {table.caption ? <caption>{table.caption}</caption> : null}
-                    <thead>
-                      <tr>
-                        {table.columns.map((column) => (
-                          <th scope="col" key={column}>{column}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {table.rows.map((row) => (
-                        <tr key={row.cells[0]}>
-                          {row.cells.map((cell, cellIndex) =>
-                            cellIndex === 0 ? (
-                              <th scope="row" key={cellIndex}>{cell}</th>
-                            ) : (
-                              <td key={cellIndex}>{cell}</td>
-                            ),
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body} className={cards.length ? "pricing-plans-section" : "pricing-compare"}>
+                {cards.length ? <PlansCards cards={cards} t={t} /> : null}
+                <PlanTableView table={table} lastCheckedAt={(section as SectionWithTable).lastCheckedAt} />
               </Section>
             );
           }
-          if (section.items?.length) {
+          if (cards.length) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body} className="pricing-plans-section">
-                <Plans periods={{ month: t.billingMonthly, year: t.billingAnnual }} defaultPeriod="month">
-                  {[[0], [1, 3], [2, 4], [5]].map(indices => {
-                    const first = indices[0];
-                    const yearly = YEARLY_PLANS.has(first);
-                    const pair = indices.length > 1;
-                    const items = section.items!;
-                    const [name, tag] = splitPlanName(items[first].title ?? "");
-                    const group = yearly ? "annual" : "monthly";
-                    return (
-                      <PlanCard key={first}
-                        name={pair ? (yearly ? t.billingAnnual : t.billingMonthly) : name}
-                        price={yearly
-                          ? <YearlyCardPrice options={indices.map((i) => ({ tier: PLAN_TIERS[i], amount: PLAN_PRICES[i].amount }))} />
-                          : first === 0 ? PLAN_PRICES[0].amount : PLAN_PRICES[first].amount}
-                        period={first === 0 ? undefined : first === 5 ? t.priceOnce : t.pricePerMonth}
-                        terms={terms[first]}
-                        features={first === 0 ? [tag, ...planFeatures(String(items[first].body ?? ""), PLAN_PRICES[first].amount)].filter(Boolean) : []}
-                        featured={first === FEATURED_PLAN || undefined}
-                        billing={pair ? (yearly ? "year" : "month") : undefined}
-                        action={first === 0 ? undefined : indices.map(i => (
-                          <div key={i} className="minute-buy">{planCheckout(PLAN_TIERS[i], splitPlanName(items[i].title ?? "")[0])}</div>
-                        ))}
-                      >
-                        {first !== 0 && indices.map(i => {
-                          const [title, subtitle] = splitPlanName(items[i].title ?? "");
-                          const minutes = i === 3 || i === 4 ? 400 : 180;
-                          const amount = PLAN_PRICES[i].amount;
-                          const cost = yearly ? (i === 2 ? 99 : 199) : Number(amount.slice(1));
-                          return (
-                            <label key={i} className="minute-option" data-shipsite-plan-option="" data-product={PLAN_TIERS[i]}>
-                              <input type="radio" name={pair ? group : "pack"} value={PLAN_TIERS[i]} defaultChecked={i === (pair && yearly ? indices[indices.length - 1] : first)} />
-                              <strong> {pair ? title : amount + " " + t.priceOnce}</strong>
-                              {i === FEATURED_PLAN && <span className="ss-plan-flag"> {t.recommended}</span>}
-                              <br />{minutes} cloud audio minutes{pair ? " / month" : ""}
-                              {pair && <><br /><strong>{amount}{t.pricePerMonth}</strong>{yearly && ` ($${cost}/year)`}</>}
-                              <br />≈ ${(cost / minutes / (yearly ? 12 : 1)).toFixed(3)} per minute
-                            </label>
-                          );
-                        })}
-                        {first !== 0 && indices.map(i => (
-                          <div key={'f' + i} className="minute-features">
-                            <ul>
-                              {[splitPlanName(items[i].title ?? "")[1], ...planFeatures(String(items[i].body ?? ""), PLAN_PRICES[i].amount)].filter(Boolean).map((f, j) => (
-                                <li key={j}>{f}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </PlanCard>
-                    );
-                  })}
-                </Plans>
+                <PlansCards cards={cards} t={t} />
                 <PlanReminderConsent />
-                <p className="ss-plan-terms">
+                <p className="ss-plan-portal">
                   Subscriptions are managed and cancelled from the billing portal:{" "}
                   <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a>
                   {" · "}
@@ -221,12 +251,15 @@ export function PricingPage({ content, config, route }: PricingPageProps) {
               </Section>
             );
           }
+          if (section.items && !section.items.length) {
+            return null;
+          }
           if (section.list?.length) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
                 <ul className="legal-list">
                   {section.list.map((entry, index) => (
-                    <li key={index}>{entry}</li>
+                    <li key={index}>{inline(entry)}</li>
                   ))}
                 </ul>
               </Section>

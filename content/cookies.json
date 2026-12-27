@@ -1,25 +1,48 @@
 {
-  "title": "Cookie Policy — Remove Background Noise From Audio",
-  "description": "Cookie Policy for Remove Background Noise From Audio: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Remove Background Noise From Audio. Practices change only after this page is updated.",
+  "title": "Cookie Policy",
+  "description": "Which cookies and local storage Remove Background Noise From Audio uses, and how to control them.",
+  "h1": "Cookie policy",
+  "heroText": "This site uses as few cookies as it can: the free tools need none. Signed-in accounts and checkout use a small set of essential cookies and local storage entries, described below.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "essential",
+      "title": "Essential cookies and local storage",
+      "body": "A session cookie keeps you signed in if you have an account. Your saved plan and tool preferences live in your browser's local storage on your own device, never on our servers. These are required for the features to work and cannot be switched off without breaking them."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Checkout runs on Stripe, which sets its own cookies during payment for fraud prevention. We never see your card details. Stripe's own privacy policy covers what it collects."
+    },
+    {
+      "id": "no-ads",
+      "title": "No advertising cookies",
+      "body": "We run no advertising cookies and no third-party tracking pixels. If that ever changes, this page and your consent settings will say so first."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "You can clear cookies and local storage in your browser settings at any time; the free tools keep working without them. Questions go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-14"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Cookie policy",
+        "author": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
   }
 }

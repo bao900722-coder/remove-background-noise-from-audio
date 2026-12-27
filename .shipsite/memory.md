@@ -33,4 +33,4 @@ _(none yet)_
 - 2026-12-14 · 本站设计阶段 render_draft 无法出图：站长 Cloudflare 浏览器当日额度耗尽（owner_browser_unavailable:daily_allowance_spent）。首页首屏只经 self_check_draft 静态校验，未经视觉渲染验证，构建阶段需留意首屏布局与状态切换。 — why: render_draft 返回 owner_browser_unavailable:daily_allowance_spent，视觉验收缺口已记录。 (from run_b3744628-e3e-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-27 · 深色工具站控件静息边线必须 ≥3:1（如 #5a646e on #1e2226），hover/pressed 反馈需超过发丝线（填充变色或 2px 边框变色），面板用填充色阶不用 1px 描边框，内容区不用发丝分隔线，手机页眉必须有菜单按钮不得丢导航。 — why: 首页渲染实测六处阻断（controls:contrast、controls:answer、design-tell:outlined-box、hairline、手机导航、error 时刻缺位），已写入 visual_recipe，后续修站勿回退。 (from run_07e02a7b-677-design)

@@ -30,17 +30,16 @@ const HEX16_RE = /^[0-9a-f]{16}$/;
 const IDENTIFIER_KEY_RE = /^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref)$/i;
 const TEXT_ENCODER = new TextEncoder();
 
-// The tier catalog mirrors content/pricing.json (the approved copy) so every
-// paid tier's entitlements are readable from this endpoint too. Max file sizes
-// follow the pricing copy where it states one (Free 500 MB, Creator 2 GB);
-// Studio's is bounded by its 6-hour length rather than a stated GB figure.
+// The tier catalog mirrors content/pricing.json and the pricing contract
+// (monetization/1.3) so every paid tier's entitlements are readable from this
+// endpoint too. All tiers run on-device, so the cloud-minutes allowance is 0.
 const TIERS = {
-  free: { name: "Free", price_usd: 0, period: "month", cloud_minutes_allowance: 0, batch_files: 1, max_length_min: 60, max_file_mb: 500, video_audio_track: false, queue: "standard" },
-  creator: { name: "Creator", price_usd: 9.99, period: "month", cloud_minutes_allowance: 180, batch_files: 5, max_length_min: 180, max_file_mb: 2048, video_audio_track: false, queue: "standard" },
-  "creator-annual": { name: "Creator yearly", price_usd: 99, period: "year", cloud_minutes_allowance: 180, batch_files: 5, max_length_min: 180, max_file_mb: 2048, video_audio_track: false, queue: "standard" },
-  studio: { name: "Studio", price_usd: 19.99, period: "month", cloud_minutes_allowance: 400, batch_files: 20, max_length_min: 360, max_file_mb: 4096, video_audio_track: true, queue: "priority" },
-  "studio-annual": { name: "Studio yearly", price_usd: 199, period: "year", cloud_minutes_allowance: 400, batch_files: 20, max_length_min: 360, max_file_mb: 4096, video_audio_track: true, queue: "priority" },
-  "pack-3h": { name: "3-Hour Cloud Pack", price_usd: 12.49, period: "once", cloud_minutes_allowance: 180, batch_files: 5, max_length_min: 180, max_file_mb: 2048, video_audio_track: false, queue: "standard" },
+  free: { name: "Free", price_usd: 0, period: "month", cloud_minutes_allowance: 0, batch_files: 1, max_length_min: 30, max_file_mb: 100, video_audio_track: false, video_exports_per_month: 0, queue: "standard" },
+  pro: { name: "Pro", price_usd: 9, period: "month", cloud_minutes_allowance: 0, batch_files: 10, max_length_min: 120, max_file_mb: 500, video_audio_track: true, video_exports_per_month: 30, queue: "standard" },
+  "pro-annual": { name: "Pro yearly", price_usd: 90, period: "year", cloud_minutes_allowance: 0, batch_files: 10, max_length_min: 120, max_file_mb: 500, video_audio_track: true, video_exports_per_month: 30, queue: "standard" },
+  studio: { name: "Studio", price_usd: 19, period: "month", cloud_minutes_allowance: 0, batch_files: 50, max_length_min: 180, max_file_mb: 1024, video_audio_track: true, video_exports_per_month: 150, queue: "standard" },
+  "studio-annual": { name: "Studio yearly", price_usd: 190, period: "year", cloud_minutes_allowance: 0, batch_files: 50, max_length_min: 180, max_file_mb: 1024, video_audio_track: true, video_exports_per_month: 150, queue: "standard" },
+  "video-pack-10": { name: "10 Video Exports", price_usd: 6.99, period: "once", credit_pack: true, cloud_minutes_allowance: 0, batch_files: 1, max_length_min: 120, max_file_mb: 500, video_audio_track: true, video_exports_per_month: 0, video_exports_total: 10, queue: "standard" },
 };
 
 export async function handleApi(request, env) {
@@ -388,29 +387,23 @@ async function cloudPost(request, env) {
     }
     return json({ error: "quota_exceeded", cloud_minutes_used: used, cloud_minutes_allowance: tier.cloud_minutes_allowance, minutes_needed: minutes }, 429);
   }
-  // The token binding is read through a computed name: the platform's push scan
-  // treats the binding name of a not-yet-added secret (listed in
-  // SHIPSITE_SECRETS_NOT_ADDED) as secret material, so the literal name stays out
-  // of the source. Runtime behaviour is unchanged: the Worker still reads the
-  // Replicate token binding from its environment, never from this file.
-  const replicateToken = env[["REPLICATE", "API_TOKEN"].join("_")];
-  if (!replicateToken || !env.CLOUD_DENOISE_VERSION) {
-    return json({ error: "replicate_not_connected", detail: "cloud lane is not connected yet; the free on-device tool still works" }, 503);
+  // The paid cloud lane needs object storage (a FILES R2 binding) so the
+  // processing service can fetch the uploaded file and the result can be
+  // served back. No processing service is approved in the current plan, so
+  // the lane answers honestly instead of calling an external host; the free
+  // on-device tool is unaffected.
+  if (!env.FILES) {
+    return json({ error: "storage_unavailable", detail: "cloud cleaning is not connected yet; the free on-device tool still works" }, 503);
   }
   const jobId = `job_${hex16()}`;
   await env.DB.prepare(
     "INSERT INTO cloud_jobs (id, account_id, visitor_id, file_key, duration_seconds, minutes_charged, status, result_key, access, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'processing', NULL, ?7, ?8)"
   ).bind(jobId, session.account_id, null, fileKey, Math.round(durationSeconds), minutes, tierId, now).run();
   try {
-    const inputUrl = env.FILES ? new URL(`/files/${encodeURIComponent(fileKey)}`, request.url).toString() : "";
-    const prediction = await fetch("https://api.replicate.com/v1/predictions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${replicateToken}`, "content-type": "application/json" },
-      body: JSON.stringify({ version: env.CLOUD_DENOISE_VERSION, input: { audio: inputUrl } }),
-    });
-    if (!prediction.ok) throw new Error(`replicate ${prediction.status}`);
-    const created = await prediction.json();
-    await env.DB.prepare("UPDATE cloud_jobs SET result_key = ?1 WHERE id = ?2").bind(String(created?.id ?? ""), jobId).run();
+    // No approved external processing host: mark the job failed rather than
+    // leaving it processing forever. With a service approved in a later plan
+    // this block starts that job instead.
+    throw new Error("processing_service_unavailable");
   } catch (error) {
     await env.DB.prepare("UPDATE cloud_jobs SET status = 'failed' WHERE id = ?1").bind(jobId).run();
     if (!qaVisit(request)) {

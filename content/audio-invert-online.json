@@ -1,0 +1,135 @@
+{
+  "title": "Audio Invert Online — Free Polarity Inverter",
+  "description": "Flip a recording's polarity 180 degrees in your browser with no upload and no sign-up. Loudness stays identical, A/B preview, full free WAV download.",
+  "h1": "Audio invert online",
+  "heroText": "Drop in an audio file and this free tool inverts its polarity, flipping the sign of every sample 180 degrees right in your browser. The loudness does not change at all, so on its own the inverted track sounds identical — but when you combine it with the original, the two cancel out. Preview the original and the inverted track side by side, then download the full inverted WAV for free.",
+  "ctas": [
+    {
+      "label": "Invert my audio",
+      "href": "/audio-invert-online/",
+      "primary": true
+    },
+    {
+      "label": "Clean background noise instead",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the polarity inverter works",
+      "body": "The whole conversion is browser audio processing on your own device. No upload, no account, and the file you download is the complete inverted track.",
+      "steps": [
+        {
+          "title": "Drop your file",
+          "body": "Add any audio recording — a WAV from your recorder, a mixdown from an editor, a voice memo. The tool reads the samples and leaves the file itself untouched on your disk."
+        },
+        {
+          "title": "The phase flips 180 degrees",
+          "body": "The engine multiplies every sample by -1, turning each waveform crest into a trough of the same size. That is polarity inversion in full: nothing else in the recording is altered."
+        },
+        {
+          "title": "A/B the original and the inverted track",
+          "body": "Switch between the two while they play. Because inversion cannot change what you hear on one track, this comparison exists to check timing and cancellation against a reference, not to judge quality."
+        },
+        {
+          "title": "Download the WAV",
+          "body": "Save the full inverted track as a WAV, free, with no watermark and no shortened preview."
+        }
+      ]
+    },
+    {
+      "id": "why-invert",
+      "title": "Why invert a recording",
+      "body": "Polarity inversion is a small, exact operation that solves a specific problem in multitrack work.",
+      "items": [
+        {
+          "title": "A mix sounds thin with two mics",
+          "body": "When two microphones captured the same instrument out of polarity, summing them cancels low frequencies. Inverting one track restores the body of the sound without touching levels."
+        },
+        {
+          "title": "Checking mic polarity",
+          "body": "Play the original and the inverted copy of a two-mic recording together. If the combined result goes quiet, the two sources were in polarity and the inversion is what you needed."
+        },
+        {
+          "title": "Matching gear or channel polarity",
+          "body": "Some equipment and miswired cables record with flipped polarity. Inverting the file brings it in line with the rest of a session."
+        },
+        {
+          "title": "Sound design and testing",
+          "body": "A copy that cancels its original exactly is useful for testing edits, checking that two exports match, and building silence-based effects."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What inversion does not do",
+      "body": "Polarity inversion is not loudness, EQ or noise removal, and it cannot make a solo recording sound different.",
+      "items": [
+        {
+          "title": "Loudness is identical",
+          "body": "Inversion changes phase, not volume. If you expected a quieter or louder file, what you need is gain, not inversion."
+        },
+        {
+          "title": "It does not clean noise",
+          "body": "A hiss or a fan inverts along with the voice. For steady background noise removal, use the site's [denoiser](/) instead."
+        },
+        {
+          "title": "One track at a time",
+          "body": "The tool inverts whole files. It does not align two tracks in time or mix them; do the combining in your editor after downloading."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Flip polarity now",
+      "body": "The inverter is at the top of this page, free and without an account."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does an inverted track sound like on its own?",
+      "answer": "Identical to the original. Polarity inversion flips every sample's sign, and human hearing does not register that on a single track. The audible difference only appears when the inverted track is played together with an in-polarity copy, where the two cancel."
+    },
+    {
+      "question": "Why did combining the inverted track with the original not give silence?",
+      "answer": "Exact cancellation needs both tracks sample-aligned and at the same level. If timing or a plugin shifts one of them, the sum is only partly cancelled. Match the start points and levels in your editor, then the inversion cancels cleanly."
+    },
+    {
+      "question": "Is this the same as flipping the phase on a mixer?",
+      "answer": "The operation is the same 180-degree flip; the difference is where it happens. Here it is applied to a whole file in your browser and saved into the WAV itself, so the correction travels with the file into any session."
+    },
+    {
+      "question": "Does inverting fix a recording that sounds hollow?",
+      "answer": "Only if the hollowness comes from polarity cancellation between two tracks. If the sound is thin because of the room or the microphone position, inversion changes nothing you can hear. [Our noise and recording guide](/how-to-remove-background-noise-from-audio/) covers recording problems that cleaning can fix."
+    },
+    {
+      "question": "Is the inverter really free?",
+      "answer": "Yes. Inversion is a light local operation, so the full tool — preview and complete WAV download included — costs nothing and needs no account. If a result looks wrong, tell us on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Audio Invert Online — Free Polarity Inverter",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "url": "https://audio.yizuolab.com/audio-invert-online/",
+        "description": "Free browser tool that inverts a recording's polarity by flipping the sign of every sample 180 degrees, with A/B preview and a full WAV download.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
+  }
+}

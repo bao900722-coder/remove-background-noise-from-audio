@@ -1,308 +1,196 @@
 {
-  "title": "Background Noise Remover Pricing — Remove Background Noise From Audio",
-  "description": "Plans for cleaning voice recordings: free on-device noise removal with full WAV export, cloud speed from $9.99 a month, or a one-time 3-hour pack.",
-  "h1": "Pricing: plans for clean voice recordings",
-  "heroText": "The free tool on the home page is complete and stays free: it cleans on your device and nothing is uploaded. The plans below buy only what your machine cannot give you — a stronger cloud model for seconds-fast results, batch runs, longer files. Prices are in US dollars, checkout is secure, and subscriptions can be cancelled any time.\n\nWhen is cloud cleaning worth paying for? On-device cleaning runs on your own CPU, so a one-hour interview can take roughly as long as the recording itself, and an old laptop can take several times longer. The cloud lane sends the file to a dedicated denoising model on server GPUs and hands the cleaned file back in seconds, which matters when you have a batch of episodes due tonight, a file longer than your machine can process comfortably, or a video whose audio track your browser cannot lift on its own. If you clean one short recording now and then, the free tier already does the whole job — the plans exist for the days your clock is the bottleneck.",
+  "title": "Pricing — Free Tool, Pro & Studio Plans",
+  "description": "The denoiser and polarity inverter are free in your browser. Pro and Studio plans add bigger files, longer tracks, batch jobs and video exports, monthly or yearly.",
+  "h1": "Simple prices for bigger jobs",
+  "heroText": "Everything on this site runs free in your browser, with no account. The paid plans exist for bigger files, longer recordings, batch work and exporting cleaned video. Pick monthly, or save about 17 percent on a year.",
   "ctas": [
     {
-      "label": "Remove the noise from a recording — free",
+      "label": "Start free in the browser",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Six ways to pay for the same job: use the tool free on your device, subscribe for cloud speed, or buy cloud minutes once.\n\nEvery tier cleans with the same noise model family — the difference is where the work runs and how much of it your plan can queue. The free tier is not a demo: it is the complete on-device pipeline with full WAV export, capped only by your own machine's patience. Creator buys cloud speed for people who publish on a schedule, Studio adds batch size, longer files and video audio tracks for producers who juggle many recordings a week, and the one-time pack covers a project that spikes without putting a subscription on your card. Pick by how often the wait hurts, not by how much you clean — on-device cleaning never runs out on any tier.",
+      "title": "The plans",
+      "body": "",
       "items": [
         {
-          "title": "Free — try the tool, clean the odd recording",
-          "body": "$0. Full noise removal for speech in your browser, your file never leaves your device, before/after preview and full WAV download, no sign-up. Files up to 60 minutes and 500 MB, one file at a time."
+          "title": "Free — $0",
+          "body": "The full denoiser and polarity inverter, in your browser, no account. Files up to your device's memory, cleaned track as a local WAV download."
         },
         {
-          "title": "Creator — weekly podcasters and video makers",
-          "body": "$9.99 a month. 180 cloud minutes a month: your file is cleaned in seconds instead of on your device's clock. Batch up to 5 files, files up to 3 hours and 2 GB. Cloud cleaning is the paid part; on-device cleaning stays yours whenever you want it."
+          "title": "Pro — $9 a month",
+          "body": "Files up to 500 MB, tracks up to 120 minutes, batch jobs of up to 10 files, and 30 video exports a month. Billed yearly at $90, which is $7.50 a month."
         },
         {
-          "title": "Creator yearly — for those staying",
-          "body": "$8.25 a month, billed $99 a year. That first year costs $20.88 less than twelve regular monthly payments of $9.99. Every allowance matches the monthly Creator plan: the same cloud minutes, batch size and file-length limit."
+          "title": "Studio — $19 a month",
+          "body": "Files up to 1024 MB, tracks up to 180 minutes, batch jobs of up to 50 files, and 150 video exports a month. Billed yearly at $190, which is about $15.83 a month."
         },
         {
-          "title": "Studio — multi-episode producers who work against a clock",
-          "body": "$19.99 a month. 400 cloud minutes a month, priority queue so your jobs run first, batch up to 20 files, files up to 6 hours, and cleaning for video audio tracks (MP4, MOV, WebM)."
-        },
+          "title": "10 Video Exports — $6.99 once",
+          "body": "A one-time pack of 10 video exports for jobs that come up now and then. Files up to 500 MB, tracks up to 120 minutes. The exports never expire."
+        }
+      ],
+      "table": {
+        "caption": "What differs between the plans",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "10 Video Exports"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Max file size",
+              "device memory",
+              "500 MB",
+              "1024 MB",
+              "500 MB"
+            ],
+            "status": "working",
+            "recordKey": "free-limit"
+          },
+          {
+            "cells": [
+              "Max track length",
+              "device memory",
+              "120 min",
+              "180 min",
+              "120 min"
+            ],
+            "status": "working",
+            "recordKey": "pro-limit"
+          },
+          {
+            "cells": [
+              "Batch files per job",
+              "1",
+              "10",
+              "50",
+              "10 total, never expire"
+            ],
+            "status": "working",
+            "recordKey": "studio-limit"
+          },
+          {
+            "cells": [
+              "Video exports per month",
+              "0",
+              "30",
+              "150",
+              "10 total"
+            ],
+            "status": "working",
+            "recordKey": "video-pack-10"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9/mo or $90/yr",
+              "$19/mo or $190/yr",
+              "$6.99 once"
+            ],
+            "status": "working",
+            "recordKey": "pricing-rows"
+          }
+        ],
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "upgrade-moments",
+      "title": "When people upgrade",
+      "body": "Three moments in the tool lead here: a file past the free size limit, a folder of recordings that needs one pass instead of fifty, and a cleaned video track you want to export. Monthly suits a single project; the year suits anyone who cleans audio every week; the export pack suits occasional video work without a subscription.",
+      "items": [
         {
-          "title": "Studio yearly — the same, for the year",
-          "body": "$19.99 a month, billed $199 yearly — $40.88 less than twelve monthly payments of $19.99. The same 400 cloud minutes, 20-file batches, priority queue and video audio track cleaning as the monthly Studio plan."
-        },
-        {
-          "title": "3-Hour Cloud Pack — buy cloud minutes once",
-          "body": "$12.49 once for 180 minutes of cloud cleaning, about $0.07 per minute. The minutes never expire, and the pack carries no subscription. Made for a project that spikes — a season of interviews — when paying monthly would waste most of the allowance."
+          "title": "Not sure yet?",
+          "body": "Start free. Every plan works on the same tool on the [home page](/), so you can test the result before you pay."
         }
       ]
-    },
-    {
-      "id": "real-example",
-      "title": "See it on a real example",
-      "body": "You do not have to take the free plan's word for it: on the home page, use the \"No file handy? Try a noisy sample\" button in the tool. What it proves, and what paying adds — only what your machine cannot give:",
-      "list": [
-        "The sample builds a reproducible ten-second noisy voice clip right in your browser and runs it through the exact same cleaning pipeline as an uploaded file.",
-        "Real model, real before/after result, full WAV download, nothing uploaded — that is the whole free tier, demonstrated.",
-        "Cloud plan: the cloud model finishes in seconds instead of on your device's clock.",
-        "Studio raises that to 20 files, 6 hours and priority queue.",
-        "The one-time pack buys cloud minutes that never expire."
-      ]
-    },
-    {
-      "id": "comparison",
-      "title": "What differs between the plans",
-      "body": "One row per plan; the columns are where the money actually changes the job. Read it as a decision table: if your files fit the Free row, the free tool is the whole product for you; move right only when a column is the thing costing you time today. Every number below is the plan's real limit — nothing is trial-gated, watermarked or export-locked, and the on-device lane on every paid row is exactly the free tool, kept intact.",
-      "table": {
-        "caption": "Plan limits at a glance",
-        "columns": [
-          "Plan",
-          "Price",
-          "Cloud minutes",
-          "Batch files",
-          "Longest file",
-          "Video audio track",
-          "Queue"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "$0",
-              "none",
-              "1",
-              "60 min",
-              "no",
-              "standard"
-            ]
-          },
-          {
-            "cells": [
-              "Creator",
-              "$9.99/mo",
-              "180/mo",
-              "5",
-              "3 hours",
-              "no",
-              "standard"
-            ]
-          },
-          {
-            "cells": [
-              "Creator yearly",
-              "$99/yr ($8.25/mo)",
-              "180/mo",
-              "5",
-              "3 hours",
-              "no",
-              "standard"
-            ]
-          },
-          {
-            "cells": [
-              "Studio",
-              "$19.99/mo",
-              "400/mo",
-              "20",
-              "6 hours",
-              "yes",
-              "priority"
-            ]
-          },
-          {
-            "cells": [
-              "Studio yearly",
-              "$199/yr ($19.99/mo)",
-              "400/mo",
-              "20",
-              "6 hours",
-              "yes",
-              "priority"
-            ]
-          },
-          {
-            "cells": [
-              "3-Hour Cloud Pack",
-              "$12.49 once",
-              "180, never expire",
-              "5",
-              "3 hours",
-              "no",
-              "standard"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "What people ask about paying: what a cloud minute buys, what happens when it runs out, and how to cancel. The table first, then the questions below — if your question is not here, the [contact form](/contact/) reaches a human.",
-      "table": {
-        "caption": "When the cloud allowance runs out",
-        "columns": [
-          "Plan",
-          "Cloud cleaning",
-          "What still works",
-          "More cloud minutes"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "Not part of the free tool",
-              "Everything, on your device",
-              "Nothing to buy"
-            ]
-          },
-          {
-            "cells": [
-              "Creator (monthly or yearly)",
-              "Pauses until the next billing cycle",
-              "On-device cleaning, free as always",
-              "Wait for the reset, or buy the one-time pack"
-            ]
-          },
-          {
-            "cells": [
-              "3-Hour Cloud Pack",
-              "Ends when the minutes are used up",
-              "On-device cleaning, free as always",
-              "Buy another pack once"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "cta",
-      "title": "Try it before you decide",
-      "body": "The free tool needs no plan, no account and no upload — use it first and see the result. If the result is good but the wait is what hurts, that is exactly the moment a plan with cloud minutes earns its price; if the wait never hurts, keep the free tier and spend nothing. [Denoise a recording now.](/)"
     }
   ],
   "faq": [
     {
-      "question": "What is a cloud minute?",
-      "answer": "One minute of audio cleaned by the paid cloud service instead of your device. The cloud service is a stronger model on faster hardware, so the result comes back in seconds. Your device's free path does not use these minutes and stays available no matter what plan you have."
-    },
-    {
-      "question": "What happens when my cloud minutes run out?",
-      "answer": "Cloud cleaning stops for the rest of the month and the site says so plainly — it never fakes a result. The on-device path keeps working in full, the free way. The minutes reset at the start of your next billing cycle, or you can add the one-time cloud pack."
+      "question": "What do I actually pay for, when the tool is free?",
+      "answer": "Size, volume and exports. The free tier is limited by your device's memory; Pro and Studio lift the file-size, track-length and batch limits and add cleaned video exports."
     },
     {
       "question": "Can I cancel a subscription?",
-      "answer": "Yes, at any time from the billing portal — the Manage subscription button under the plans on this page, or the same control in your account menu. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
+      "answer": "Yes, any time, through your account or by writing to us on the [contact page](/contact/). Cancelling stops the next charge, and your plan stays active to the end of the period you already paid for."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "Yes. Request a refund within 14 days of a charge through the [contact form](/contact/). One-time packs are refundable within those 14 days only if their cloud minutes have not been used; subscriptions are refunded within 14 days of a charge. Full terms are in the [refund policy](/refund/)."
+      "question": "How do refunds work?",
+      "answer": "Write to us within 14 days of a charge and we refund it in full, no questions asked. The details are on the [refund and cancellation policy](/refund/)."
     },
     {
-      "question": "Do the pack's minutes expire?",
-      "answer": "No. Pack minutes never expire, unlike a monthly allowance. They are bought once and used whenever the work shows up. For details on refunds, see the [refund policy](/refund/)."
+      "question": "Do video export packs expire?",
+      "answer": "No. A 10 Video Exports pack never expires; you use the exports when you need them. Monthly plan allowances reset each month."
     },
     {
-      "question": "How do these prices compare with other tools?",
-      "answer": "cleanaudio.io's PRO plan is $16.99 a month after a 30-second free preview ([its pricing page](https://cleanaudio.io/pricing), as of 19 Dec 2026), and cut.audio's Pro plan lifts daily export caps, with its price shown only at checkout ([its pricing page](https://cut.audio/pricing), as of 19 Dec 2026). Creator here is priced under the first, and the free tool here is complete rather than capped."
+      "question": "Which plan fits a podcast season?",
+      "answer": "Pro. An episode up to 120 minutes fits the limit, and 30 video exports a month covers a weekly show with clips to spare. Studio is for agencies and daily batch work."
     },
     {
-      "question": "Does the free tier really keep my files on my device?",
-      "answer": "Yes. The free tier runs the entire denoising pipeline in your browser using your machine's own processor — the audio never leaves your computer, and there is no account, no upload step and no server storage involved at all. You can confirm it yourself: disconnect from the network after the page has loaded and the free tool still cleans files normally. Cloud minutes are only spent when you explicitly choose the cloud lane, which the interface clearly labels as a separate action."
-    },
-    {
-      "question": "What is the difference between a subscription and the one-time 3-hour pack?",
-      "answer": "A subscription (Creator or Studio) renews monthly or yearly and includes a fresh allowance of cloud minutes every cycle, plus whatever the tier adds — batch size, longer files, video audio tracks, priority queue. It fits a steady routine, like a podcast published weekly. The one-time pack is a single purchase of 180 cloud minutes with no renewal and no recurring charge: it fits a project that spikes — a season of back-catalogue recordings to clean once — without putting a subscription on your card. If the project outgrows the pack, a subscription or another pack can be bought; the two do not conflict."
-    },
-    {
-      "question": "How does yearly billing work out?",
-      "answer": "Creator is $9.99 per month, or $99.99 billed once a year — the yearly price works out to about $8.33 a month, saving roughly $20 (about two months) over twelve monthly payments. Studio is $19.99 per month, or $199.99 billed once a year — about $16.67 a month, saving roughly $40 over the year. The allowance and features of the tier are identical on both cycles; only the billing rhythm and the effective monthly rate change. Yearly plans are billed in advance for the full year and, like monthly plans, can be cancelled any time — access stays active until the period you have already paid for ends."
-        },
-        {
-          "question": "What file types does cloud cleaning accept?",
-          "answer": "The cloud lane accepts the same audio formats the on-device tool does — MP3, WAV, M4A, FLAC and OGG — plus the audio track of video files (MP4, MOV and WebM) where the tier allows it, which is a Studio capability. The practical difference from the free lane is size and length, not format: paid rows lift the per-file minute and megabyte limits the free tier applies, so a long interview recording or a full video's audio track can go through in one job instead of being split by hand."
-        },
-        {
-          "question": "Which plan should I start with?",
-          "answer": "Start with the free tool — it is the complete on-device product and it costs nothing. Then watch where the friction actually appears. If a single recording a day cleans slowly on your machine, Creator's cloud minutes turn that wait into seconds. If you regularly queue several long files, or work with video audio tracks, Studio is the row built for that. If the need is a one-off burst — cleaning a whole back catalogue once — the 3-hour pack is the cheaper answer and you simply do not renew. Nothing is lost by starting free: every paid tier includes the same on-device tool you already used."
-        },
-        {
-          "question": "Is there any difference between how the free and paid versions clean audio?",
-          "answer": "The noise-reduction engine family is the same across every tier — paid plans do not unlock a secret better-sounding model. What paying changes is where the work runs and how much of it your plan can queue: the cloud lane runs on server GPUs, which is why it returns in seconds where on-device processing takes your machine's time, and paid tiers lift the file length, batch and video limits. Quality per minute of audio is the same product; speed and volume are what the plans sell."
-        }
-      ],
-    "schema": {
-      "@context": "https://schema.org",
+      "question": "How do payments run?",
+      "answer": "Checkout and cards are handled by Stripe. We never see your card details. Supported payment methods show at checkout."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Remove Background Noise From Audio plans",
-        "description": "Plans for the browser noise-removal tool: a free on-device tier, Creator and Studio subscriptions, and a one-time 3-hour cloud pack.",
+        "@type": "SoftwareApplication",
+        "name": "Remove Background Noise From Audio",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://audio.yizuolab.com/pricing/",
         "offers": [
           {
             "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "Monthly plan: 500 MB files, 120-minute tracks, batches of 10, 30 video exports a month."
           },
           {
             "@type": "Offer",
-            "name": "Creator",
-            "price": "9.99",
-            "priceCurrency": "USD"
+            "name": "Pro (yearly)",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "description": "Yearly plan, same limits as Pro monthly."
           },
           {
             "@type": "Offer",
             "name": "Studio",
-            "price": "19.99",
-            "priceCurrency": "USD"
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "description": "Monthly plan: 1024 MB files, 180-minute tracks, batches of 50, 150 video exports a month."
           },
           {
             "@type": "Offer",
-            "name": "3-Hour Cloud Pack",
-            "price": "12.49",
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a cloud minute?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One minute of audio cleaned by the paid cloud service instead of your device. The cloud service is a stronger model on faster hardware, so the result comes back in seconds. Your device's free path does not use these minutes and stays available no matter what plan you have."
-            }
+            "name": "Studio (yearly)",
+            "price": "190.00",
+            "priceCurrency": "USD",
+            "description": "Yearly plan, same limits as Studio monthly."
           },
           {
-            "@type": "Question",
-            "name": "What happens when my cloud minutes run out?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cloud cleaning stops for the rest of the month and the site says so plainly — it never fakes a result. The on-device path keeps working in full, the free way. The minutes reset at the start of your next billing cycle, or you can add the one-time cloud pack."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I cancel a subscription?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, at any time from the billing portal — the Manage subscription button under the plans on this page, or the same control in your account menu. Cancelling stops the next charge and your cloud minutes run until the end of the paid period; the on-device cleaning was always yours and never depends on a plan."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do the pack's minutes expire?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Pack minutes never expire, unlike a monthly allowance. They are bought once and used whenever the work shows up. For details on refunds, see the refund policy."
-            }
+            "@type": "Offer",
+            "name": "10 Video Exports",
+            "price": "6.99",
+            "priceCurrency": "USD",
+            "description": "One-time pack of 10 video exports, never expires."
           }
         ]
       }

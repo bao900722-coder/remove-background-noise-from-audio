@@ -1,29 +1,25 @@
 {
-  "title": "Refunds & Cancellations — Remove Background Noise From Audio",
-  "description": "Cancel any Remove Background Noise From Audio plan anytime. Refund requests within 14 days of a charge go through the contact form.",
-  "h1": "Refunds and cancellations",
-  "heroText": "You can cancel a plan anytime and unused months stop billing. If something went wrong with a charge, write within 14 days and we will make it right.",
+  "title": "Refund Policy — Remove Background Noise From Audio",
+  "description": "Refund Policy for Remove Background Noise From Audio: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Remove Background Noise From Audio. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "Cancel any time from the billing portal — the Manage subscription button under the plans on the [pricing page](/pricing/), or the same control in your account menu. Cancellation stops the next charge, and your plan stays active until the end of the period you already paid for. Monthly credits reset each cycle; the credits left in your current cycle do not carry over. Plans and what each one buys are on that same page."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax are shown at checkout before you pay. Cancel any time and the plan stays active until the end of the period you paid for, then no further charge is made. Unused monthly allowances do not carry over after cancellation.\n\nWe refund any charge in full when you ask within 14 days of the purchase. After 14 days we review unused one-time packs case by case. Refunds go back to the original payment method through the payment provider, usually within a few business days."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "If a charge was made in error, the tool did not work for you, or you bought the wrong plan, write through the [contact form](/contact/) within 14 days of the charge and include the billing email and the date. Approved refunds go back to the original payment method."
-    },
-    {
-      "id": "credit-packs",
-      "title": "Credit packs",
-      "body": "One-time credit packs are charged once and their credits never expire. A pack can be refunded within 14 days if none of its credits have been used; after use, the pack is not refundable."
+      "id": "what-to-include",
+      "title": "What to include in your message",
+      "body": "The email address used at checkout, the date of the charge, and whether you want to cancel, refund, or both. Write to us through the message form on our [contact page](/contact/). We reply to every message."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and cancellations"
+    "name": "Refund Policy",
+    "dateModified": "2026-12-27"
   }
 }
