@@ -1,49 +1,25 @@
 {
-  "title": "Refund and Cancellation Policy",
-  "description": "How refunds and cancellations work on Remove Background Noise From Audio.",
-  "h1": "Refund and cancellation policy",
-  "heroText": "Plans can be cancelled any time, and any charge is refunded in full within 14 days of purchase. Write to us through the message form below this page's footer, on our [contact page](/contact/), and include the email address you used at checkout.",
-  "ctas": [
-    {
-      "label": "Request a refund",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy — Remove Background Noise From Audio",
+  "description": "Refund Policy for Remove Background Noise From Audio: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Remove Background Noise From Audio. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "Cancel any time and the plan stays active until the end of the period you paid for, then no further charge is made. Unused monthly allowances do not carry over after cancellation."
-    },
-    {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "We refund any charge in full when you ask within 14 days of the purchase. After 14 days we review unused one-time packs case by case. Refunds go back to the original payment method through Stripe, usually within a few business days."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax are shown at checkout before you pay. Cancel any time and the plan stays active until the end of the period you paid for, then no further charge is made. Unused monthly allowances do not carry over after cancellation.\n\nWe refund any charge in full when you ask within 14 days of the purchase. After 14 days we review unused one-time packs case by case. Refunds go back to the original payment method through the payment provider, usually within a few business days."
     },
     {
       "id": "what-to-include",
       "title": "What to include in your message",
-      "body": "The email address used at checkout, the date of the charge, and whether you want to cancel, refund, or both. We reply to every message."
+      "body": "The email address used at checkout, the date of the charge, and whether you want to cancel, refund, or both. Write to us through the message form on our [contact page](/contact/). We reply to every message."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Refund and cancellation policy",
-        "author": {
-          "@type": "Organization",
-          "name": "Remove Background Noise From Audio",
-          "url": "https://audio.yizuolab.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Remove Background Noise From Audio",
-          "url": "https://audio.yizuolab.com/"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-27"
   }
 }

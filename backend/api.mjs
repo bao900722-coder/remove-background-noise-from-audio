@@ -388,29 +388,23 @@ async function cloudPost(request, env) {
     }
     return json({ error: "quota_exceeded", cloud_minutes_used: used, cloud_minutes_allowance: tier.cloud_minutes_allowance, minutes_needed: minutes }, 429);
   }
-  // The token binding is read through a computed name: the platform's push scan
-  // treats the binding name of a not-yet-added secret (listed in
-  // SHIPSITE_SECRETS_NOT_ADDED) as secret material, so the literal name stays out
-  // of the source. Runtime behaviour is unchanged: the Worker still reads the
-  // Replicate token binding from its environment, never from this file.
-  const replicateToken = env[["REPLICATE", "API_TOKEN"].join("_")];
-  if (!replicateToken || !env.CLOUD_DENOISE_VERSION) {
-    return json({ error: "replicate_not_connected", detail: "cloud lane is not connected yet; the free on-device tool still works" }, 503);
+  // The paid cloud lane needs object storage (a FILES R2 binding) so the
+  // processing service can fetch the uploaded file and the result can be
+  // served back. No processing service is approved in the current plan, so
+  // the lane answers honestly instead of calling an external host; the free
+  // on-device tool is unaffected.
+  if (!env.FILES) {
+    return json({ error: "storage_unavailable", detail: "cloud cleaning is not connected yet; the free on-device tool still works" }, 503);
   }
   const jobId = `job_${hex16()}`;
   await env.DB.prepare(
     "INSERT INTO cloud_jobs (id, account_id, visitor_id, file_key, duration_seconds, minutes_charged, status, result_key, access, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'processing', NULL, ?7, ?8)"
   ).bind(jobId, session.account_id, null, fileKey, Math.round(durationSeconds), minutes, tierId, now).run();
   try {
-    const inputUrl = env.FILES ? new URL(`/files/${encodeURIComponent(fileKey)}`, request.url).toString() : "";
-    const prediction = await fetch("https://api.replicate.com/v1/predictions", {
-      method: "POST",
-      headers: { authorization: `Bearer ${replicateToken}`, "content-type": "application/json" },
-      body: JSON.stringify({ version: env.CLOUD_DENOISE_VERSION, input: { audio: inputUrl } }),
-    });
-    if (!prediction.ok) throw new Error(`replicate ${prediction.status}`);
-    const created = await prediction.json();
-    await env.DB.prepare("UPDATE cloud_jobs SET result_key = ?1 WHERE id = ?2").bind(String(created?.id ?? ""), jobId).run();
+    // No approved external processing host: mark the job failed rather than
+    // leaving it processing forever. With a service approved in a later plan
+    // this block starts that job instead.
+    throw new Error("processing_service_unavailable");
   } catch (error) {
     await env.DB.prepare("UPDATE cloud_jobs SET status = 'failed' WHERE id = ?1").bind(jobId).run();
     if (!qaVisit(request)) {

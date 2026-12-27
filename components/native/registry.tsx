@@ -6,13 +6,14 @@ import type { PageContent } from "../../lib/content";
 
 import { HomePage } from "./HomePage";
 import { AudacityGuidePage } from "./AudacityGuidePage";
-import { PremiereGuidePage } from "./PremiereGuidePage";
-import { NoiseRemovalGuidePage } from "./NoiseRemovalGuidePage";
+import AudioInvertPage from "./AudioInvertPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
+import { NoiseRemovalGuidePage } from "./NoiseRemovalGuidePage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPage } from "./RefundPage";
+import { PremiereGuidePage } from "./PremiereGuidePage";
 import { TermsPage } from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -28,13 +29,14 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/audacity-noise-reduction/": AudacityGuidePage,
-  "/remove-background-noise-in-premiere-pro/": PremiereGuidePage,
-  "/how-to-remove-background-noise-from-audio/": NoiseRemovalGuidePage,
+  "/audio-invert-online/": AudioInvertPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/how-to-remove-background-noise-from-audio/": NoiseRemovalGuidePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
+  "/remove-background-noise-in-premiere-pro/": PremiereGuidePage,
   "/terms/": TermsPage,
 };
 

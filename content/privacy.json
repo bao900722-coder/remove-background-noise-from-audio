@@ -31,6 +31,11 @@
       "id": "rights",
       "title": "Your rights and how to reach us",
       "body": "You can ask what data we hold about you, ask for it corrected or deleted, and withdraw consent for optional uses at any time. Use the cookie settings of your browser to clear this site's cookies. Make requests through the [contact page](/contact/); identical requests sent elsewhere on the site may take longer to reach us. Related pages: [terms of service](/terms/), [cookie policy](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its duration and outcome), never the audio itself, and files you open stay on your computer unless you explicitly upload them to a paid cloud feature."
     }
   ],
   "schema": {
