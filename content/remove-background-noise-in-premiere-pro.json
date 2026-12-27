@@ -1,267 +1,122 @@
 {
-  "title": "Remove Background Noise in Premiere Pro (Built-in Tools)",
-  "description": "Strip fan noise, hum and hiss from dialogue with Premiere Pro's Essential Sound panel and DeNoise effect — plus a free, no-upload browser option.",
-  "h1": "Remove Background Noise in Premiere Pro",
-  "faqTitle": "Questions Premiere Pro users ask about noise reduction",
-  "heroText": "Yes — Premiere Pro can remove background noise from voice recordings directly on the timeline, with its built-in repair tools and no external app. This page walks you through the Essential Sound panel, the DeNoise effect, and the settings that suit hum, hiss and wind — then shows the faster browser route for when Premiere's tools hit their limit.",
+  "title": "Remove Background Noise in Premiere Pro: Step-by-Step Guide",
+  "description": "Remove background noise in Premiere Pro with the Essential Sound panel: tag the clip as dialogue, raise Reduce Noise, fix hum, export. When to skip the timeline and denoise in the browser instead.",
+  "h1": "Remove background noise in Premiere Pro",
+  "heroText": "Premiere Pro cleans steady background noise without any plugin: tag your clip as dialogue in the Essential Sound panel, raise Reduce Noise, and let the Repair controls handle hum and hiss. This guide gives the exact clicks, plus the cases where a dedicated browser denoiser is faster.",
   "ctas": [
     {
-      "label": "Remove the noise — free, in your browser",
+      "label": "Denoise my audio in the browser",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "essential-sound-panel",
-      "title": "Start with the Essential Sound panel",
-      "body": "This is Premiere's purpose-built dialogue cleanup desk, and for most voice recordings it is all you need. Select your clip on the timeline, open the Essential Sound panel (Window → Essential Sound) and click **Assign Dialogue** under the Tag tab. Premiere now shows you the repair tools tuned for speech. Open the **Repair** section and you'll find four controls, each built for a different fault:",
-      "items": [
+      "id": "essential-sound",
+      "title": "The Essential Sound route",
+      "body": "The Essential Sound panel is the built-in way to denoise audio on the timeline. It lives under Window > Essential Sound.",
+      "steps": [
         {
-          "title": "Dynamics",
-          "body": "Not a noise remover — it evens out the volume of your speech so quiet words don't sink into the background. Run it first: a level, consistent voice makes every tool after it work better."
+          "title": "Tag the clip as Dialogue",
+          "body": "Select your clip, open the Essential Sound panel and click Dialogue. Premiere now shows the Repair controls for spoken voice."
         },
         {
-          "title": "DeHummer",
-          "body": "For electrical hum — the steady low drone that mains wiring and poorly grounded equipment inject into a recording. Enable it and Premiere locks onto the hum's frequency and removes it."
+          "title": "Raise Reduce Noise",
+          "body": "Turn on Reduce Noise and drag the slider in small steps, previewing as you go. Around 40 to 50 percent cleans fan and hiss on most interviews; past 60 percent voices start to sound processed."
         },
         {
-          "title": "DeEsser",
-          "body": "For harsh sibilance — the piercing S and T sounds that spike after you brighten a voice. It tames only those high-frequency spikes, leaving the rest of the speech alone."
+          "title": "Remove hum with DeHum",
+          "body": "If a mains hum remains (a steady low tone), enable DeHum and set its frequency to 50 Hz or 60 Hz to match your local power grid."
         },
         {
-          "title": "DeNoiser",
-          "body": "The catch-all for hiss and static — the broadband, airy noise of a cheap microphone or a noisy room. Toggle it on, use the Auto mode as a starting point, then pull the reduction down by ear."
+          "title": "Reduce rumble",
+          "body": "Enable Reduce Rumble to cut low-end traffic and handling noise below the voice."
+        },
+        {
+          "title": "Check on headphones",
+          "body": "Play the loudest and the quietest part of the clip. Noise reduction that sounds fine on the loud part often leaves residue on the quiet part."
         }
       ]
     },
     {
-      "id": "denoise-effect",
-      "title": "The DeNoise effect, applied with a light hand",
-      "body": "Alongside the panel, Premiere carries a standalone **DeNoise** effect you can drop straight onto any clip: select it, open the Effects panel, search for DeNoise, and drag it onto the clip. In the Effect Controls panel you get a single Amount knob.\n\nTurn it up gradually and listen after every nudge — the goal is the lowest amount at which the noise stops being noticeable, not the amount at which the noise disappears completely.\n\nPush DeNoise too far and the model starts eating parts of the voice along with the noise: consonants smudge, the recording develops a watery, phasey shimmer, and the voice takes on a hollow, underwater quality. That hollow sound is the tool telling you it's over-reduced — back the Amount down until the voice sounds solid again, and accept that a faint trace of noise is the price of a natural voice.",
-      "table": {
-        "caption": "What the Amount knob does at each setting",
-        "columns": ["Amount", "What you hear", "What to do"],
-        "rows": [
-          { "cells": ["Too low", "The noise still draws attention underneath the voice", "Keep raising"] },
-          { "cells": ["The sweet spot", "The background stops being noticeable and the voice is unchanged", "This is the setting to keep"] },
-          { "cells": ["Pushed past it", "Consonants smudge, a watery phasey shimmer spreads, the voice turns hollow and underwater", "Back down until the voice sounds solid again"] }
-        ]
-      }
+      "id": "per-clip",
+      "title": "The per-effect route",
+      "body": "For a single clip you can skip the panel and apply effects directly from the Effects panel: DeNoise (the same reduction, as an effect), DeHum and Lowpass in the audio effects list. The panel route is easier to preview, the effect route is easier to copy between clips."
     },
     {
-      "id": "adaptive-and-gates",
-      "title": "Adaptive Noise Reduction and noise gates: which fits when",
-      "body": "Two more built-in tools cover situations DeNoise handles awkwardly — each with a clear job:",
+      "id": "limits",
+      "title": "What Premiere cannot fix",
+      "body": "All three controls target steady noise. Wind noise on location, crowd chatter and clattering cutlery change too fast to profile, and heavy reduction smears the voice. For those, re-record, or cut the worst seconds before you denoise.",
       "items": [
         {
-          "title": "Adaptive Noise Reduction — for steady background noise",
-          "body": "Dropped onto a clip from the Effects panel, ANR continuously listens and adapts to noise that never changes character: fan noise, air conditioning, computer hum. Because it keeps re-learning the noise rather than applying one fixed reduction, it suits a constant drone better than a one-shot setting. Give it a moment to settle after you apply it — it recalibrates over the first seconds of the clip."
-        },
-        {
-          "title": "Noise gate — for silencing passages between speech",
-          "body": "A gate doesn't clean the voice at all; it mutes everything below a volume threshold you set. That makes it the right tool for interview and podcast footage where the pauses between sentences are full of room noise: the gate shuts those gaps to silence while the speech itself passes untouched. Set the threshold just above the noise floor — too high and it clips the soft starts of words."
+          "title": "Windy interviews",
+          "body": "A windsock on the microphone is the real fix. In the edit, cut gust passages and use a short crossfade instead of cranking Reduce Noise."
         }
       ]
     },
     {
-      "id": "workflow",
-      "title": "The full in-timeline workflow, rough clip to publish-ready",
-      "body": "Put the tools together in this order, adjusting the settings to the fault you actually hear:",
+      "id": "alternative",
+      "title": "Skip the timeline entirely",
+      "body": "If your job is the audio, not the video, our browser tool denoises the file on your own device in about the time this guide takes to read: drop the file in, preview, download the cleaned WAV. No project, no render queue.",
       "items": [
         {
-          "title": "1. Assign the clip as dialogue",
-          "body": "Covered in the Essential Sound section above — the click that unlocks the repair controls and sets Premiere's processing to speech."
-        },
-        {
-          "title": "2. Fix the specific fault first",
-          "body": "Electrical hum: DeHummer. A steady fan or air-conditioning drone: [Adaptive Noise Reduction](#adaptive-and-gates), matched to its noise in the section above. Hiss and static: DeNoiser, starting from Auto. Fixing the specific fault first means the final DeNoise pass has far less work to do — and far fewer chances to damage the voice."
-        },
-        {
-          "title": "3. Add DeNoise as the final pass",
-          "body": "Drag the DeNoise effect onto the clip and raise the Amount slowly until the leftover background stops drawing attention. For wind on outdoor footage, enable a high-pass filter (or Premiere's Low Cut in the panel) before DeNoise to clear the low rumble, then treat what remains."
-        },
-        {
-          "title": "4. Even the level and tame the spikes",
-          "body": "Use Dynamics for consistent volume and the DeEsser for harsh S sounds — after noise reduction, when you can hear the voice clearly."
-        },
-        {
-          "title": "5. A/B it against the original",
-          "body": "Toggle the effects off and on and compare against the untouched clip. If the processed version sounds obviously processed — underwater, watery, smudged — back the amounts down."
+          "title": "Try it on your file",
+          "body": "[Open the free denoiser](/). It removes fan, hum, hiss and room tone from speech. The [general how-to guide](/how-to-remove-background-noise-from-audio/) covers the settings in depth, and the [Audacity guide](/audacity-noise-reduction/) if you edit in Audacity instead."
         }
       ]
     },
     {
-      "id": "troubleshooting",
-      "title": "When the result isn't right",
-      "body": "Three problems come up again and again, and each has a fix — or an honest limit:",
+      "id": "closing",
+      "title": "Clean audio, right now",
+      "body": "",
       "items": [
         {
-          "title": "The dialogue is still hissy after DeNoise",
-          "body": "Don't keep raising the Amount — that's the road to underwater voice. Instead, stack tools: enable DeNoiser in the Repair section for the broadband hiss, and let DeNoise handle only the residue. If the hiss sits in a known frequency band, an EQ cut targeting that band removes it without touching the rest of the spectrum."
-        },
-        {
-          "title": "The voice sounds over-processed or underwater",
-          "body": "Too much reduction, from too many tools at once. Disable everything, then re-enable one tool at a time and stop as soon as the noise is no longer distracting. The trade you are making is judged in the section below on how much DeNoise is enough."
-        },
-        {
-          "title": "Premiere's tools genuinely aren't enough",
-          "body": "Heavy wind, noise that varies wildly, or a recording where the voice itself is buried — Premiere's hand-turned knobs struggle here, and no amount of stacking fixes it. That's the honest limit of manual reduction, and it's the point to try a dedicated AI model instead."
+          "title": "Denoise my audio in the browser",
+          "body": "[Remove background noise from audio](/) without opening a project."
         }
       ]
-    },
-    {
-      "id": "denoise-amount",
-      "title": "How much DeNoise is enough — and when to stop",
-      "body": "How much DeNoise is enough for premiere pro denoise audio has no fixed number: the right Amount depends on the recording's own noise floor, and the setting that counts is the one where the noise stops drawing attention. Work the knob the same way every time:",
-      "items": [
-        {
-          "title": "Raise the Amount while the clip plays",
-          "body": "Stop the moment the background fades behind the voice — that is the setting this recording wants."
-        },
-        {
-          "title": "Toggle the effect off and on against the original",
-          "body": "If the processed version sounds obviously processed, you have gone past the useful point."
-        },
-        {
-          "title": "Watch for the over-reduction signs",
-          "body": "Smudged consonants, a watery shimmer spreading over the recording, a hollow underwater tone — any of them means one nudge too many: back the Amount down until the voice is solid again."
-        },
-        {
-          "title": "Leave a faint trace rather than a smudged voice",
-          "body": "A steady trace of noise left in the file is the cheaper trade: listeners hear \"recorded in a room\", not \"badly repaired\"."
-        }
-      ]
-    },
-    {
-      "id": "anr-or-dehummer",
-      "title": "Choosing by noise type: Adaptive Noise Reduction or DeHummer",
-      "body": "Match the tool to the fault before reaching for a broadband reducer — each built-in tool has a noise it is made for:",
-      "table": {
-        "caption": "Which built-in tool fits which noise",
-        "columns": [
-          "The noise you hear",
-          "Reach for",
-          "Why it fits"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Electrical hum (mains interference)",
-              "DeHummer first",
-              "Tuned to the mains frequency and its multiples — the tone goes, the rest of the spectrum stays; a light DeNoise pass takes the residue"
-            ]
-          },
-          {
-            "cells": [
-              "Steady fan, air-conditioning or computer drone",
-              "Adaptive Noise Reduction",
-              "Made for noise that never changes character; give it a few seconds of the clip to settle before you judge it"
-            ]
-          },
-          {
-            "cells": [
-              "Broadband hiss and static",
-              "DeNoiser in the Repair section",
-              "Takes the airy hiss of a cheap microphone or noisy room so the final DeNoise pass never has to work hard enough to hurt the voice"
-            ]
-          },
-          {
-            "cells": [
-              "Light wind",
-              "A high-pass filter (or the panel's Low Cut)",
-              "Clears the low rumble first, then a gentle DeNoise pass settles what remains"
-            ]
-          },
-          {
-            "cells": [
-              "Gusty wind across the microphone",
-              "An honest limit",
-              "Signal and noise are mixed beyond what reduction can separate — no built-in setting reliably rescues it, and stacking more tools does not change that"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "hand-to-tool",
-      "title": "When Premiere can't settle it: hand the recording to the tool, step by step",
-      "body": "If the noise still wins after the workflow above — heavy wind, noise that changes character, a voice buried under the room — stop stacking effects. The straightest route left for premiere pro remove background noise from audio is the free browser tool on our home page, which runs an AI separation model on the file in your browser. The hand-off is five steps:",
-      "items": [
-        {
-          "title": "1. Export the audio from Premiere",
-          "body": "Right-click the clip and choose Export, or File → Export → Audio, and write the problem section out as a WAV."
-        },
-        {
-          "title": "2. Drop it into the tool",
-          "body": "Open the [remove background noise from audio](/) tool on the home page and drop the WAV into it at the top. It runs entirely on your device — no upload, no account."
-        },
-        {
-          "title": "3. Listen to the before and after",
-          "body": "Play the original and the cleaned track side by side in the tool and judge with your own ears before you commit to the result."
-        },
-        {
-          "title": "4. Export the cleaned WAV",
-          "body": "The download keeps the original length, so the file picks up exactly where the Premiere export left off."
-        },
-        {
-          "title": "5. Lay it back on the timeline",
-          "body": "Import the WAV into your project and place it in the original clip's slot — the next section keeps it locked to the picture."
-        }
-      ]
-    },
-    {
-      "id": "wav-back-timeline",
-      "title": "Back on the timeline: keeping the cleaned WAV in sync with the picture",
-      "body": "The exchange stays in sync because nothing changes length: the tool exports the cleaned audio at the original duration — same start, same end as the file you exported from Premiere — so it drops onto the timeline in the original clip's place with no re-aligning. Two habits keep it that way:",
-      "items": [
-        {
-          "title": "Export the exact range you are replacing",
-          "body": "Not a rougher stretch around it — the WAV then matches the picture frame for frame."
-        },
-        {
-          "title": "Mute the original clip instead of deleting it",
-          "body": "Switching back for an A/B against Premiere's own result takes one click."
-        },
-        {
-          "title": "Redo the export if the edit changed after it",
-          "body": "If you trimmed, nudged or split the clip after exporting, export again before you clean — or the cleaned file lands out of step with the picture."
-        }
-      ]
-    },
-    {
-      "id": "other-editors",
-      "title": "Two other routes, by the editor you are in",
-      "body": "The Premiere walkthrough above is one way to a clean track; where you finish the job depends on the software in front of you.",
-      "items": [
-        {
-          "title": "If you would rather stay in a desktop editor",
-          "body": "[Remove background noise in Audacity](/audacity-noise-reduction/) walks the free Noise Reduction effect from profile capture to export."
-        },
-        {
-          "title": "If you are working on audio alone",
-          "body": "The [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide pairs each noise source with its fix and does the whole cleanup free in the browser."
-        }
-      ]
-    },
-    {
-      "id": "cta",
-      "title": "Drop the recording into the tool",
-      "body": "Premiere got you this far; [the tool at the top of our home page](/) finishes the job. Export the WAV from your timeline, hear the before and after in the tool, and take the cleaned track straight back to the timeline — no install, and nothing leaves your machine."
     }
   ],
   "faq": [
     {
       "question": "Where is the noise reduction in Premiere Pro?",
-      "answer": "Two places. The Essential Sound panel (Window → Essential Sound) carries the repair tools — DeHummer, DeEsser, DeNoiser — once you assign the clip as dialogue, and the standalone DeNoise effect lives in the Effects panel, dragged onto the clip with its Amount knob in Effect Controls. The sections above walk both routes."
+      "answer": "Two places. The Essential Sound panel (Window > Essential Sound): tag the clip as Dialogue, then use Repair > Reduce Noise. Or apply the DeNoise effect directly from the Effects panel. Both use the same underlying reduction."
     },
     {
-      "question": "Should I use DeNoise or Adaptive Noise Reduction?",
-      "answer": "Pick by the noise, not by habit. DeNoise is one fixed reduction pass — the right final step for general residue once the specific fault is fixed. Adaptive Noise Reduction keeps re-learning noise that never changes character, which suits a steady fan or air-conditioning drone better than any one setting. For mains hum, DeHummer comes first. Fix the specific fault, then let DeNoise clean what is left."
+      "question": "How much Reduce Noise should I use?",
+      "answer": "Start around 40 percent and preview. Raise it until the steady hiss or fan disappears, stop before the voice sounds dull or processed. Above about 60 percent most dialogue starts to degrade."
     },
     {
-      "question": "How far up should I push the DeNoise slider?",
-      "answer": "Raise the Amount while the clip plays and stop at the point where the noise stops drawing attention, then toggle the effect off and on to check against the original. The signs of going too far are consistent: consonants go soft at the edges, a watery shimmer creeps in, the voice turns hollow and distant. Any of those means one nudge too many — back down until the voice sounds solid again."
+      "question": "Does Premiere Pro work for wind noise?",
+      "answer": "Not well. Reduce Noise, DeHum and Reduce Rumble all target steady sounds, and wind gusts are not steady. Cut gust passages manually, or clean the file in a tool that handles speech specifically."
+    },
+    {
+      "question": "Can Premiere Pro export just the cleaned audio?",
+      "answer": "Yes. Select the sequence, then File > Export > Media and choose a WAV audio format, or right-click the clip and export it alone. You get the full cleaned track, not just a preview."
+    },
+    {
+      "question": "Why does my voice sound muffled after DeNoise?",
+      "answer": "The slider is too high for that clip, or the clip mixes several voices at different distances. Lower Reduce Noise, split the clip and treat each voice separately, then rejoin them."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Remove background noise in Premiere Pro",
+        "description": "Step-by-step Premiere Pro noise reduction with the Essential Sound panel, DeHum and DeNoise.",
+        "author": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
+  }
 }

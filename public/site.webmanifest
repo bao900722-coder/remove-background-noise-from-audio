@@ -1,11 +1,11 @@
 {
   "name": "Remove Background Noise From Audio",
   "short_name": "Remove Background Noise ",
-  "description": "Clean voice recordings in your browser: free, no sign-up, no upload. An on-device model removes fan, hum and hiss, and you download the full result.",
+  "description": "Remove background noise from audio free in your browser. No sign-up, no upload: your file never leaves your device. One-click denoise, A/B preview, WAV download.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#12161b",
-  "theme_color": "#12161b",
+  "background_color": "#14171a",
+  "theme_color": "#14171a",
   "icons": [
     {
       "src": "/favicon.svg",

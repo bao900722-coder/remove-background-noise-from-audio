@@ -1,417 +1,585 @@
 {
-  "title": "Remove Background Noise From Audio — Free, No Upload",
-  "description": "Clean voice recordings in your browser: free, no sign-up, no upload. An on-device model removes fan, hum and hiss, and you download the full result.",
+  "title": "Remove Background Noise From Audio — Free Online Denoiser",
+  "description": "Remove background noise from audio free in your browser. No sign-up, no upload: your file never leaves your device. One-click denoise, A/B preview, WAV download.",
   "brandName": "Remove Background Noise From Audio",
-  "domain": "remove-background-noise-from-audio.shipsite-preview.dev",
+  "domain": "audio.yizuolab.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Remove Background Noise From Audio — Free, No Upload",
-      "description": "Remove background noise from audio in your browser. Free, no upload, no sign-up: the whole file is denoised on your device and you download the cleaned WAV.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Home",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "d9ffa686e32760233738dc4e4d334e2cca848f9ee6e859eedf2d285946734697",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:cec5fb6af8231705e9f8f6b3d1cc7b861b04494024cc9a3db704d60eefafd76c",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing — Remove Background Noise From Audio",
-      "description": "Plans for cleaning voice recordings: free on-device noise removal with full WAV export, cloud speed from $9.99 a month, or a one-time 3-hour pack.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "33e5769ef8e7f239c7ea1319cb867ed58a024335be0b345493c18ce4e8ca5fb5",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:38b5e0d4bfbd57be454ed7d873908c244f570bc84b35f354bc7473831da3a5b6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact — Remove Background Noise From Audio",
-      "description": "Write to Remove Background Noise From Audio about a cleaning result, a missing feature, a billing question or a privacy request. The form reaches the site's owner.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact — Remove Background Noise From Audio",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "3181d99ff6ec80ee19f13d7e58a9ce76cd0453afc13c1ab9c28839c116625a51",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:eb90fa24d832fd68156d42b14f7931402bda6d6bba22207f38b4b7cc64dcee71",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Remove Background Noise From Audio",
-      "description": "How Remove Background Noise From Audio handles your files and data: free noise reduction runs on your device with no uploads, and cloud work is explained here.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy — Remove Background Noise From Audio",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "1bd620c9515193c8b715204af76edd295066c6b524436b3a6e9f9730703b5494",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:710c1c924e7bee64f1736ea3d3cd065b76343a07a540f15565b6733a60b593b7",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use — Remove Background Noise From Audio",
-      "description": "The terms of use for Remove Background Noise From Audio: what the service does, acceptable use of the noise reduction tool, and no affiliation with other audio brands.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms of Use — Remove Background Noise From Audio",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ebdd56d5b0dfd4133e0263ab6addc391bb064a34c170b5e2bc4662b7e5760841",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:5b4bd61a3ec87ff966971f8aace79e92fdf9211eafbcbb9e335d05f69edb292b",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-15"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — Remove Background Noise From Audio",
-      "description": "Remove Background Noise From Audio uses only the cookies it needs to run the site and keep you signed in. No advertising trackers.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Policy — Remove Background Noise From Audio",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "af6e114843dd7af1f4c0f09efa1c2c0a70c7c44bf0f5bad009265e33747cfa81",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:15b6d04af68bb8a8b824f28b89cfe0270bac36c9984f49e354c4ad98c05438cd",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refunds & Cancellations — Remove Background Noise From Audio",
-      "description": "Cancel any Remove Background Noise From Audio plan anytime. Refund requests within 14 days of a charge go through the contact form.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds & Cancellations — Remove Background Noise From Audio",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f92888693e5e7ba5f7090fca7ba881aaf83b9fdfd4e3896384a5286754bbe48a",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:12388894ffd2f371eb8579eba88ad2193a8a4ba08f602c010877b892f4650ba9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/audacity-noise-reduction/",
-      "contentKey": "audacity-noise-reduction",
-      "role": "tool_adjacent",
-      "title": "Remove Background Noise Audacity: Step-by-Step Guide + a Free Alternative",
-      "description": "How Audacity's Noise Reduction works, a step-by-step guide and its limits — plus a free browser tool that cleans voice recordings without installing anything.",
-      "index": true,
-      "navLabel": "Audacity guide",
-      "lastModified": "2026-12-14",
-      "canonical": "/audacity-noise-reduction/"
-    },
-    {
-      "path": "/remove-background-noise-in-premiere-pro/",
-      "contentKey": "remove-background-noise-in-premiere-pro",
-      "role": "guide",
-      "title": "Remove Background Noise in Premiere Pro (Built-in Tools)",
-      "description": "Strip fan noise, hum and hiss from dialogue with Premiere Pro's Essential Sound panel and DeNoise effect — plus a free, no-upload browser option.",
-      "index": true,
-      "navLabel": "Premiere Pro",
-      "lastModified": "2026-12-15",
-      "canonical": "/remove-background-noise-in-premiere-pro/"
-    },
-    {
-      "path": "/how-to-remove-background-noise-from-audio/",
-      "contentKey": "how-to-remove-background-noise-from-audio",
-      "role": "guide",
-      "title": "How to Remove Background Noise From Audio",
-      "description": "Follow-along steps to remove background noise from audio, then denoise your file free in the browser — no upload, before/after listening and clean export.",
-      "index": true,
-      "navLabel": "Noise Removal Guide",
-      "lastModified": "2026-12-18",
-      "canonical": "/how-to-remove-background-noise-from-audio/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Remove Background Noise From Audio Online Free",
+    "description": "Drop in a recording with steady background noise and clean it right in your browser. Free, no upload, no sign-up, and the cleaned track downloads as a WAV file.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Denoise Audio",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "18212c6e39fbc6980ce8343e27e30867bab0d5cc7a2abe739a735115162d578b",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:921880a9db73e828bc5585eb6bde6bdffb59cd34ee535da59af6722bd24e44b5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/audio-invert-online/",
+    "contentKey": "audio-invert-online",
+    "title": "Audio Invert Online — Free Polarity Inverter",
+    "description": "Flip a recording's polarity 180 degrees in your browser with no upload and no sign-up. Loudness stays identical, A/B preview, full free WAV download.",
+    "index": true,
+    "canonical": "/audio-invert-online/",
+    "navLabel": "Audio Invert",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/audio-invert-online/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a94068654c2106b3c29d9cd89222f2a404e5a9e52fc0b2d5b7abd78d5e1b2de5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f3521783a9f42f8d739d8d03a6fb27dccc39ed919f666852679b7635dd9d605c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/how-to-remove-background-noise-from-audio/",
+    "contentKey": "how-to-remove-background-noise-from-audio",
+    "title": "How to Remove Background Noise From Audio (Free, Step-by-Step)",
+    "description": "Remove background noise from audio step by step: pick the right method, build a noise profile, and clean fan noise, hum and hiss from voice recordings free in your browser.",
+    "index": true,
+    "canonical": "/how-to-remove-background-noise-from-audio/",
+    "navLabel": "How It Works",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-to-remove-background-noise-from-audio/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a3cb87bf93efdd17b41ba977720dbaf6a38fdf668bf5cfc53b6dd771f7b5a2ba",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0ede9bd12fc9141458f90e3e54b8b0a9f046527c7e799e24695706c1b0de5786",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/audacity-noise-reduction/",
+    "contentKey": "audacity-noise-reduction",
+    "title": "Audacity Noise Reduction: Step-by-Step Guide",
+    "description": "Audacity noise reduction in three steps: capture a noise profile, set the reduction sliders, export clean WAV. Plus when a browser denoiser is the faster route.",
+    "index": true,
+    "canonical": "/audacity-noise-reduction/",
+    "navLabel": "Audacity Guide",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/audacity-noise-reduction/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0587485fc488219256a8c35c46958e6cecd0953753f25e04ea308fbd571e6f1f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b54b5445573589946658dd67d11678fc08425b8dafb90e663408c27db315a0da",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/remove-background-noise-in-premiere-pro/",
+    "contentKey": "remove-background-noise-in-premiere-pro",
+    "title": "Remove Background Noise in Premiere Pro: Step-by-Step Guide",
+    "description": "Remove background noise in Premiere Pro with the Essential Sound panel: tag the clip as dialogue, raise Reduce Noise, fix hum, export. When to skip the timeline and denoise in the browser instead.",
+    "index": true,
+    "canonical": "/remove-background-noise-in-premiere-pro/",
+    "navLabel": "Premiere Pro Guide",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/remove-background-noise-in-premiere-pro/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "dbb850c210a4ad47441744eea2dfc1d179b9f47d33c5c22a89847499ce533e29",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:02660be686492616ee403445dd4ed5aa7b69367287de7b386f7ba3e99d2e3d85",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — Free Tool, Pro & Studio Plans",
+    "description": "The denoiser and polarity inverter are free in your browser. Pro and Studio plans add bigger files, longer tracks, batch jobs and video exports, monthly or yearly.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c9035eb063156b4eedec440ce43fccdd3f5058c4158c0107ad1723b01574d960",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:ca28d5acb3cfd4afcf34967e666cb931c1737c9d9d0d105516394487ba66472c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund and Cancellation Policy",
+    "description": "How refunds and cancellations work on Remove Background Noise From Audio.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3cfe56b2d01e08fa53a1abd36e7312f3e5f6e4f372f5bbd0e33539996a29ae61",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7b81d542f1ca8dade688b4cf885efbbe3a50cf1135bc36b7347bbde55d3d529d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service",
+    "description": "The terms that govern your use of Remove Background Noise From Audio.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "57b320c652c4172e504966986f7e984372e851af7dc3a7241482632aecc652ea",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5d48a23078e501954b76795bb50854fc1d1b83a709f1f8598f5d2cc0c632e99e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy",
+    "description": "Which cookies and local storage Remove Background Noise From Audio uses, and how to control them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c5b4a175e7aac3d3d530779cf89933bab0e7994d9372865d611f331d90ca8477",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:85cf05ac69ef5affe36a18aa35e6fbd36828baa2ab6c99e8078dfd5451f0c2c0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Remove Background Noise From Audio",
+    "description": "Write to the team behind this free browser noise remover: wrong results, missing features, billing questions or privacy requests go through the form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "bc88356cd06ffdb27f5dd7f139cfee40a419b6c4c001c0792d962436406f5e55",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6edb38fb1480be09439c8b4804df5bcd6bacc71af08931262346b8d6c6ef96f9",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy",
+    "description": "What this site processes: your files stay in your browser during a cleanup, account email and payment details go to their providers, and nothing is sold or tracked.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3420f89e6ca8561081ee2cf10938dc13b890e098b8fa2b41727e7f1d3962f2fe",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:516c2fbc566b0eb7f608b87b466c5871897857eca2a0f78d82a7ad195f76ff5b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-27"
+  }
+],
   "nav": [
-    {
-      "label": "Home",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Audacity guide",
-      "href": "/audacity-noise-reduction/"
-    },
-    {
-      "label": "Premiere Pro",
-      "href": "/remove-background-noise-in-premiere-pro/"
-    },
-    {
-      "label": "Noise Removal Guide",
-      "href": "/how-to-remove-background-noise-from-audio/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Denoise Audio",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "How It Works",
+        "href": "/how-to-remove-background-noise-from-audio/"
+      },
+      {
+        "label": "Audio Invert",
+        "href": "/audio-invert-online/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#12161b",
-    "surface": "#1c232b",
-    "text": "#e9edf0",
-    "accent": "#2bd4bd",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#14171a",
+  "surface": "#1e2226",
+  "text": "#f2efe6",
+  "accent": "#ffd23f",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One bench: every page is a dark ink field with one bright wo",
-    "navigationModel": "Header with logo and two grouped links; every other page rea",
-    "heroComposition": "One compact h1 line, then the tool card filling the screen —",
-    "radiusFamily": "One soft family: 14px cards and tool frame, 9px controls and",
-    "buttonGeometry": "Flat fills only, no gradients or shadows: solid teal primary",
-    "surfaceTreatment": "Panels are fills one tone step from the ink ground with a 1p",
-    "backgroundTexture": "None drawn: the ground is flat studio ink; the only texture",
-    "dataDisplay": "Waveforms and the comparison table: data drawn in code in th",
-    "iconLanguage": "Simple stroked marks in one line weight: upload arrow, play",
-    "sectionSequence": [
-      "tool",
-      "how-it-works",
-      "noise-types",
-      "limitations",
-      "free-vs-paid",
-      "faq",
-      "closing-action"
-    ],
-    "density": "comfortable",
-    "motion": "responsive",
-    "motionMotifs": [
-      "the after waveform draws in left-to-right while the model wo",
-      "the play control swaps to Pause while a track plays",
-      "pressed buttons deepen their fill; no hover lift on cards"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#12161b",
-      "surface": "#1c232b",
-      "text": "#e9edf0",
-      "accent": "#2bd4bd",
-      "secondary": "#f5b84c",
-      "gradient": {
-        "angle": 165,
-        "from": "#152d2e",
-        "to": "#1a4f4c"
-      },
-      "font": "'Public Sans', sans-serif",
-      "headingFont": "'Space Grotesk', sans-serif"
+  "layoutArchetype": "One tool bench filling the first screen; below it a two-colu",
+  "navigationModel": "Header with the meter-bar mark and wordmark left, four links",
+  "heroComposition": "One compact h1 line only, then the tool bench filling the sc",
+  "radiusFamily": "one family: 14px panels and the tool bench, 8px controls; ne",
+  "buttonGeometry": "flat fills only, no gradients or shadows; solid meter yellow",
+  "surfaceTreatment": "panels are fills one tone step above the graphite ground wit",
+  "backgroundTexture": "none drawn: the ground is flat graphite; the only living ele",
+  "dataDisplay": "waveforms drawn as segmented meter bars; comparison tables t",
+  "iconLanguage": "simple 2px stroked marks in one line weight: upload arrow, p",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "use-cases",
+    "limitations",
+    "bigger-jobs",
+    "try-it"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "level-meter segments lighting left-to-right as a job's stage",
+    "the result's meter-bar waveform rising in when the clean fin",
+    "play controls toggling between Play and Pause in place"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#14171a",
+    "surface": "#1e2226",
+    "text": "#f2efe6",
+    "accent": "#ffd23f",
+    "secondary": "#5a646e",
+    "gradient": {
+      "angle": 165,
+      "from": "#302d1e",
+      "to": "#5b4f25"
     },
-    "variantDefaults": {
-      "hero": "one compact title line only, nothing else above the tool"
-    },
-    "aestheticDirection": "studio ink bench — deep editing-desk ink, one signal teal, c",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.02em",
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Quiet the room, keep the voice.",
-      "lede": "Drop your recording in and the tool removes the steady noise on your own device — free, with the full cleaned WAV."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'IBM Plex Sans', 'Segoe UI', sans-serif",
+    "headingFont": "'Space Grotesk', 'Segoe UI', sans-serif"
   },
+  "variantDefaults": {
+    "hero": "One compact title line only; nothing sits between it and the"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.3
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Hear the room disappear.",
+    "lede": "Drop in a noisy recording, hear the cleaned result, and download the full WAV — free, no sign-up, nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact line reading as the tool's title; nothing sits b",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one bounded bench filling the screen: drop zone left, result",
+        "capability": "denoise-audio",
+        "motion": "meter segments light left-to-right as stages complete; resul"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "stack",
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain numbered steps, no card boxes, the worked photograph a",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "the recording-session photograph at column width with its cr",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 5,
+            "sticky": true,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "quiet tone-step panels for each recording type",
+                "source": "use-cases"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limitations"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "source": "bigger-jobs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line whose single button reads the tool's own ve",
+        "source": "try-it"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/audio-invert-online/": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav",
-          "variant": "ink bar, logo left, links grouped close to it, one quiet Pri"
+          "type": "nav"
         },
         {
           "type": "hero",
-          "variant": "tool-title: one compact h1 line only, no intro, no badge, no",
+          "variant": "one compact line reading as the inverter's title",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "studio bench card: the whole first screen — drop zone with C",
-          "capability": "on-device-denoiser",
-          "motion": "the after track draws in left-to-right as cleaning progresse"
+          "variant": "the same bench as the home tool, preset for inversion: drop",
+          "capability": "invert-polarity",
+          "motion": "the waveform flips upside down in place as the result arrive"
         },
         {
-          "type": "stack",
+          "type": "row",
           "children": [
             {
-              "type": "steps",
-              "variant": "four plain numbered steps, the worked flow, no card boxes",
-              "source": "how-it-works",
-              "span": 8
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "steps",
+                      "source": "how-it-works"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "why-invert"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "type": "media",
-              "variant": "attributed figure beside the steps, captioned",
-              "source": "how-it-works",
-              "span": 4,
-              "collapse": "stack"
-            },
-            {
-              "type": "cards",
-              "variant": "four quiet tone-step panels, one per noise type, no icons in",
-              "source": "noise-types",
-              "span": 12
-            },
-            {
-              "type": "cards",
-              "variant": "honest-limit list set as two wide rows, quieter than the noi",
-              "source": "limitations",
-              "emphasis": "quiet",
-              "span": 12
-            },
-            {
-              "type": "prose",
-              "variant": "one measured paragraph at reading measure with its two sourc",
-              "source": "free-vs-paid",
-              "span": 8
-            },
-            {
-              "type": "faq",
-              "variant": "collapsed questions, one answer each, no repeated facts",
-              "source": "faq",
-              "span": 12
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "limits"
+                }
+              ]
             }
           ]
         },
         {
           "type": "actions",
-          "variant": "one closing line whose single button reads the tool's own ve",
-          "source": "faq",
-          "label": "Denoise a recording now"
+          "variant": "one closing action with the tool's own verb, linking back to",
+          "source": "try-it"
         },
         {
           "type": "footer"
@@ -419,710 +587,819 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "pricing head: one h1 line and the monthly/annual toggle besi",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three columns side by side — Free quieter, the subscription",
-                "source": "plans",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "one comparison table, the recommended column tinted, restack",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "faq",
-            "variant": "collapsed billing questions",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "one closing action back to the free tool",
-            "source": "cta",
-            "label": "Remove the noise from a recording — free"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "contact head: one h1 line and the way to reach the site visi",
-            "emphasis": "lead"
-          },
-          {
-            "type": "aside",
-            "variant": "what to write beside the form, then what we cannot help with",
-            "span": 5,
-            "sticky": true,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "four short guidance notes",
-                "source": "what-to-write"
-              },
-              {
-                "type": "cards",
-                "variant": "two quiet out-of-scope notes",
-                "source": "what-we-cannot-help",
-                "emphasis": "quiet"
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "legal head: h1 and one short lede",
-            "emphasis": "lead"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "free-tool",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "cloud-work",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "contact-form",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "payments",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "legal head",
-            "emphasis": "lead"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "service",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "acceptable-use",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "no-warranty",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "changes",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "legal head",
-            "emphasis": "lead"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "essential-cookies",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "no-tracking",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "legal head",
-            "emphasis": "lead"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "cancelling",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "refunds",
-                "span": 8
-              },
-              {
-                "type": "prose",
-                "source": "credit-packs",
-                "span": 8
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav",
-            "variant": "ink bar, logo left, links grouped close to it, one quiet Pri"
-          },
-          {
-            "type": "hero",
-            "variant": "tool-title: one compact h1 line only, no intro, no badge, no",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "studio bench card: the whole first screen — drop zone with C",
-            "capability": "on-device-denoiser",
-            "motion": "the after track draws in left-to-right as cleaning progresse"
-          },
-          {
-            "type": "stack",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "four plain numbered steps, the worked flow, no card boxes",
-                "source": "how-it-works",
-                "span": 8
-              },
-              {
-                "type": "media",
-                "variant": "attributed figure beside the steps, captioned",
-                "source": "how-it-works",
-                "span": 4,
-                "collapse": "stack"
-              },
-              {
-                "type": "cards",
-                "variant": "four quiet tone-step panels, one per noise type, no icons in",
-                "source": "noise-types",
-                "span": 12
-              },
-              {
-                "type": "cards",
-                "variant": "honest-limit list set as two wide rows, quieter than the noi",
-                "source": "limitations",
-                "emphasis": "quiet",
-                "span": 12
-              },
-              {
-                "type": "prose",
-                "variant": "one measured paragraph at reading measure with its two sourc",
-                "source": "free-vs-paid",
-                "span": 8
-              },
-              {
-                "type": "faq",
-                "variant": "collapsed questions, one answer each, no repeated facts",
-                "source": "faq",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "variant": "one closing line whose single button reads the tool's own ve",
-            "source": "faq",
-            "label": "Denoise a recording now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Send a message to the site",
-      "summary": "Trims and tidies the visitor's message text, then hands it to the site's contact endpoint (data-shipsite-contact) for delivery to the owner's inbox.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Messages are kept by the site's owner to be read and answered, never sold or shared.",
-      "inputs": [
+  "/how-to-remove-background-noise-from-audio/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
+          "type": "nav"
         },
         {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
+          "type": "hero",
+          "emphasis": "lead"
         },
         {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "choose"
+                    },
+                    {
+                      "type": "steps",
+                      "source": "steps"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "limits"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "checklist"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "checklist"
+                }
+              ]
+            }
+          ]
+        },
         {
-          "kind": "value",
-          "label": "Sent confirmation"
-        }
-      ],
-      "states": {
-        "idle": "Form ready, fields empty",
-        "working": "Sending",
-        "success": "Your message is sent — we answer by email within a few days",
-        "error": "The message did not send; check your connection and try again",
-        "empty": "Add your name, email and a message"
-      },
-      "validation": [
+          "type": "actions",
+          "variant": "one closing action that hands the reader into the tool on th",
+          "source": "try-it"
+        },
         {
-          "id": "email-shape",
-          "rule": "email contains @",
-          "message": "Add the email you want the reply at"
+          "type": "footer"
         }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "One message per submission"
-      },
-      "telemetry": [
-        "contact-message-run"
       ]
     }
-  ],
-  "toolSpecs": [
-    {
-      "id": "on-device-denoiser",
-      "title": "Remove background noise from audio",
-      "jtbd": "Take the audio or video file the visitor drops in, remove steady background noise (fan, hum, hiss, room tone) from speech with an on-device denoising model, and return the cleaned track for preview and full local WAV download.",
-      "inputs": [
+  },
+  "/audacity-noise-reduction/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "source",
-          "kind": "file",
-          "label": "Drop a voice recording",
-          "required": true,
-          "typical": {
-            "kind": "speech",
-            "profile": "a 3–30 minute voice recording (podcast episode, interview, lecture capture) as MP3, WAV or M4A, 5–100 MB, with steady fan/hum/hiss under the speech"
-          }
-        }
-      ],
-      "output": {
-        "label": "Cleaned track",
-        "description": "A before/after preview pair rendered as two stacked waveforms with a play/pause toggle on each, the stage of the on-device model named while it works, and a full-length WAV download button for the cle"
-      },
-      "acceptance": [
+          "type": "nav"
+        },
         {
-          "id": "clean-and-export",
-          "given": {},
-          "expect": [],
-          "actions": [
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
             {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "steps",
+                      "source": "how-it-works"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "when-it-fits"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool-output]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "WAV"
-            },
-            {
-              "do": "download",
-              "target": "Download cleaned WAV",
-              "type": "wav",
-              "minSeconds": 1
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "faster-route"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "play-toggles",
-          "given": {},
-          "expect": [],
-          "actions": [
+          "type": "actions",
+          "variant": "one closing action into the browser tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/remove-background-noise-in-premiere-pro/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
             {
-              "do": "upload",
-              "target": "source",
-              "fixture": "music-wav"
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "steps",
+                      "source": "essential-sound"
+                    },
+                    {
+                      "type": "steps",
+                      "source": "per-clip"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "limits"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "alternative"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool-output]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "click",
-              "target": "[data-play-after]"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "assert-attr",
-              "target": "[data-play-after]",
-              "attr": "aria-label",
-              "equals": "Pause"
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "closing"
+                }
+              ]
             }
           ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing action into the browser tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The denoising model runs entirely in the visitor's browser; the dropped file never leaves the device. Only the paid cloud path sends input to the site's server, and only after a plan is bought."
+      ]
     }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Take the audio or video file the visitor drops in, remove steady background noise (fan, hum, hiss, room tone) from speech with an on-device denoising model, and return the cleaned track for preview and full local WAV download."
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one short line, then the cards, no prose between",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "tier cards side by side with a monthly/annual toggle; every",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "comparison table grouping rows under small headings, recomme",
+          "source": "plans"
+        },
+        {
+          "type": "faq",
+          "variant": "collapsed questions on billing, cancelling, refunds and pack",
+          "source": "plans"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "what-to-write"
+                    },
+                    {
+                      "type": "prose",
+                      "source": "what-we-cannot-help"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "refunds"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "service"
+        },
+        {
+          "type": "prose",
+          "source": "your-files"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "liability"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "essential"
+        },
+        {
+          "type": "prose",
+          "source": "payments"
+        },
+        {
+          "type": "prose",
+          "source": "no-ads"
+        },
+        {
+          "type": "prose",
+          "source": "control"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "data-we-process"
+        },
+        {
+          "type": "prose",
+          "source": "sharing"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line reading as the tool's title; nothing sits b",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "one bounded bench filling the screen: drop zone left, result",
+          "capability": "denoise-audio",
+          "motion": "meter segments light left-to-right as stages complete; resul"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "steps",
+                      "variant": "plain numbered steps, no card boxes, the worked photograph a",
+                      "source": "how-it-works"
+                    },
+                    {
+                      "type": "media",
+                      "variant": "the recording-session photograph at column width with its cr",
+                      "source": "how-it-works"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "quiet tone-step panels for each recording type",
+                  "source": "use-cases"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limitations"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "bigger-jobs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line whose single button reads the tool's own ve",
+          "source": "try-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "denoise-audio",
+    "title": "Denoise Audio",
+    "jtbd": "Take the audio or video file the visitor drops in, remove steady background noise (fan, hum, hiss, room tone) from speech with an on-device denoising engine, and return the cleaned track for preview and full local WAV download.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop in a recording",
+        "required": true
+      },
+      {
+        "id": "ns",
+        "kind": "number",
+        "label": "Strength"
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
+    "output": {
+      "label": "Cleaned track",
+      "description": "A/B player (Original/Cleaned) with the waveform drawn as meter bars, plus a full local WAV download of the cleaned track."
+    },
+    "acceptance": [
+      {
+        "id": "fan-sample",
+        "given": {
+          "ns": "1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Cleaned"
+          },
+          {
+            "kind": "contains",
+            "value": "Original"
+          },
+          {
+            "kind": "contains",
+            "value": "Download cleaned WAV"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+            "mimeType": "audio/wav",
+            "name": "voice-fan.wav"
+          }
+        },
+        "expectedState": "success"
+      },
+      {
+        "id": "error-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not an audio or video file"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "aGVsbG8=",
+            "mimeType": "text/plain",
+            "name": "notes.txt"
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The file is decoded and denoised by the browser's own audio engine on the visitor's device; nothing is uploaded, and the WAV is written locally."
   },
+  {
+    "id": "invert-polarity",
+    "title": "Audio Invert",
+    "jtbd": "Take the audio file the visitor drops in, invert its polarity by flipping the sign of every sample 180 degrees in the browser without changing loudness, and return the inverted track for A/B preview and full local WAV download.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Drop in an audio file",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Inverted track",
+      "description": "A/B player (Original/Inverted) with identical loudness shown, plus a full local WAV download of the inverted track."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Inverted"
+          },
+          {
+            "kind": "contains",
+            "value": "Download inverted WAV"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+            "mimeType": "audio/wav",
+            "name": "shipsite-test-music.wav"
+          }
+        },
+        "expectedState": "success"
+      },
+      {
+        "id": "error-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not an audio file"
+          }
+        ],
+        "files": {
+          "source": {
+            "base64": "aGVsbG8=",
+            "mimeType": "text/plain",
+            "name": "notes.txt"
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Every sample's sign is flipped locally in the browser; the file never leaves the device and the WAV download is written locally."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Take the audio or video file the visitor drops in, remove steady background noise (fan, hum, hiss, room tone) from speech with an on-device denoising engine, and return the cleaned track for preview and full local WAV download.","Take the audio file the visitor drops in, invert its polarity by flipping the sign of every sample 180 degrees in the browser without changing loudness, and return the inverted track for A/B preview and full local WAV download."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "bbef36ea706bbda95cf91d7224eb8a29789269a54612b315da4c9c0bd5870e64",
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "4bae09ea4f7c54fc26160193ab2ddc58a1c1a2e3598c79ed89bbce7da581461a",
   "assetPlan": [
-    {
-      "path": "/images/podcaster-session.png",
-      "subject": "A podcaster recording voice at a home desk in the evening, headphones on, speaking into a microphone",
-      "purpose": "",
-      "alt": "A person recording a podcast at a home desk in the evening, speaking into a microphone with headphones on",
-      "source": "https://images.pexels.com/photos/14540970/pexels-photo-14540970.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/mic-a-pad-and-a-keyboard-14540970/",
-      "license": "pexels-license",
-      "attribution": "Alan Quirván via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a captioned figure beside the how-it-works steps, cropped to a tall panel with a slight cool grade so the evening session light sits inside the studio-in",
-      "shape": "tall panel with softly rounded corners matching the card radius"
-    },
-    {
-      "path": "/images/entities/free.svg",
-      "subject": "Free",
-      "purpose": "",
-      "alt": "Free",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Free",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/creator.svg",
-      "subject": "Creator",
-      "purpose": "",
-      "alt": "Creator",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Creator",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/creator-yearly.svg",
-      "subject": "Creator yearly",
-      "purpose": "",
-      "alt": "Creator yearly",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Creator yearly",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/studio.svg",
-      "subject": "Studio",
-      "purpose": "",
-      "alt": "Studio",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Studio",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/studio-yearly.svg",
-      "subject": "Studio yearly",
-      "purpose": "",
-      "alt": "Studio yearly",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Studio yearly",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/3-hour-cloud-pack.svg",
-      "subject": "3-Hour Cloud Pack",
-      "purpose": "",
-      "alt": "3-Hour Cloud Pack",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "3-Hour Cloud Pack",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#12161B;--surface:#1C232B;--surface-alt:#232B34;--text:#E9EDF0;--text-dim:#A9B4BC;--accent:#2BD4BD;--on-accent:#06231F;--secondary:#F5B84C;--line:#2E3840;--radius:14px;--radius-small:9px;--heading-font:'Space Grotesk',sans-serif;--body-font:'Public Sans',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--body-font);line-height:1.6}h1,h2,h3{font-family:var(--heading-font);font-weight:600;letter-spacing:-0.02em;line-height:1.15}a{color:var(--accent)}.ss-tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}.ss-tool [data-drop]{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius-small)}.ss-tool [data-drop]:hover,[data-drop].drag-over{border-color:var(--accent)}button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);font-weight:600}button.ss-primary:hover{background:#3FE0C9}button.ss-primary:active{background:#24B8A2}button.ss-primary[aria-disabled=true]{opacity:.45}button.ss-primary[aria-disabled=true]:hover{background:var(--accent)}:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.wave-after{stroke:var(--accent)}.wave-before{stroke:var(--text-dim)}.noise-floor{fill:var(--text-dim);opacity:.35;transition:opacity .8s}[data-state=success] .noise-floor{opacity:.08}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  {
+    "path": "/images/podcaster-session.png",
+    "subject": "A microphone, audio pad and keyboard on a desk during a recording session",
+    "purpose": "",
+    "alt": "A microphone, audio pad and keyboard on a desk during a recording session",
+    "source": "https://images.pexels.com/photos/14540970/pexels-photo-14540970.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/mic-a-pad-and-a-keyboard-14540970/",
+    "license": "pexels-license",
+    "attribution": "Alan Quirván via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set at the reading column's width inside the how-it-works steps, edges cut to the site's 14px radius, credit line beneath in quiet text; its dark-desk light car"
+  },
+  {
+    "path": "/images/entities/free-limit.svg",
+    "subject": "Max file size",
+    "purpose": "",
+    "alt": "Max file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "free-limit",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro-limit.svg",
+    "subject": "Max track length",
+    "purpose": "",
+    "alt": "Max track length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pro-limit",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/studio-limit.svg",
+    "subject": "Batch files per job",
+    "purpose": "",
+    "alt": "Batch files per job",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "studio-limit",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/video-pack-10.svg",
+    "subject": "Video exports per month",
+    "purpose": "",
+    "alt": "Video exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "video-pack-10",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-rows.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-rows",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#14171a;--surface:#1e2226;--surface-alt:#31373d;--text:#f2efe6;--text-quiet:#9fb0ba;--accent:#ffd23f;--on-accent:#14171a;--error:#ff8a7a;--line:#5a646e;--radius:14px;--radius-control:8px;font-family:'IBM Plex Sans','Segoe UI',sans-serif}html{background:var(--background);color:var(--text)}h1,h2,h3{font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.01em}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:44px}.ss-primary:not([aria-disabled='true']):hover{background:#ffdb63}.ss-primary:active{background:#e6bd2e}.ss-primary[aria-disabled='true']{background:var(--accent);opacity:.45;cursor:not-allowed}.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-control);min-height:44px}.ss-secondary:hover{border-color:var(--accent);color:#fff}.ss-secondary:active{background:var(--surface-alt)}.ss-drop{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius)}.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:var(--surface-alt);color:#fff}input.ss-field,textarea.ss-field,select.ss-field{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-control);appearance:none}select.ss-field{padding-right:34px;background-image:none}.ss-select{position:relative;display:inline-flex}.ss-select::after{content:'';border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--text-quiet);pointer-events:none;margin:-6px -26px 0 0;align-self:center}input[type='range'].ss-field{accent-color:var(--accent);border:0}input[type='checkbox'],input[type='radio']{accent-color:var(--accent)}a{color:var(--accent)}.meter-strip{display:flex;gap:3px}.meter-strip span{width:6px;border-radius:2px;background:var(--line)}.meter-strip span.lit{background:var(--accent)}.ss-error{color:var(--error)}.ss-tool-part-error{display:flex;gap:10px;align-items:center}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "on-device-denoiser"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "/fonts/fonts.css"
+  "executableCapabilityIds": [
+    "denoise-audio",
+    "invert-polarity"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"],
   "ogImage": "/images/podcaster-session.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Home",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Audacity guide",
-          "href": "/audacity-noise-reduction/"
-        },
-        {
-          "label": "Premiere Pro",
-          "href": "/remove-background-noise-in-premiere-pro/"
-        },
-        {
-          "label": "Noise Removal Guide",
-          "href": "/how-to-remove-background-noise-from-audio/"
-        }
-      ]
-    },
-    {
-      "title": "Help",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refunds & Cancellations",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "contactEmail": "hello@audio.yizuolab.com",
-  "footerNote": "Remove Background Noise From Audio is an independent site run by its owner and is not affiliated with any audio software brand named on its pages. Free noise reduction runs on your own device; paid cloud minutes are sold per the pricing page.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-1G4PDVFC5X",
-    "clarity": "zsxivuw6vc",
-    "gtm": "GTM-T9WZPWHG"
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Denoise Audio",
+        "href": "/"
+      },
+      {
+        "label": "Audio Invert",
+        "href": "/audio-invert-online/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How It Works",
+        "href": "/how-to-remove-background-noise-from-audio/"
+      },
+      {
+        "label": "Audacity Guide",
+        "href": "/audacity-noise-reduction/"
+      },
+      {
+        "label": "Premiere Pro Guide",
+        "href": "/remove-background-noise-in-premiere-pro/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
   }
+],
+  "footerNote": "Runs entirely in your browser — your recordings never leave your device. Prices in USD, checkout by Stripe. This site is independent and not affiliated with Audacity, Adobe, or any tool named in its guides."
 }

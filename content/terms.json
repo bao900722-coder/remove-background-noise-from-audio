@@ -1,39 +1,53 @@
 {
-  "title": "Terms of Use — Remove Background Noise From Audio",
-  "description": "The terms of use for Remove Background Noise From Audio: what the service does, acceptable use of the noise reduction tool, and no affiliation with other audio brands.",
-  "h1": "Terms of use",
-  "heroText": "These terms cover the use of this site and its noise reduction tool. By using the site you accept them.",
+  "title": "Terms of Service",
+  "description": "The terms that govern your use of Remove Background Noise From Audio.",
+  "h1": "Terms of service",
+  "heroText": "Remove Background Noise From Audio is an independent site run by its owner. By using the site you agree to these terms.",
   "ctas": [],
   "sections": [
     {
-      "body": "Remove Background Noise From Audio is an independent site, not affiliated with any audio software brand named on its pages. It removes steady background noise such as fan noise, electrical hum, hiss and static, and room tone from voice recordings, on your device for free or through paid cloud minutes.",
       "id": "service",
-      "title": "What the service is"
+      "title": "The service",
+      "body": "The site offers free in-browser audio tools and optional paid plans. Paid processing, files, durations, batch sizes and export allowances are as stated on the [pricing page](/pricing/)."
     },
     {
-      "body": "Clean only audio you have the right to work with. Do not use the tool to break the law, to strip protections from material you do not own, or to interfere with the site or other visitors.",
+      "id": "your-files",
+      "title": "Your files",
+      "body": "You keep all rights to the audio and video you process. We claim no license over your content beyond what is technically needed to process it for you. Do not upload material you have no right to process."
+    },
+    {
       "id": "acceptable-use",
-      "title": "Acceptable use"
+      "title": "Acceptable use",
+      "body": "Do not use the site to process unlawful content, to attack the service, or to circumvent payment. We may suspend or terminate service for breach of these terms, cancel remaining purchased exports or credits on breach, and refuse further support to accounts that repeatedly breach them."
     },
     {
-      "body": "These terms stay in effect for as long as you use the service.\n\nIf you seriously break these terms — for example using the tool in ways forbidden under Acceptable use, attempting fraud or abuse, or interfering with the site or other visitors — we may:\n\n- Suspend or terminate your access to the service, in whole or in part, with or without advance notice where the breach is serious;\n- Cancel any cloud minutes or other paid allowances you have bought, without refund for allowances consumed by the violating use;\n- Refuse further customer support for the account involved;\n- Take any other step the law allows.\n\nWhere the problem can be fixed, we will usually warn you first and give you a chance to correct it before ending your access. If we suspend or terminate your account for something other than your own breach, we will refund the unused portion of any prepaid cloud minutes.\n\nYou can stop using the service at any time. Subscriptions can be managed or cancelled any time from the billing portal — the Manage subscription button under the plans on the pricing page, or the same control in your account menu. Questions about termination: hello@audio.yizuolab.com.",
-      "id": "term-termination",
-      "title": "Term & termination"
+      "id": "liability",
+      "title": "Warranty and liability",
+      "body": "The service is provided as is, without warranties. We are not liable for lost or corrupted files; keep your own backups. Nothing here limits liability where the law does not allow that."
     },
     {
-      "body": "The service is provided as is. AI noise reduction improves speech but does not reconstruct damaged audio, and results vary with the recording. We cannot guarantee a specific outcome, and we are not liable for lost data or indirect losses. Paid plans are governed by the refund page alongside these terms.",
-      "id": "no-warranty",
-      "title": "No warranty"
-    },
-    {
-      "body": "We may update these terms and the tool itself. Continued use of the site after a change means you accept the updated terms.",
       "id": "changes",
-      "title": "Changes"
+      "title": "Changes and contact",
+      "body": "We may update these terms; the current version is always on this page. Questions go through the [contact page](/contact/) message form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of use"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of service",
+        "author": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
   }
 }

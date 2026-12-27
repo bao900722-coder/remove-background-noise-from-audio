@@ -1,52 +1,58 @@
 {
-  "title": "Contact — Remove Background Noise From Audio",
-  "description": "Write to Remove Background Noise From Audio about a cleaning result, a missing feature, a billing question or a privacy request. The form reaches the site's owner.",
-  "h1": "Contact",
-  "heroText": "Remove Background Noise From Audio is an independent site run by its owner, and the form below is the way to reach them. Tell us what you need and what you were working on, and we will answer by email within a few days.",
-  "ctas": [],
+  "title": "Contact Remove Background Noise From Audio",
+  "description": "Write to the team behind this free browser noise remover: wrong results, missing features, billing questions or privacy requests go through the form on this page.",
+  "h1": "Contact us",
+  "heroText": "This site is run by its owner, and the fastest way to reach them is the message form on this page. Every message is read by a person.",
+  "ctas": [
+    {
+      "label": "Back to the noise remover",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Each kind of message needs slightly different details. Include the ones listed here and your answer comes faster.",
+      "body": "Pick the kind of message below and include what is listed, so your message can be acted on without a round of questions.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Say what you dropped in, what noise you wanted gone (fan noise, hum, hiss and static), and what came back. Paste the input file name and the result you expected, so the fault can be reproduced."
+          "title": "A result looks wrong",
+          "body": "Say the file type you dropped in, the noise you heard in the original, and the result you expected. A short description is enough; we cannot listen to your file, because it never left your device."
         },
         {
-          "title": "A missing feature or a bug",
-          "body": "Describe what you tried to do and where it stopped. A note on your browser and device helps: the free tool runs on your device, so what works in one browser may fail in another."
+          "title": "A missing feature",
+          "body": "Name the job you wanted done and the format or file size that stopped you. Feature requests go straight into the planning list."
         },
         {
-          "title": "A billing question",
-          "body": "Include the plan you bought, the date of the charge and the email you paid with. For refunds, the terms on the refund page say what to expect."
+          "title": "A plan or billing question",
+          "body": "Include the plan name and, for a payment problem, the date and amount on your receipt. Refund and cancellation terms live on the [refund policy page](/refund/)."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you want removed and which payment email identifies your account. Cloud work is billed through checkout; requests tied to a payment are matched against that email."
+          "body": "Say what you want removed or explained. What the site stores is described on the [privacy policy page](/privacy/)."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
       "title": "What we cannot help with",
-      "body": "A few things fall outside this site.",
-      "items": [
-        {
-          "title": "Other software",
-          "body": "We cannot walk you through Audacity noise reduction settings or any other editor. This site supports its own tool only."
-        },
-        {
-          "title": "Legal disputes over recordings",
-          "body": "We cannot judge who owns a voice recording or mediate a dispute between you and anyone else in it."
-        }
-      ]
+      "body": "The site cannot clean your files for you by hand, edit recordings on request, or give advice on audio hardware purchases. The tools here are the product; everything they do, you can run yourself on the page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact — Remove Background Noise From Audio"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact us",
+        "url": "https://audio.yizuolab.com/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
   }
 }

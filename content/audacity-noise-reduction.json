@@ -1,237 +1,121 @@
 {
-  "title": "Audacity Noise Reduction: How It Works + Free Alternative",
-  "description": "How Audacity's Noise Reduction works, a step-by-step guide and its limits — plus a free browser tool that cleans voice recordings without installing anything.",
-  "h1": "How to Remove Background Noise in Audacity (and a Faster Free Alternative)",
-  "heroText": "Use the browser denoiser at the top of this page: on-device processing, a before-and-after listen, and the full cleaned track exported free — in one drop, no install.",
+  "title": "Audacity Noise Reduction: Step-by-Step Guide",
+  "description": "Audacity noise reduction in three steps: capture a noise profile, set the reduction sliders, export clean WAV. Plus when a browser denoiser is the faster route.",
+  "h1": "Audacity noise reduction, step by step",
+  "heroText": "Audacity's Noise Reduction effect removes steady background noise from a voice recording in three moves: capture a noise profile from a silent stretch, apply the reduction, then export. This guide walks through each step with the settings that work, and shows where a browser denoiser saves you the setup.",
   "ctas": [
     {
-      "label": "Choose a file to denoise — free",
+      "label": "Denoise my audio in the browser",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See what paid plans add",
-      "href": "/pricing/"
     }
   ],
   "sections": [
     {
-      "id": "short-answer",
-      "title": "The one-minute answer: what Audacity cleans well",
-      "body": "Yes, Audacity can remove background noise from a recording — steady noise like a fan, a laptop hum or hiss cleans up well. The catch is that it never happens in one move: Audacity's route has two manual passes, and the browser tool below runs the same denoising automatically.\n\nIf you just recorded something and need it clean before you publish, the [remove background noise from audio](/) browser route gets you there in one drop; the rest of this page walks through Audacity's way step by step, so you can pick which suits the job in front of you.",
-      "items": [
+      "id": "how-it-works",
+      "title": "How the effect works",
+      "body": "Audacity noise reduction is a two-pass method. First it learns what your noise sounds like, then it subtracts that sound from the whole track. It works on steady noise: fan, hum, hiss, room tone.",
+      "steps": [
         {
-          "title": "Your first job: hand Audacity a noise sample",
-          "body": "Before anything else you record the noise into the effect — pick a few seconds of silence and let Audacity learn from it (exact steps below)."
+          "title": "Select a silent stretch",
+          "body": "Find two seconds where only the noise plays, with no voice. Click and drag over that stretch."
         },
         {
-          "title": "Second pass: tune the effect over the whole track",
-          "body": "You pick how much reduction to apply and how smooth it sounds — find the sweet spot between noise gone and voice intact, usually after a couple of tries."
+          "title": "Capture the noise profile",
+          "body": "Open Effect > Noise Removal and Repair > Noise Reduction and click Get Noise Profile. Audacity now knows the sound to subtract."
         },
         {
-          "title": "None of that here: the tool learns the noise for you",
-          "body": "The denoiser at the top of this page runs both passes for you — it works out the noise itself and picks the reduction — while staying free and in your browser."
-        }
-      ],
-      "table": {
-        "caption": "The two routes side by side",
-        "columns": [
-          "",
-          "Audacity",
-          "Browser tool on this page"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Noise profile",
-              "Capture it by hand from a noise-only stretch",
-              "None — the model works out the noise itself"
-            ]
-          },
-          {
-            "cells": [
-              "Settings",
-              "Reduction, sensitivity and smoothing tuned by hand",
-              "None to set"
-            ]
-          },
-          {
-            "cells": [
-              "Setup",
-              "Desktop app to download and install",
-              "Nothing to install, runs in the browser"
-            ]
-          },
-          {
-            "cells": [
-              "Before/after",
-              "Export, then compare in a player",
-              "Side-by-side playback before you commit"
-            ]
-          },
-          {
-            "cells": [
-              "Cost",
-              "Free software",
-              "Free export, no account"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "how-the-tool-works",
-      "title": "Two passes: the noise profile and the full-track effect",
-      "body": "Audacity's Noise Reduction is a two-pass effect built around a sample of the noise itself. Where it earns its keep — and where it falls short:",
-      "items": [
-        {
-          "title": "Pass one: capture a noise profile",
-          "body": "You find a stretch of the recording where nobody speaks — room tone between sentences, a pause before the intro — select it, and have Audacity learn the noise from it. Everything that follows depends on how good and how steady that sample is."
+          "title": "Apply the reduction",
+          "body": "Select the whole track (Ctrl+A), reopen the same effect, keep Noise Reduction at the default 12 dB and click OK. Preview first if you are unsure."
         },
         {
-          "title": "Pass two: apply the reduction",
-          "body": "You select the whole track, open the Noise Reduction effect again and set how much reduction to apply, along with sensitivity and frequency smoothing. Too gentle and the noise survives; too aggressive and the voice starts to suffer."
+          "title": "Listen and adjust",
+          "body": "If noise remains, apply again with a slightly higher reduction. If voices sound underwater, lower the reduction or raise the sensitivity setting above its default of 6.00."
         },
         {
-          "title": "Where it falls short",
-          "body": "The profile is a snapshot of one moment, so noise that shifts — a fan that changes speed, a neighbour's door — is treated with settings tuned for a different moment, which is where artifacts creep in. Getting a clean result takes manual tuning, often more than one attempt. And it all happens in a desktop application you have to download and install first."
+          "title": "Export a clean WAV",
+          "body": "File > Export Audio, choose WAV. You get the full cleaned track at full quality on your own disk."
         }
       ]
     },
     {
-      "id": "step-by-step",
-      "title": "Step by step: clean a track in Audacity",
-      "body": "If you have Audacity installed and want to do it by hand, this is the standard route.",
+      "id": "when-it-fits",
+      "title": "Where Audacity is the right tool",
+      "body": "Audacity is free, runs offline, and gives precise control over the noise profile. For wind noise, clicks or crowd noise it is the wrong effect: it targets steady noise only, and pushing the reduction past about 12 dB starts to damage voices.",
       "items": [
         {
-          "title": "1. Select a noise-only stretch",
-          "body": "Find a few seconds where only the room speaks — before you start talking, or a pause long enough to hold clean room tone. Select just that stretch."
+          "title": "Good fit",
+          "body": "A voice recording with constant fan, hiss, hum or room tone that you want full control over."
         },
         {
-          "title": "2. Capture the profile",
-          "body": "Go to Effect > Noise Reduction and click Get Noise Profile. Audacity now holds a fingerprint of the noise; there is no confirmation beyond the dialog closing."
-        },
-        {
-          "title": "3. Select the whole recording and apply",
-          "body": "Select all (Ctrl+A / Cmd+A), open Effect > Noise Reduction again, and set the reduction amount, sensitivity and smoothing. Start conservative — you can always run another gentle pass, but a heavy one cannot be undone."
-        },
-        {
-          "title": "4. Listen for the artifacts",
-          "body": "Play the result back against the original. The common damage: a metallic, robotic ring on the voice; swishing or watery sounds under words; consonants that come through chewed up, as if speech itself got labelled noise and removed."
+          "title": "Wrong tool",
+          "body": "Traffic, wind noise, keyboard clatter or a recording you need cleaned in one minute without learning an editor."
         }
       ]
     },
     {
-      "id": "when-browser-is-faster",
-      "title": "When one browser drop is the faster route",
-      "body": "Audacity's way suits someone already sitting in the app with time to tune. The moment you are in — a fresh recording, a publish deadline, nothing installed — the browser route is shorter.\n\nIf Premiere Pro is the editor you live in instead, the equivalent walkthrough is [removing background noise in Premiere Pro](/remove-background-noise-in-premiere-pro/).",
+      "id": "faster-route",
+      "title": "The one-minute alternative",
+      "body": "If you just need denoised audio and do not want to learn an editor, our browser tool does the same subtraction on your file on your own device: drop the file in, get the cleaned track, download it as WAV. No install, no noise profile to capture.",
       "items": [
         {
-          "title": "One drop, no noise-profile step",
-          "body": "The tool works the noise out itself — you never select a sample or tune settings."
-        },
-        {
-          "title": "Hear it before you commit",
-          "body": "The original and the cleaned track play side by side before you decide."
-        },
-        {
-          "title": "The full cleaned file exports free",
-          "body": "No desktop install stands between you and the result."
-        }
-      ],
-      "table": {
-        "caption": "What drops away in the browser",
-        "columns": [
-          "",
-          "Audacity route",
-          "Browser tool on this page"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Noise sample",
-              "Select a silent stretch and capture it by hand",
-              "Not needed — the tool works the noise out itself"
-            ]
-          },
-          {
-            "cells": [
-              "Settings",
-              "Reduction, sensitivity and smoothing tuned by hand, often more than once",
-              "None to set"
-            ]
-          },
-          {
-            "cells": [
-              "Result check",
-              "Export first, then compare in a player",
-              "Original and cleaned play side by side before you decide"
-            ]
-          },
-          {
-            "cells": [
-              "Export",
-              "Free software, after the install and two passes",
-              "The full cleaned file, free, no account"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "video-audio-track",
-      "title": "Remove background noise audacity can't reach through picture: fix the video's audio track",
-      "body": "To denoise a video's sound, pull the audio track out of the MP4, capture a noise profile and run Audacity's Noise Reduction on that track, then re-export it and swap it in for the original audio. Audacity edits sound only — the picture stays wherever your video editor keeps it — so four moves below take a noisy video track to a clean one.",
-      "items": [
-        {
-          "title": "1. Extract the audio track from the video",
-          "body": "Extract rather than re-export: with FFmpeg support installed, Audacity opens the MP4 or MOV itself and reads the audio track inside it, or you pull the track out with FFmpeg and import that. Extracting keeps the original audio untouched; re-exporting the video first would re-encode it and change the noise underneath."
-        },
-        {
-          "title": "2. Profile the noise from that extracted track",
-          "body": "Capture the profile as the step-by-step above describes, with one video-specific point: take the sample from the exported track itself, not from separately recorded room tone — the container's compression and the room's noise are baked into the same waveform, and a profile drawn from the video's own track describes both. Start gentle and listen before going heavier."
-        },
-        {
-          "title": "3. Re-export the denoised track",
-          "body": "Export the denoised track as a WAV — WAV keeps a second pass lossless too. Exporting as its own file is what makes the last move a clean swap."
-        },
-        {
-          "title": "4. Replace the video's original audio with the WAV",
-          "body": "In your video editor, replace the original audio track with the exported WAV. Replacing keeps the length unchanged, so sync stays put; muting the old track and laying the new one beside it leaves the original in the export, where the two fight in the mix."
-        },
-        {
-          "title": "When Audacity stalls, hand the video to the [browser denoiser](#tool)",
-          "body": "If FFmpeg support is missing, the container is one Audacity won't read, or the settings juggling is more than the job deserves, drop the MP4 or WebM file itself into the [browser denoiser](#tool) — up to 100 MB, no extraction first. It cleans on your own device, plays the original and the cleaned audio side by side, and exports a WAV ready for step 4."
+          "title": "Try it now",
+          "body": "The [online noise remover](/) handles fan, hum, hiss and room tone from speech, right in your browser. The [full how-to guide](/how-to-remove-background-noise-from-audio/) explains how the settings map to Audacity's."
         }
       ]
     },
     {
-      "id": "cta",
-      "title": "Clean your next track right here",
-      "body": "Skip the noise profile and the settings: drop your recording into the free tool and hear the cleaned version before you export. If you later want cloud-speed processing, longer files or batch runs, the [plans](/pricing/) add exactly that — the free browser cleaning stays free either way. [Denoise a recording now](#tool).\n\nIf you would rather skip the settings entirely, the [how to remove background noise from audio](/how-to-remove-background-noise-from-audio/) guide matches each noise source to a fix and cleans the file free in your browser."
+      "id": "closing",
+      "title": "Clean your track now",
+      "body": "",
+      "items": [
+        {
+          "title": "Denoise my audio in the browser",
+          "body": "[Open the free denoiser](/) and hear the difference in under a minute."
+        }
+      ]
     }
   ],
-  "faqTitle": "Questions only this page answers",
   "faq": [
     {
-      "question": "How should I set Audacity's three Noise Reduction sliders — reduction, sensitivity and smoothing?",
-      "answer": "Start from the dialog's own defaults — 12 dB of reduction, sensitivity 6, frequency smoothing 3 — and change one slider at a time, listening after each change. If the noise survives the first pass, raise the reduction amount in 2–4 dB steps rather than jumping straight to 20 dB. If the voice thins out or rings, step the reduction back down and give frequency smoothing a little more instead — smoothing hides the metallic artifacts better than extra reduction does. Leave sensitivity near 6 unless the noise is stubborn, and judge on the same stretch of audio every time."
+      "question": "Does Audacity noise reduction work on wind noise?",
+      "answer": "Poorly. The effect subtracts the steady sound it learned from your noise profile, and wind gusts change every second, so there is no steady profile to learn. You get better results by cutting the gusts manually or by a denoiser built for speech."
     },
     {
-      "question": "My voice sounds muffled or robotic after the reduction. How do I fix it?",
-      "answer": "That is the effect working too hard: with a high reduction amount or sensitivity, parts of the speech resemble the noise profile closely enough to get removed, leaving the voice dull, metallic or robotic. Undo it rather than stacking a second pass on top: step the reduction amount back down until the voice opens up, and raise frequency smoothing a band or two if a ringing quality remains under the words. If a gentle pass still leaves noise, two light passes beat one heavy one — reduce lightly, capture a fresh profile from what remains, and reduce again. Keep the original file untouched so you can start over from the clean source."
+      "question": "Why do voices sound robotic after reduction?",
+      "answer": "The reduction level is too high. Above roughly 12 dB the effect removes parts of the voice along with the noise. Undo, lower Noise Reduction to 6 dB or less, and reapply. A fresh, accurate noise profile matters more than a high reduction value."
     },
     {
-      "question": "The noise profile didn't capture the noise properly — what do I check?",
-      "answer": "Two things, in this order.\n\nFirst, the sample: capture the profile from a longer, steadier stretch of noise-only audio — a pause before you start talking, not a second between words — with no clicks or breaths in it. A profile taken from a busy or too-short sample misses the noise it is meant to describe.\n\nThen the noise itself, if the sample is clean and the noise survives: a profile is a snapshot of one moment, so a fan that changes speed is only partly described by it.\n\nThe fix is two light passes instead of one heavy one: apply a gentler first pass, capture a second profile from the middle of the treated track, and run a light second pass — two profiles aimed at two states of the noise do what one cannot."
+      "question": "What settings should I start with?",
+      "answer": "Audacity's defaults: 12 dB reduction, sensitivity 6.00, smoothing 3 bands. They suit most voice recordings. Change them only after listening to the result. See the official [Audacity Noise Reduction manual](https://manual.audacityteam.org/man/noise_reduction.html) for what each slider does."
     },
     {
-      "question": "Can I clean the audio of a video file in Audacity?",
-      "answer": "Yes, but always in two movements: extract, then reduce. Get the track out of the video first — the video-audio-track section above shows every way — then clean it as the steps above describe, export it as a WAV and take that WAV back into your video editor as a replacement audio track. Never just mute the noisy track and lay the cleaned one beside it: a track left in place stays in the export, and the two versions fight in the mix. Export as WAV rather than MP3 there — re-encoding to MP3 would lay a fresh layer of compression artifacts over the voice you just cleaned."
+      "question": "Can I use a noise profile from another recording?",
+      "answer": "Only if the noise is identical, which almost never happens. Each recording's fan, room and microphone make a different noise. Capture the profile from a silent stretch inside the same recording."
     },
     {
-      "question": "When is it faster to skip Audacity altogether?",
-      "answer": "When the job is simply a recording that needs to be clean — no installing, no second seat at a desktop app. The [browser tool at the top of this page](#tool) runs the same denoising in your browser: drag the file in, and the model works out the noise itself — no profile to capture, no settings to set. You hear the original and the cleaned version side by side before you commit, and the full result exports as a complete WAV — not a preview, no account needed. The audio never leaves your device, so it suits recordings you would rather not upload. Use Audacity for hands-on control; use the browser route when you want the cleaned file now."
+      "question": "Do I need to install anything to denoise audio?",
+      "answer": "For Audacity, yes: it is a desktop program for Windows, macOS and Linux. Our [browser denoiser](/) needs no install at all and processes the file on your device."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Audacity noise reduction, step by step",
+        "description": "Step-by-step Audacity noise reduction with the settings that work, and when a browser denoiser is faster.",
+        "author": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
+  }
 }

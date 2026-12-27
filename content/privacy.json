@@ -1,43 +1,51 @@
 {
-  "title": "Privacy Policy — Remove Background Noise From Audio",
-  "description": "How Remove Background Noise From Audio handles your files and data: free noise reduction runs on your device with no uploads, and cloud work is explained here.",
+  "title": "Privacy Policy",
+  "description": "What this site processes: your files stay in your browser during a cleanup, account email and payment details go to their providers, and nothing is sold or tracked.",
   "h1": "Privacy policy",
-  "heroText": "This policy explains what happens to the files you clean here and the data you leave behind. The short version: the free tool never sends your audio anywhere, and the paid cloud path is described plainly below.",
-  "ctas": [],
+  "heroText": "This site is an independent tool site run by its owner. It processes as little data as the job allows, and it uses no advertising or tracking cookies.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "free-tool",
-      "title": "Free noise reduction on your device",
-      "body": "The free tool runs entirely in your browser on your own device. Your audio and video files are processed locally and are never uploaded to any server, so nothing you drop in leaves your computer or phone."
-    },
-    {
-      "id": "cloud-work",
-      "title": "Paid cloud work",
-      "body": "If you buy a plan with cloud minutes, that work happens on the site's server: your input file is sent to the server, processed there, and returned to you as a download. Cloud work exists only for files you choose to run through it; the free path stays on your device."
-    },
-    {
-      "id": "contact-form",
-      "title": "Messages you send us",
-      "body": "Messages written through the contact form are kept by the site's owner so they can be read and answered. They are not sold or shared, and you can ask for one to be deleted through the same form."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Payments are handled by our payment provider; we never see or store your card details. We receive the billing email, the plan bought and the charge date, which is what billing support and refunds work from."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control decides how long a file stays there.\n\nProcessing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.",
-      "list": [
-        "While the switch is on (its default): a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked.",
-        "With the switch off: the file is deleted as soon as the job finishes."
+      "id": "data-we-process",
+      "title": "What we process",
+      "body": "Three kinds of data, each kept only as long as its job needs.",
+      "items": [
+        {
+          "title": "Files you give the tool",
+          "body": "Your audio or video files are processed in your own browser and are not uploaded to this site. They never touch our servers; when you close the page, nothing remains."
+        }
       ]
+    },
+    {
+      "id": "sharing",
+      "title": "Sharing and disclosure",
+      "body": "We do not sell data. Data is shared only with the service providers named above (sign-in and hosted checkout), when the law requires it in response to a valid legal request, and as part of a business transfer such as a sale of the site, where this policy continues to apply to what was transferred."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to reach us",
+      "body": "You can ask what data we hold about you, ask for it corrected or deleted, and withdraw consent for optional uses at any time. Use the cookie settings of your browser to clear this site's cookies. Make requests through the [contact page](/contact/); identical requests sent elsewhere on the site may take longer to reach us. Related pages: [terms of service](/terms/), [cookie policy](/cookies/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy policy"
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy policy",
+        "url": "https://audio.yizuolab.com/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Background Noise From Audio",
+          "url": "https://audio.yizuolab.com/"
+        }
+      }
+    ]
   }
 }
