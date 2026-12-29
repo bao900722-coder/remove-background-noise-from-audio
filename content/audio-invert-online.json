@@ -18,7 +18,7 @@
       "steps": [
         {
           "title": "Load the audio",
-          "body": "Drop a file in or pick one: MP3, WAV, M4A, FLAC, OGG, WebM and more, up to 100 MB. Prefer to listen first? The built-in sample loads a real voiced recording in one click."
+          "body": "Drop a file in or pick one straight from your folder — a video works too: MP4 or MOV, the invert is applied to its audio track. Prefer to listen first? The built-in sample loads a real voiced recording in one click."
         },
         {
           "title": "Invert",
