@@ -231,7 +231,18 @@
       "canonical": "/remove-background-noise-in-premiere-pro/"
     },
     {
-      "path": "/how-to-remove-background-noise-from-audio/",
+  "path": "/audio-invert-online/",
+  "contentKey": "audio-invert-online",
+  "role": "tool",
+  "title": "Invert Audio Online — Free Browser Tool",
+  "description": "Invert audio online free: flip polarity of any recording in the browser, hear before and after, download the inverted WAV — no upload, no install.",
+  "index": true,
+  "navLabel": "Audio Invert",
+  "lastModified": "2026-12-29",
+  "canonical": "/audio-invert-online/"
+},
+ {
+  "path": "/how-to-remove-background-noise-from-audio/",
       "contentKey": "how-to-remove-background-noise-from-audio",
       "role": "guide",
       "title": "How to Remove Background Noise From Audio",
@@ -262,6 +273,10 @@
     {
       "label": "Noise Removal Guide",
       "href": "/how-to-remove-background-noise-from-audio/"
+    },
+    {
+      "label": "Audio Invert",
+      "href": "/audio-invert-online/"
     }
   ],
   "navGroups": [],

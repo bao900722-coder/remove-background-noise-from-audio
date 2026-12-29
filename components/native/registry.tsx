@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { AudacityGuidePage } from "./AudacityGuidePage";
 import { PremiereGuidePage } from "./PremiereGuidePage";
 import { NoiseRemovalGuidePage } from "./NoiseRemovalGuidePage";
+import { AudioInvertPage } from "./AudioInvertPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { PricingPage } from "./PricingPage";
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/audacity-noise-reduction/": AudacityGuidePage,
   "/remove-background-noise-in-premiere-pro/": PremiereGuidePage,
   "/how-to-remove-background-noise-from-audio/": NoiseRemovalGuidePage,
+  "/audio-invert-online/": AudioInvertPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

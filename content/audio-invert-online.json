@@ -1,0 +1,114 @@
+{
+  "title": "Invert Audio Online — Flip Any Recording's Phase",
+  "description": "Invert audio online free in your browser: flip a track's phase to cancel bleed, undo polarity flips and fix comb filtering. Real processing, WAV export, nothing uploaded.",
+  "h1": "Invert audio online",
+  "heroText": "Load a file or try the built-in sample — the tool flips the sign of every sample in the waveform and hands you an inverted WAV to download, all on your own device.",
+  "ctas": [
+    {
+      "label": "Back to the noise removal tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to invert audio online in three steps",
+      "body": "Inverting audio — flipping its polarity — is one operation, not a chain of settings. The tool on this page does it in three moves, and the file never leaves your browser.",
+      "steps": [
+        {
+          "title": "Load the audio",
+          "body": "Drop a file in or pick one: MP3, WAV, M4A, FLAC, OGG, WebM and more, up to 100 MB. Prefer to listen first? The built-in sample loads a real voiced recording in one click."
+        },
+        {
+          "title": "Invert",
+          "body": "The tool decodes the recording to 48 kHz and flips the sign of every sample. Nothing is uploaded — the whole job runs in this tab, on your device."
+        },
+        {
+          "title": "Listen and download",
+          "body": "Compare before and after by ear, then download the inverted result as a standard 16-bit WAV your editor can mix straight back in."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Real example: before and after the invert",
+      "body": "The sample the tool loads is a genuine recording-style clip: voiced syllables over steady fan noise. Inverting it changes nothing you would describe as \"sound\" — every peak is the same size, just pointed the other way — which is exactly why phase inversion is the right tool for cancelling one signal against another rather than for making audio quieter.\n\n| | Before | After invert |\n|---|---|---|\n| Waveform peaks | Same amplitude | Identical amplitude, opposite sign |\n| Played alone | Normal | Sounds the same |\n| Mixed 1:1 with the original | Normal | Cancels to silence |",
+      "table": {
+        "caption": "What an invert changes — and what it deliberately does not",
+        "columns": ["", "Before", "After invert"],
+        "rows": [
+          { "cells": ["Waveform peaks", "Normal amplitude", "Identical amplitude, opposite sign"] },
+          { "cells": ["Played alone", "Sounds normal", "Sounds the same"] },
+          { "cells": ["Mixed 1:1 with the original", "Normal", "Cancels to silence"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Invert twice, and you are back where you started",
+          "body": "Flipping the sign of every sample twice returns the original waveform bit for bit — the operation is perfectly reversible, which makes it safe to experiment with."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "When you need to invert audio",
+      "body": "Phase inversion is a small, precise operation. The jobs it actually does:",
+      "items": [
+        {
+          "title": "Cancel headphone bleed and room tone",
+          "body": "You recorded a reference track and its echo leaked into another mic. Flip the leak copy and mix it back at matching level to subtract it."
+        },
+        {
+          "title": "Fix a polarity-flipped channel",
+          "body": "A cable or adapter flipped one channel's polarity; the mix sounds hollow and the center image collapses. Invert that channel and the bass returns."
+        },
+        {
+          "title": "Undo a destructive polarity flip",
+          "body": "Some conversions and phone recordings come in upside-down. Invert the file once and it lines up with the rest of the session."
+        },
+        {
+          "title": "Build a phase-cancelling silence bed",
+          "body": "Podcasters and sound designers generate the negative of a bed track to duck or mask it precisely under narration."
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "title": "Then clean the noise out",
+      "body": "Inverted your file? The same browser runs the site's noise removal tool: drop the recording in and it lifts fan noise, hum and hiss out of voice recordings, free."
+    }
+  ],
+  "faqTitle": "Questions about inverting audio online",
+  "faq": [
+    {
+      "question": "Is inverting audio the same as reversing it?",
+      "answer": "No. Inverting flips the sign of every sample at the same moment in time (polarity). Reversing plays the file backwards. They sound entirely different and do entirely different jobs."
+    },
+    {
+      "question": "Will inverting change how my file sounds on its own?",
+      "answer": "No. A single waveform played alone sounds identical either way. The difference only appears when you mix the inverted copy with another copy of the same signal — then the two cancel."
+    },
+    {
+      "question": "Is my file uploaded anywhere?",
+      "answer": "No. Decoding, inverting and WAV export all run in this browser tab, on your device. Nothing leaves your computer, and nothing is stored."
+    },
+    {
+      "question": "What format do I get back?",
+      "answer": "A standard 16-bit PCM WAV at 48 kHz mono — a format every editor, DAW and video tool reads without plugins."
+    },
+    {
+      "question": "Can I undo an invert?",
+      "answer": "Yes. Load the inverted file back and invert it again — the result is your original waveform, exactly."
+    },
+    {
+      "question": "How big a file can I invert?",
+      "answer": "Up to 100 MB, which covers recordings of an hour or more. Processing runs on your device, so the speed depends on your machine, not a queue."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": []
+  }
+}
